@@ -57,7 +57,8 @@ npm run test:e2e     # após o build: Playwright + axe (formulário, menu, ânco
 npm run lhci         # após o build: Lighthouse CI (mobile ≥ 90 perf; demais ≥ 95) — roda no GitHub Actions
 ```
 
-`CHROME_PATH` aponta para o Chrome usado pelo puppeteer-core e pelo Lighthouse. O `@playwright/test` fica fixo na
+`screenshots`, `test:e2e` e `lhci` usam o Chromium do Playwright (`npm run browsers` roda antes, via scripts `pre*`);
+`CHROME_PATH` só troca o Chrome do Lighthouse. O `@playwright/test` fica fixo na
 versão do Chromium pré-instalado (`overrides.playwright-core` no package.json). Testes leem dados do DOM, nunca texto fixo.
 
 ## Estrutura e convenções
