@@ -4,14 +4,14 @@
  *   npm run build && npm run start   # em outro terminal
  *   npm run screenshots              # gera docs/screenshots/{mobile,desktop}.png
  *
- * Variáveis: CHROME_PATH (binário do Chrome/Chromium) e BASE_URL (padrão http://localhost:3000).
+ * Usa o Chromium baixado pelo Playwright (o `prescreenshots` roda `playwright install chromium`), então funciona
+ * sem Chrome instalado na máquina. Variável: BASE_URL (padrão http://localhost:3000).
  */
 import { mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
-import puppeteer from "puppeteer-core";
+import { chromium } from "@playwright/test";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
-const CHROME_PATH = process.env.CHROME_PATH ?? "/usr/bin/google-chrome";
 const OUT = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
 
 const targets = [
@@ -61,32 +61,35 @@ async function scrollThrough(page) {
 }
 
 await mkdir(OUT, { recursive: true });
-const browser = await puppeteer.launch({
-  executablePath: CHROME_PATH,
-  headless: true,
-  args: ["--no-sandbox", "--disable-dev-shm-usage"],
-});
+const browser = await chromium.launch();
 
 try {
   for (const t of targets) {
-    const page = await browser.newPage();
-    await page.setViewport({ width: t.width, height: t.height, deviceScaleFactor: t.mobile ? 2 : 1, isMobile: t.mobile, hasTouch: t.mobile });
-    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: t.dark ? "dark" : "light" }]);
-    await page.goto(BASE_URL, { waitUntil: "networkidle0" });
+    const context = await browser.newContext({
+      viewport: { width: t.width, height: t.height },
+      deviceScaleFactor: t.mobile ? 2 : 1,
+      isMobile: t.mobile,
+      hasTouch: t.mobile,
+      colorScheme: t.dark ? "dark" : "light",
+    });
+    const page = await context.newPage();
+    // "load" em vez de "networkidle0": o prefetch de links do Next (ex.: seletor de idioma no desktop)
+    // pode deixar requisições abertas e a rede nunca fica ociosa. scrollThrough() já espera o conteúdo.
+    await page.goto(BASE_URL, { waitUntil: "load" });
     await page.evaluate(() => document.fonts.ready);
     await scrollThrough(page);
 
     const offenders = await page.evaluate(findOverflowing);
     console.log(`${t.name} (${t.width}px): ${offenders.length ? "⚠️ elementos vazando:\n  " + offenders.join("\n  ") : "sem rolagem horizontal ✓"}`);
     if (!t.save) {
-      await page.close();
+      await context.close();
       continue;
     }
 
     const file = `${OUT}${t.name}.png`;
     await page.screenshot({ path: file, fullPage: true });
     console.log(`✓ ${file}`);
-    await page.close();
+    await context.close();
   }
 } finally {
   await browser.close();

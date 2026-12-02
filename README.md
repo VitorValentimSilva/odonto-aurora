@@ -26,7 +26,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 - **lucide-react** para ícones · **next/font** com Plus Jakarta Sans (títulos) e Inter (texto)
 - **react-hook-form** + **zod** no formulário · **sonner** para notificações
 - **Playwright** + **axe** (testes E2E e de acessibilidade), **Lighthouse CI** e **GitHub Actions**
-- **puppeteer-core** (dev) para os screenshots
+- **Playwright** (dev) também para os screenshots
 
 ## Funcionalidades
 
@@ -78,7 +78,9 @@ npm run test:e2e     # (depois do build) testes E2E: formulário, menu, âncoras
 npm run lhci         # (depois do build) Lighthouse CI mobile e desktop com notas mínimas
 ```
 
-Os scripts com puppeteer usam o Chrome da máquina: defina `CHROME_PATH` (padrão `/usr/bin/google-chrome`).
+Não é preciso ter Chrome instalado: `screenshots`, `test:e2e` e `lhci` baixam antes o Chromium do Playwright
+(`npm run browsers`, só na primeira vez) e usam ele, qualquer que seja o seu navegador. O Lighthouse aceita `CHROME_PATH`
+para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx playwright install-deps chromium` (pede sudo).
 
 ## Idiomas (português e inglês)
 
@@ -133,7 +135,7 @@ src/
     motion/            Reveal/Stagger/HoverCard (animações reutilizáveis)
     ui/                componentes do shadcn/ui
   lib/                 ícones, links (wa.me/Maps), máscara de telefone, JSON-LD
-scripts/               screenshots (puppeteer-core)
+scripts/               screenshots e Lighthouse CI (Chromium do Playwright)
 tests/e2e/             testes Playwright (rodam no CI a cada PR)
 .github/workflows/     CI: lint, build, E2E e Lighthouse
 docs/screenshots/      prints usados neste README
