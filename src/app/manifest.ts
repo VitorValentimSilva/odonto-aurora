@@ -1,5 +1,4 @@
 import type { MetadataRoute } from "next";
-
 import { defaultLocale, sites } from "@/config/site";
 
 const site = sites[defaultLocale];
@@ -15,8 +14,16 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: site.theme.background,
     theme_color: site.theme.primary,
     icons: [
-      { src: "/icon", type: "image/png", sizes: "64x64" },
-      { src: "/apple-icon", type: "image/png", sizes: "180x180" },
+      {
+        src: "/icon",
+        type: "image/png",
+        sizes: "64x64",
+      },
+      {
+        src: "/apple-icon",
+        type: "image/png",
+        sizes: "180x180",
+      },
     ],
   };
 }

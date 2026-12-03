@@ -1,29 +1,35 @@
 import { sites } from "./site";
 import type { SiteConfig } from "./types";
 
-/**
- * Parte do conteúdo enviada aos Client Components (header, formulário, timeline…).
- * Só o idioma atual e só o necessário — o resto fica no servidor.
- */
+// * Part of the content sent to the Client Components (header, form, timeline…).
+// * Only the current language and only what is necessary — the rest stays on the server.
 export function toClientSite(site: SiteConfig) {
   return {
     code: site.code,
     pathPrefix: site.pathPrefix,
     languageName: site.languageName,
-    brand: { name: site.brand.name, slogan: site.brand.slogan, logo: site.brand.logo },
+    brand: {
+      name: site.brand.name,
+      slogan: site.brand.slogan,
+      logo: site.brand.logo,
+    },
     contact: site.contact,
     sections: site.sections,
     nav: site.nav,
     ui: site.ui,
     steps: site.steps,
     booking: site.booking,
-    privacy: { path: site.privacy.path, linkLabel: site.privacy.linkLabel },
+    privacy: {
+      path: site.privacy.path,
+      linkLabel: site.privacy.linkLabel,
+    },
   };
 }
 
 export type ClientSite = ReturnType<typeof toClientSite>;
 
-/** Rotas equivalentes de cada idioma, para o seletor de idioma trocar de página mantendo o conteúdo. */
+// * Equivalent routes for each language, allowing the language selector to
+// * switch pages while maintaining the content.
 export function localeRoutes() {
   return Object.values(sites).map((s) => ({
     code: s.code,

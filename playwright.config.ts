@@ -3,26 +3,51 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.PORT ?? 3000);
 const baseURL = process.env.BASE_URL ?? `http://localhost:${PORT}`;
 
-/**
- * Testes de ponta a ponta contra o build de produção (`npm run build` antes).
- * Os testes leem os dados do próprio DOM, então valem para qualquer conteúdo do site.ts.
- */
+//* End-to-end tests run against the production build (after executing `npm run build`).
+//* The tests read data directly from the DOM, so they apply to any content on the site.
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
-  reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : [["list"]],
+  reporter: process.env.CI
+    ? [["github"], ["html", { open: "never" }]]
+    : [["list"]],
   use: {
     baseURL,
     trace: "retain-on-failure",
   },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
-    // mesmas verificações na versão em inglês (/en)
-    { name: "desktop-en", metadata: { prefix: "/en" }, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "mobile-en", metadata: { prefix: "/en" }, use: { ...devices["Pixel 7"] } },
+    {
+      name: "desktop",
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: {
+          width: 1440,
+          height: 900,
+        },
+      },
+    },
+    {
+      name: "mobile",
+      use: { ...devices["Pixel 7"] },
+    },
+    {
+      name: "desktop-en",
+      metadata: { prefix: "/en" },
+      use: {
+        ...devices["Desktop Chrome"],
+        viewport: {
+          width: 1440,
+          height: 900,
+        },
+      },
+    },
+    {
+      name: "mobile-en",
+      metadata: { prefix: "/en" },
+      use: { ...devices["Pixel 7"] },
+    },
   ],
   webServer: process.env.BASE_URL
     ? undefined
