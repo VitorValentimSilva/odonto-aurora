@@ -17,6 +17,7 @@ type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
 export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
   return (
     <m.div
+      data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -80px 0px" }}
@@ -74,7 +75,7 @@ export function StaggerItem({
 }: StaggerItemProps) {
   const Comp = as === "li" ? m.li : m.div;
   return (
-    <Comp className={className} variants={itemVariants}>
+    <Comp className={className} variants={itemVariants} data-reveal="">
       {children}
     </Comp>
   );

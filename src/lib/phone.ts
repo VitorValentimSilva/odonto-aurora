@@ -1,6 +1,10 @@
 // * Keeps only the digits, up to `max` (11 by default: area code + 9 digits).
-export function onlyDigits(value: string, max = 11) {
-  return value.replace(/\D/g, "").slice(0, max);
+// * Drops a leading +55 country code when the number is longer than 11 digits.
+function onlyDigits(value: string, max = 11) {
+  let d = value.replace(/\D/g, "");
+  if ((d.length === 12 || d.length === 13) && d.startsWith("55"))
+    d = d.slice(2);
+  return d.slice(0, max);
 }
 
 // * Brazilian format: (19) 99999-9999 or (19) 3333-4444.
