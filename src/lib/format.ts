@@ -8,7 +8,7 @@ export function fill(
   );
 }
 
-// * Builds the WhatsApp message from the labels in `site.ts`, skipping empty fields.
+// * Builds the WhatsApp message from the labels in the content files, skipping empty fields.
 export function buildWhatsAppMessage(
   template: { intro: string; fields: Record<string, string> },
   values: Record<string, string | undefined>,

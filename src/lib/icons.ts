@@ -41,7 +41,7 @@ import {
 type IconComponent = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 
 /**
- * Icons available to `site.ts`.
+ * Icons available to the content files.
  * The content refers to icons by name (a string), so the config file
  * stays plain, serializable data that is easy to change.
  */

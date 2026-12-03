@@ -1,7 +1,7 @@
 # Code style
 
 - Everything technical is in English: code, comments, docs, test titles, CI names, commit messages.
-  Only the site content in `site.ts` is bilingual (pt + en).
+  Only the site content in `src/config/content/` is bilingual (pt + en).
 - Formatting is Prettier (`.prettierrc.json`), which also sorts imports (`@ianvs/prettier-plugin-sort-imports`) and
   Tailwind classes (`prettier-plugin-tailwindcss`, also inside `cn()` / `cva()`). Don't sort by hand.
 - npm `overrides` in `package.json` only silence ESLint 10 peer warnings from plugins bundled by `eslint-config-next`;

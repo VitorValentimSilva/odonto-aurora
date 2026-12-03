@@ -11,7 +11,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 **Demo:** [odonto-aurora.vercel.app](https://odonto-aurora.vercel.app) (English version: [/en](https://odonto-aurora.vercel.app/en))
 
 > 🔀 **Same template, different business:** the `restaurante` branch turns this site into a fictional restaurant
-> (Alecrim & Brasa) — only `site.ts`, the palette, the illustration and the logo change; the components are the same.
+> (Alecrim & Brasa) — only the content files, the palette, the illustration and the logo change; the components are the same.
 > Restaurant demo: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
 | Desktop (1440px)                                                                     | Mobile (375px)                                                                     |
@@ -31,7 +31,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 
 ## Features
 
-- **All content in one place:** [`src/config/site.ts`](src/config/site.ts) (typed) — swap the file and you have another business
+- **All content in one place:** [`src/config/content/`](src/config/content) (typed) — swap the file and you have another business
 - Sticky header with blur on scroll, accessible mobile menu (Sheet) and active-section highlight
 - **Dark mode** (light/dark/system, no flash) with its own token palette — screenshots in
   [`docs/screenshots/en/desktop-dark.png`](docs/screenshots/en/desktop-dark.png) and [`mobile-dark.png`](docs/screenshots/en/mobile-dark.png)
@@ -41,7 +41,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 - Testimonials marquee with pause (hover, focus and button) and a static fallback for "reduce motion"
 - FAQ with Accordion, insurance plans as chips, "up to 12 interest-free installments"
 - **A page for each treatment** (`/en/treatments/<slug>`) with a long description, what's included, its own FAQ,
-  "other treatments", metadata and JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), all generated from `site.ts`
+  "other treatments", metadata and JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), all generated from the content files
 - **Privacy policy (Brazil's LGPD)** at `/en/privacy`, linked from the footer and the form (covers health data).
   No cookie banner because the site uses no cookies or tracking (only the theme preference goes to `localStorage`)
 - **Booking**: form with WhatsApp number mask, treatment Select, time of day and zod validation → opens
@@ -49,7 +49,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 - Location with an illustrative SVG map and a "Get directions" button (Google Maps, no iframe)
 - Floating WhatsApp button
 - **SEO**: full metadata, Open Graph/Twitter images generated with `next/og`, icons, `sitemap.xml`, `robots.txt`,
-  manifest and `Dentist` JSON-LD (schema.org) generated from `site.ts`
+  manifest and `Dentist` JSON-LD (schema.org) generated from the content files
 - **Accessibility**: semantic HTML, skip link, visible focus, ARIA labels, AA contrast and `MotionConfig reducedMotion="user"`
 
 ### Lighthouse (production build, in CI)
@@ -91,14 +91,14 @@ to use another Chrome. On Linux, if a system library is missing, run `npx playwr
 - Portuguese at the root (`/`, `/tratamentos/…`, `/privacidade`) and English under `/en` (`/en/treatments/…`, `/en/privacy`),
   with a header switcher that keeps the equivalent page, `hreflang`, a sitemap with both languages and an Open Graph image
   per language.
-- The copy lives in the same `src/config/site.ts`: `const pt = {…}` and `const en = {…}` (English reuses from Portuguese
-  everything that isn't text, such as colors, logo and contacts). To add a language, create another object and add it to
-  `sites` and to `src/proxy.ts`.
+- The copy lives in `src/config/content/pt.ts` and `content/en.ts` (English spreads Portuguese and overrides only the text, so
+  colors, logo and contacts are shared). To add a language, create a new file in `content/`, register it in
+  `sites` (`src/config/site.ts`) and update the constants in `src/proxy.ts`.
 - Each page sends the browser only its own language's text — the content doesn't go into the JavaScript bundle.
 
-## Changing the content (`site.ts`)
+## Changing the content (`content/`)
 
-Every text, number, service, testimonial, contact and link is in **`src/config/site.ts`**, typed by
+Every text, number, service, testimonial, contact and link is in **`src/config/content/`** (`pt.ts`, `en.ts`), typed by
 `src/config/types.ts`. Components have **no business copy in the JSX** — they only read that object.
 
 To turn the site into a restaurant, pet shop, studio, etc.:
@@ -135,7 +135,7 @@ src/
   app/[lang]/          routes per language: layout, page, privacy, [collection]/[slug], not-found, OG/Twitter images
   app/                 globals.css, sitemap, robots, manifest, icons, shared OG
   proxy.ts             serves Portuguese without a prefix and redirects /pt/*
-  config/              site.ts (content), types.ts (types), client-site.ts (client-safe slice)
+  config/              site.ts (language registry), content/ (pt.ts, en.ts), types.ts (types), client-site.ts (client-safe slice)
   components/
     sections/          one section per file (hero, treatments, booking…)
     layout/            header, footer, WhatsApp button

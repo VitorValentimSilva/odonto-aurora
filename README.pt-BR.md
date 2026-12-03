@@ -11,7 +11,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 **Demo:** [odonto-aurora.vercel.app](https://odonto-aurora.vercel.app)
 
 > 🔀 **Mesmo template, outro negócio:** a branch `restaurante` traz este site trocado para um restaurante fictício
-> (Alecrim & Brasa) — só `site.ts`, paleta, ilustração e logo mudam, os componentes são os mesmos.
+> (Alecrim & Brasa) — só os arquivos de conteúdo, paleta, ilustração e logo mudam, os componentes são os mesmos.
 > Demo do restaurante: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
 | Desktop (1440px)                                                                        | Mobile (375px)                                                                         |
@@ -31,7 +31,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 
 ## Funcionalidades
 
-- **Conteúdo 100% centralizado** em [`src/config/site.ts`](src/config/site.ts) (tipado) — troque o arquivo e tenha outro negócio
+- **Conteúdo 100% centralizado** em [`src/config/content/`](src/config/content) (tipado) — troque o arquivo e tenha outro negócio
 - Header fixo com blur ao rolar, menu mobile (Sheet) acessível e destaque da seção ativa
 - **Modo escuro** (claro/escuro/sistema, sem "piscar") com paleta própria em tokens — prints em
   [`docs/screenshots/desktop-dark.png`](docs/screenshots/desktop-dark.png) e [`mobile-dark.png`](docs/screenshots/mobile-dark.png)
@@ -41,7 +41,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 - Depoimentos em marquee com pausa (hover, foco e botão) e fallback estático para "reduzir movimento"
 - FAQ com Accordion, convênios em chips, "parcelamos em até 12x"
 - **Página para cada tratamento** (`/tratamentos/<slug>`) com descrição longa, o que está incluso, FAQ próprio, "outros
-  tratamentos", metadata e JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), geradas a partir do `site.ts`
+  tratamentos", metadata e JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), geradas a partir dos arquivos de conteúdo
 - **Política de privacidade (LGPD)** em `/privacidade`, com link no rodapé e no formulário (inclui dados de saúde).
   Sem aviso de cookies porque o site não usa cookies nem rastreamento (só a preferência de tema fica no `localStorage`)
 - **Agendamento**: formulário com máscara de WhatsApp, Select de tratamento, período e validação zod → abre o
@@ -49,7 +49,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 - Localização com mapa ilustrativo em SVG e botão "Como chegar" (Google Maps, sem iframe)
 - Botão flutuante do WhatsApp
 - **SEO**: metadata completa, Open Graph/Twitter gerados com `next/og`, ícones, `sitemap.xml`, `robots.txt`,
-  manifest e JSON-LD `Dentist` (schema.org) gerado do `site.ts`
+  manifest e JSON-LD `Dentist` (schema.org) gerado dos arquivos de conteúdo
 - **Acessibilidade**: HTML semântico, skip link, foco visível, rótulos ARIA, contraste AA e `MotionConfig reducedMotion="user"`
 
 ### Lighthouse (build de produção, no CI)
@@ -90,14 +90,14 @@ para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx pla
 
 - Português na raiz (`/`, `/tratamentos/…`, `/privacidade`) e inglês em `/en` (`/en/treatments/…`, `/en/privacy`), com seletor
   no header que mantém a página equivalente, `hreflang`, sitemap com os dois idiomas e imagem Open Graph por idioma.
-- Os textos ficam no mesmo `src/config/site.ts`: `const pt = {…}` e `const en = {…}` (o inglês reaproveita do
-  português o que não é texto, como cores, logo e contatos). Para adicionar um idioma, crie outro objeto, inclua em
-  `sites` e no `src/proxy.ts`.
+- Os textos ficam em `src/config/content/pt.ts` e `content/en.ts` (o inglês herda o português e sobrescreve só o texto,
+  então cores, logo e contatos são compartilhados). Para adicionar um idioma, crie um arquivo em `content/`, registre em
+  `sites` (`src/config/site.ts`) e atualize as constantes de `src/proxy.ts`.
 - Cada página envia ao navegador só o texto do idioma dela — o conteúdo não entra no bundle de JavaScript.
 
-## Como trocar o conteúdo (`site.ts`)
+## Como trocar o conteúdo (`content/`)
 
-Todo texto, número, serviço, depoimento, contato e link está em **`src/config/site.ts`**, tipado por
+Todo texto, número, serviço, depoimento, contato e link está em **`src/config/content/`** (`pt.ts`, `en.ts`), tipado por
 `src/config/types.ts`. Os componentes **não têm texto do negócio no JSX** — só leem esse objeto.
 
 Para transformar o site em um restaurante, pet shop, estúdio etc.:
@@ -134,7 +134,7 @@ src/
   app/[lang]/          rotas por idioma: layout, página, privacidade, [collection]/[slug], not-found, imagens OG/Twitter
   app/                 globals.css, sitemap, robots, manifest, ícones, OG compartilhado
   proxy.ts             serve o português sem prefixo e redireciona /pt/*
-  config/              site.ts (conteúdo), types.ts (tipos), client-site.ts (parte segura para o cliente)
+  config/              site.ts (registro de idiomas), content/ (pt.ts, en.ts), types.ts (tipos), client-site.ts (parte segura para o cliente)
   components/
     sections/          uma seção por arquivo (hero, treatments, booking…)
     layout/            header, footer, botão do WhatsApp
