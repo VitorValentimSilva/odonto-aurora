@@ -121,16 +121,43 @@ test("security headers are present", async ({ request }) => {
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 
-test("SEO files respond with 200", async ({ request }) => {
+test("SEO files respond with 200", async ({ page, request }) => {
+  await page.goto("/");
+  // * Social images come from the page metadata (their URL includes the locale and an id).
+  const socialImages = await page
+    .locator('meta[property="og:image"], meta[name="twitter:image"]')
+    .evaluateAll((metas) =>
+      metas.map((m) => new URL(m.getAttribute("content") ?? "").pathname),
+    );
+  expect(socialImages.length).toBeGreaterThan(0);
+
   for (const path of [
     "/robots.txt",
     "/sitemap.xml",
     "/manifest.webmanifest",
-    "/opengraph-image",
     "/icon",
+    ...socialImages,
   ]) {
     const res = await request.get(path);
 
     expect(res.status(), path).toBe(200);
   }
+});
+
+test("social image alt matches the page language", async ({ page }) => {
+  await page.goto("/");
+  const alts = await page
+    .locator('meta[property="og:image:alt"], meta[name="twitter:image:alt"]')
+    .evaluateAll((metas) => metas.map((m) => m.getAttribute("content")));
+  expect(alts).toHaveLength(2);
+
+  const lang = await page.locator("html").getAttribute("lang");
+  await page.goto(lang?.startsWith("pt") ? "/en" : "/");
+  const otherAlt = await page
+    .locator('meta[property="og:image:alt"]')
+    .getAttribute("content");
+
+  expect(alts[0]).toBeTruthy();
+  expect(otherAlt).toBeTruthy();
+  expect(otherAlt).not.toBe(alts[0]);
 });

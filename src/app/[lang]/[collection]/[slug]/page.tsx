@@ -20,7 +20,7 @@ import { getSite } from "@/lib/i18n";
 import { findItem } from "@/lib/items";
 import { buildItemJsonLd } from "@/lib/json-ld";
 import { homeHref, itemPath, localePath } from "@/lib/paths";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialMetadata } from "@/lib/seo";
 import { currentYear } from "@/lib/year";
 
 type Params = { collection: string; slug: string };
@@ -51,11 +51,11 @@ export async function generateMetadata({
       const equivalent = s.treatments.items[index];
       return equivalent ? itemPath(s, equivalent.slug) : null;
     }),
-    openGraph: {
+    ...socialMetadata(site, {
       title: `${item.title} | ${site.brand.name}`,
       description: item.details.metaDescription,
-      url: path,
-    },
+      path,
+    }),
   };
 }
 

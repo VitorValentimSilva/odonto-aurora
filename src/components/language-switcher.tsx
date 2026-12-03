@@ -51,8 +51,8 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         <Link
           key={other.code}
           href={equivalentPath(pathname, current, other)}
-          hrefLang={other.code}
-          lang={other.code}
+          hrefLang={other.lang}
+          lang={other.lang}
           className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-background/70 px-2.5 text-sm font-semibold uppercase transition-colors hover:bg-secondary sm:px-3"
           title={other.name}
         >
