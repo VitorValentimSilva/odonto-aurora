@@ -16,7 +16,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 
 | Desktop (1440px) | Mobile (375px) |
 | --- | --- |
-| <img src="docs/screenshots/desktop.png" alt="Full page on desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Full page on mobile" width="220" /> |
+| <img src="docs/screenshots/en/desktop.png" alt="Full page on desktop" width="520" /> | <img src="docs/screenshots/en/mobile.png" alt="Full page on mobile" width="220" /> |
 
 > 🎨 See the [design review with before/after](docs/revisao-design.md) (10 visual/UX fixes, in Portuguese).
 
@@ -35,7 +35,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 - **All content in one place:** [`src/config/site.ts`](src/config/site.ts) (typed) — swap the file and you have another business
 - Sticky header with blur on scroll, accessible mobile menu (Sheet) and active-section highlight
 - **Dark mode** (light/dark/system, no flash) with its own token palette — screenshots in
-  [`docs/screenshots/desktop-dark.png`](docs/screenshots/desktop-dark.png) and [`mobile-dark.png`](docs/screenshots/mobile-dark.png)
+  [`docs/screenshots/en/desktop-dark.png`](docs/screenshots/en/desktop-dark.png) and [`mobile-dark.png`](docs/screenshots/en/mobile-dark.png)
 - Hero built with SVG/gradients (no photos) and a CSS entrance animation (doesn't delay LCP)
 - Counters that animate into view, cards with animated hover, bento grid, timeline that "fills" as you scroll
 - Team with initials avatars (optional photo via `next/image`)
@@ -78,7 +78,7 @@ Other commands:
 npm run lint         # ESLint
 npm run build        # production build
 npm run start        # serves the production build
-npm run screenshots  # (with start running) writes docs/screenshots/{mobile,desktop}{,-dark}.png
+npm run screenshots  # (with start running) writes docs/screenshots/{,en/}{mobile,desktop}{,-dark}.png
 npm run test:e2e     # (after build) E2E tests: form, menu, anchors, overflow, accessibility, SEO
 npm run lhci         # (after build) Lighthouse CI on mobile and desktop with minimum scores
 ```
@@ -144,7 +144,7 @@ src/
 scripts/               screenshots and Lighthouse CI (Playwright's Chromium)
 tests/e2e/             Playwright tests (run in CI on every PR)
 .github/workflows/     CI: lint, build, E2E and Lighthouse
-docs/screenshots/      screenshots used in the READMEs
+docs/screenshots/      screenshots used in the READMEs (Portuguese at the root, English in en/)
 ```
 
 ---
