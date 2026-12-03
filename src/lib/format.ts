@@ -1,4 +1,4 @@
-// * Populates a template such as "Rating: {rating}" with the given values.
+// * Fills a template such as "Rating: {rating}" with the given values; unknown placeholders are left as they are.
 export function fill(
   template: string,
   values: Record<string, string | number>,
@@ -8,8 +8,7 @@ export function fill(
   );
 }
 
-// * Construct the WhatsApp message using the labels from site.ts
-// * (excluding any empty fields).
+// * Builds the WhatsApp message from the labels in `site.ts`, skipping empty fields.
 export function buildWhatsAppMessage(
   template: { intro: string; fields: Record<string, string> },
   values: Record<string, string | undefined>,

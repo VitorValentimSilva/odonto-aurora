@@ -1,8 +1,8 @@
 import { sites } from "./site";
 import type { SiteConfig } from "./types";
 
-// * Part of the content sent to the Client Components (header, form, timeline…).
-// * Only the current language and only what is necessary — the rest stays on the server.
+// * Subset of the content sent to Client Components (header, form, timeline…).
+// * Only the current language and only what they need; the rest stays on the server.
 export function toClientSite(site: SiteConfig) {
   return {
     code: site.code,
@@ -28,8 +28,8 @@ export function toClientSite(site: SiteConfig) {
 
 export type ClientSite = ReturnType<typeof toClientSite>;
 
-// * Equivalent routes for each language, allowing the language selector to
-// * switch pages while maintaining the content.
+// * Equivalent routes in each language, so the language selector can
+// * switch to the same page in another language.
 export function localeRoutes() {
   return Object.values(sites).map((s) => ({
     code: s.code,
