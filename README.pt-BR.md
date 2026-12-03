@@ -18,7 +18,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/desktop.png" alt="Página completa no desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Página completa no celular" width="220" /> |
 
-> 🎨 Veja a [revisão de design com antes/depois](docs/revisao-design.md) (10 pontos de visual/UX corrigidos).
+> 🎨 Veja a [revisão de design com antes/depois](docs/revisao-design.md) (10 pontos de visual/UX corrigidos, em inglês).
 
 ## Stack
 
@@ -60,7 +60,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 | Mobile  | 98–100      | 100            | 100           | 100 |
 | Desktop | 100         | 100            | 100           | 100 |
 
-Medido no GitHub Actions (3 execuções por PR); os relatórios ficam no artefato `relatorios` de cada execução. Medido em outra
+Medido no GitHub Actions (3 execuções por PR); os relatórios ficam no artefato `reports` de cada execução. Medido em outra
 máquina, o número de performance mobile muda (depende da CPU).
 
 ## Como rodar

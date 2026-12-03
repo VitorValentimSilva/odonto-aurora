@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { localized } from "./helpers";
 
-// * Links from the cards in the treatments/menu section to the item pages.
+// * Links from the cards in the treatments section to the item pages.
 async function itemLinks(page: import("@playwright/test").Page) {
   await page.goto(localized("/"));
 
@@ -22,7 +22,7 @@ async function itemLinks(page: import("@playwright/test").Page) {
   ]);
 }
 
-test("Each card on the home page leads to a full item page.", async ({
+test("each card on the home page leads to a full item page", async ({
   page,
 }) => {
   const links = await itemLinks(page);
@@ -55,9 +55,7 @@ test("Each card on the home page leads to a full item page.", async ({
   }
 });
 
-test("The FAQ on the item page opens and displays the answer.", async ({
-  page,
-}) => {
+test("item page FAQ opens and displays the answer", async ({ page }) => {
   const [first] = await itemLinks(page);
 
   await page.goto(first);
@@ -68,7 +66,7 @@ test("The FAQ on the item page opens and displays the answer.", async ({
   await expect(trigger).toHaveAttribute("aria-expanded", "true");
 });
 
-test("non-existent item returns 404.", async ({ page }) => {
+test("non-existent item returns 404", async ({ page }) => {
   const [first] = await itemLinks(page);
   const base = first.slice(0, first.lastIndexOf("/"));
   const res = await page.goto(`${base}/item-que-nao-existe`);

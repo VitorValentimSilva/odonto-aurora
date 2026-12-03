@@ -4,7 +4,7 @@ import { expect, test } from "@playwright/test";
 import { localized, scrollThrough } from "./helpers";
 
 for (const colorScheme of ["light", "dark"] as const) {
-  test(`No violations of accessibility standards (axe, theme ${colorScheme})`, async ({
+  test(`has no serious accessibility violations (axe, ${colorScheme} theme)`, async ({
     page,
   }) => {
     await page.emulateMedia({ reducedMotion: "reduce", colorScheme });

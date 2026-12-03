@@ -25,13 +25,13 @@ async function roundTrip(page: import("@playwright/test").Page, path: string) {
   expect(back).toBe(path);
 }
 
-test("Language selector leads to the corresponding home page and back.", async ({
+test("language selector leads to the corresponding home page and back", async ({
   page,
 }) => {
   await roundTrip(page, localized("/"));
 });
 
-test("Language selector preserves the item page and the privacy page.", async ({
+test("language selector preserves the item page and the privacy page", async ({
   page,
 }) => {
   await page.goto(localized("/"));
@@ -54,7 +54,7 @@ test("Language selector preserves the item page and the privacy page.", async ({
   await roundTrip(page, privacy);
 });
 
-test("Pages declare hreflang for both languages.", async ({ page }) => {
+test("pages declare hreflang for both languages", async ({ page }) => {
   await page.goto(localized("/"));
 
   const langs = await page
@@ -64,9 +64,7 @@ test("Pages declare hreflang for both languages.", async ({ page }) => {
   expect(langs).toEqual(expect.arrayContaining(["pt-BR", "en", "x-default"]));
 });
 
-test("/pt redirects to the version without the prefix.", async ({
-  request,
-}) => {
+test("/pt redirects to the version without the prefix", async ({ request }) => {
   const res = await request.get("/pt", { maxRedirects: 0 });
 
   expect(res.status()).toBe(308);
