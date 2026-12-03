@@ -51,12 +51,15 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
   manifest e JSON-LD `Dentist` (schema.org) gerado do `site.ts`
 - **Acessibilidade**: HTML semântico, skip link, foco visível, rótulos ARIA, contraste AA e `MotionConfig reducedMotion="user"`
 
-### Lighthouse (build de produção, local)
+### Lighthouse (build de produção, no CI)
 
 | | Performance | Acessibilidade | Boas práticas | SEO |
 | --- | --- | --- | --- | --- |
-| Mobile | 93–96 | 100 | 100 | 100 |
+| Mobile | 98–100 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
+
+Medido no GitHub Actions (3 execuções por PR); os relatórios ficam no artefato `relatorios` de cada execução. Medido em outra
+máquina, o número de performance mobile muda (depende da CPU).
 
 ## Como rodar
 
@@ -73,7 +76,7 @@ Outros comandos:
 npm run lint         # ESLint
 npm run build        # build de produção
 npm run start        # serve o build de produção
-npm run screenshots  # (com o start rodando) gera docs/screenshots/{mobile,desktop}.png
+npm run screenshots  # (com o start rodando) gera docs/screenshots/{mobile,desktop}{,-dark}.png
 npm run test:e2e     # (depois do build) testes E2E: formulário, menu, âncoras, overflow, acessibilidade, SEO
 npm run lhci         # (depois do build) Lighthouse CI mobile e desktop com notas mínimas
 ```
