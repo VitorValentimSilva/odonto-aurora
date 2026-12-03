@@ -1,18 +1,18 @@
-# Imagens do site
+# Site images
 
-O site foi desenhado para funcionar **sem nenhuma foto**: o hero usa uma composição em SVG/gradientes
-e a equipe usa avatares com iniciais. Quando tiver fotos reais, coloque-as nesta pasta e aponte o
-caminho no `src/config/site.ts` — os componentes já usam `next/image` (otimização, lazy-load e
-formatos modernos automáticos).
+The site was designed to work **without any photos**: the hero uses an SVG/gradient composition
+and the team uses avatars with initials. When you have real photos, put them in this folder and point to
+their path in `src/config/site.ts` — the components already use `next/image` (automatic optimization, lazy-loading and
+modern formats).
 
-## Onde cada foto entra
+## Where each photo goes
 
-| Foto                                              | Campo no `site.ts`    | Tamanho sugerido          | Observações                                            |
-| ------------------------------------------------- | --------------------- | ------------------------- | ------------------------------------------------------ |
-| Destaque do hero (recepção, consultório, sorriso) | `hero.image`          | 1200 × 1400 px (vertical) | Substitui a ilustração do dente dentro do cartão azul. |
-| Foto de cada profissional                         | `team.items[n].photo` | 600 × 600 px (quadrada)   | Substitui o avatar com iniciais.                       |
+| Photo                                     | Field in `site.ts`    | Suggested size            | Notes                                                 |
+| ----------------------------------------- | --------------------- | ------------------------- | ----------------------------------------------------- |
+| Hero highlight (reception, office, smile) | `hero.image`          | 1200 × 1400 px (portrait) | Replaces the tooth illustration inside the blue card. |
+| Photo of each professional                | `team.items[n].photo` | 600 × 600 px (square)     | Replaces the avatar with initials.                    |
 
-## Exemplo
+## Example
 
 ```ts
 // src/config/site.ts
@@ -20,7 +20,7 @@ hero: {
   // ...
   image: {
     src: "/images/hero.jpg",
-    alt: "Recepção iluminada da clínica Odonto Aurora",
+    alt: "Recepção iluminada da clínica Odonto Aurora", // "Bright reception area of the Odonto Aurora clinic"
     width: 1200,
     height: 1400,
   },
@@ -31,14 +31,14 @@ team: {
     {
       name: "Dra. Helena Duarte",
       // ...
-      photo: { src: "/images/equipe-helena.jpg", alt: "Dra. Helena Duarte sorrindo no consultório", width: 600, height: 600 },
+      photo: { src: "/images/equipe-helena.jpg", alt: "Dra. Helena Duarte sorrindo no consultório", width: 600, height: 600 }, // "Dr. Helena Duarte smiling in the office"
     },
   ],
 },
 ```
 
-## Dicas
+## Tips
 
-- Prefira **JPG/WebP** com até ~300 KB; o `next/image` gera versões menores automaticamente.
-- Escreva um `alt` descritivo (acessibilidade e SEO).
-- Use apenas fotos com direito de uso (próprias, contratadas ou de bancos com licença adequada).
+- Prefer **JPG/WebP** up to ~300 KB; `next/image` automatically generates smaller versions.
+- Write a descriptive `alt` (accessibility and SEO).
+- Only use photos you have the right to use (your own, commissioned, or from stock sites with a proper license).
