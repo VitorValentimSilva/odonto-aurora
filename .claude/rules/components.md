@@ -6,8 +6,9 @@ paths:
 
 # Components and structure
 
-- Server Components by default. `"use client"` only in: header (scroll/Sheet), animations (`components/motion/*`,
-  `timeline`, `counter`), marquee, the booking form and providers.
+- Server Components by default. `"use client"` only where interactivity needs it: header (scroll/Sheet), theme toggle,
+  language switcher, animations (`components/motion/*`, `timeline`, `counter`), marquee, the booking form, providers
+  (`providers.tsx`, `site-provider.tsx`) and the interactive shadcn primitives in `components/ui`.
 - Motion: import `m` from `motion/react-m`. `providers.tsx` sets `LazyMotion` + `domAnimation` with `strict`, so
   **`motion.div` breaks the app**. Hooks (`useInView`, `useScroll`…) come from `motion/react`.
 - One section per file in `src/components/sections`, with a Portuguese anchor `id` (`#tratamentos`, `#agendar`…) and
