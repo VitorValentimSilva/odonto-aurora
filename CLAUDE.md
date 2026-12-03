@@ -58,8 +58,7 @@ npm run lhci         # após o build: Lighthouse CI (mobile ≥ 90 perf; demais 
 ```
 
 `screenshots`, `test:e2e` e `lhci` usam o Chromium do Playwright (`npm run browsers` roda antes, via scripts `pre*`);
-`CHROME_PATH` só troca o Chrome do Lighthouse. O `@playwright/test` fica fixo na
-versão do Chromium pré-instalado (`overrides.playwright-core` no package.json). Testes leem dados do DOM, nunca texto fixo.
+`CHROME_PATH` só troca o Chrome do Lighthouse. Testes leem dados do DOM, nunca texto fixo.
 
 ## Estrutura e convenções
 
