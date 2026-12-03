@@ -1,8 +1,8 @@
 // * Public URL of the site, used for SEO (canonical, Open Graph, sitemap, JSON-LD).
 // * Order of priority:
-// * 1. `NEXT_PUBLIC_SITE_URL` (optional, for a custom domain);
-// * 2. Project production domain on Vercel (a system variable, populated automatically upon deployment);
-// * 3. The default value defined in `site.ts`.
+// * 1. `NEXT_PUBLIC_SITE_URL` (optional, for a custom domain).
+// * 2. The Vercel production domain (a system variable filled in automatically on deploy).
+// * 3. The fallback passed in, which is the default URL defined in `site.ts`.
 
 export function resolveSiteUrl(fallback: string) {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL;

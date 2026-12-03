@@ -2,13 +2,13 @@ import { expect, test } from "@playwright/test";
 
 import { localized } from "./helpers";
 
-test("The theme follows the system default.", async ({ page }) => {
+test("theme follows the system default", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(localized("/"));
   await expect(page.locator("html")).toHaveClass(/dark/);
 });
 
-test("Button toggles between light → dark → system and remembers the choice", async ({
+test("theme button cycles light, dark and system and remembers the choice", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });

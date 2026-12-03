@@ -1,13 +1,13 @@
-/* Elementos compartilhados pelas imagens geradas com next/og. */
+// * Shared elements for the images generated with next/og.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { defaultLocale, sites } from "@/config/site";
 
-// Logo e cores são iguais em todos os idiomas.
+// * Logo and colors are the same in every language.
 const site = sites[defaultLocale];
 
-/** Plus Jakarta Sans (licença OFL) embutida para gerar as imagens no build, sem rede. */
+/** Plus Jakarta Sans (OFL license) bundled locally so the images are generated at build time without network access. */
 export async function loadOgFonts() {
   const dir = join(process.cwd(), "src/assets/fonts");
   const [medium, extraBold] = await Promise.all([
@@ -30,10 +30,10 @@ export async function loadOgFonts() {
   ];
 }
 
-/** Cores da marca em hex (o next/og não lê variáveis CSS). */
+/** Brand colors in hex (next/og cannot read CSS variables). */
 export const brandColors = site.theme;
 
-/** Logo (glifo de site.brand.logo) para as imagens geradas. */
+/** Logo (the `site.brand.logo` glyph) for the generated images. */
 export function BrandMark({ size }: { size: number }) {
   const { glyph, accent } = site.brand.logo;
   return (

@@ -24,7 +24,7 @@ function format(stat: Stat, value: number, locale: string) {
 
 const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - 2 ** (-10 * t));
 
-/** Número que conta de 0 até o valor quando entra na tela. */
+/** Number that counts from 0 up to the value when it enters the viewport. */
 export function Counter({
   stat,
   locale,

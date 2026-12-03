@@ -41,9 +41,9 @@ import {
 type IconComponent = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 
 /**
- * Mapa de ícones disponíveis para o `site.ts`.
- * O conteúdo referencia ícones por nome (string), assim o arquivo de
- * configuração continua sendo dados puros e fácil de trocar.
+ * Icons available to `site.ts`.
+ * The content refers to icons by name (a string), so the config file
+ * stays plain, serializable data that is easy to change.
  */
 export const icons = {
   accessibility: Accessibility,

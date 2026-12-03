@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   items: Testimonial[];
-  /** Nome acessível da região rolável (título da seção). */
+  /** Accessible name of the scrollable region (the section title). */
   label: string;
   starsLabel: string;
   pauseLabel: string;
@@ -48,8 +48,8 @@ function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
 }
 
 /**
- * Marquee infinito em CSS. Pausa no hover/foco, tem botão de pausa (WCAG 2.2.2)
- * e vira uma lista com rolagem horizontal quando "reduzir movimento" está ativo.
+ * Infinite CSS marquee. Pauses on hover/focus, has a pause button (WCAG 2.2.2)
+ * and becomes a horizontally scrollable list when "reduce motion" is on.
  */
 export function TestimonialsMarquee({
   items,
@@ -83,7 +83,7 @@ export function TestimonialsMarquee({
               <Card t={t} starsLabel={starsLabel} />
             </li>
           ))}
-          {/* cópia para o loop contínuo — escondida de leitores de tela */}
+          {/* * Copy for the seamless loop, hidden from screen readers */}
           {items.map((t) => (
             <li
               key={`${t.name}-copy`}

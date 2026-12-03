@@ -5,8 +5,8 @@ import { Illustration } from "@/components/illustrations";
 import { getSite } from "@/lib/i18n";
 
 /**
- * Composição visual do hero feita só com SVG, gradientes e cartões.
- * Se `site.hero.image` estiver definido, a foto entra no lugar da ilustração.
+ * Hero visual composition made only of SVG, gradients and cards.
+ * If `site.hero.image` is set, the photo replaces the illustration.
  */
 export async function HeroVisual() {
   const site = await getSite();
@@ -14,13 +14,13 @@ export async function HeroVisual() {
 
   return (
     <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[30rem] sm:aspect-square lg:max-w-none">
-      {/* halo */}
+      {/* * Halo */}
       <div
         aria-hidden="true"
         className="absolute inset-[6%] rounded-full bg-[radial-gradient(circle_at_30%_30%,var(--glow-warm),transparent_60%),radial-gradient(circle_at_70%_70%,var(--glow-cool),transparent_60%)] blur-2xl"
       />
 
-      {/* cartão principal */}
+      {/* * Main card */}
       <div className="absolute inset-[8%] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-primary to-primary-deep shadow-lift">
         {image ? (
           <Image
@@ -37,7 +37,7 @@ export async function HeroVisual() {
         )}
       </div>
 
-      {/* cartão: plano de tratamento */}
+      {/* * Card: treatment plan */}
       <div className="absolute top-[3%] left-0 max-w-[60%] animate-float rounded-2xl border border-white/60 bg-card/95 px-3 py-2.5 shadow-lift backdrop-blur sm:max-w-60 sm:p-4 dark:border-white/10">
         <p className="text-xs font-medium text-muted-foreground">
           {visual.cardTitle}
@@ -58,7 +58,7 @@ export async function HeroVisual() {
         </ul>
       </div>
 
-      {/* cartão: avaliação */}
+      {/* * Card: rating */}
       <div className="absolute right-0 bottom-[20%] flex animate-float-slow items-center gap-2.5 rounded-2xl border border-white/60 bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-3s] sm:bottom-[16%] sm:gap-3 sm:p-3 sm:pr-4 dark:border-white/10">
         <span className="grid size-9 place-items-center rounded-xl bg-accent text-accent-foreground sm:size-10">
           <Star className="size-5 fill-current" aria-hidden="true" />
@@ -73,7 +73,7 @@ export async function HeroVisual() {
         </span>
       </div>
 
-      {/* cartão: próximo horário */}
+      {/* * Card: next appointment */}
       <div className="absolute bottom-[1%] left-0 flex animate-float items-center gap-2.5 rounded-2xl border border-white/60 bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-1.5s] sm:left-[6%] sm:gap-3 sm:p-3 sm:pr-4 dark:border-white/10">
         <span className="grid size-9 place-items-center rounded-xl bg-secondary text-primary sm:size-10">
           <CalendarClock className="size-5" aria-hidden="true" />

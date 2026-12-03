@@ -13,8 +13,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  qualidade:
-    name: Lint, build, E2E e Lighthouse
+  quality:
+    name: Lint, build, E2E and Lighthouse
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,7 +25,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Instalar dependências
+      - name: Install dependencies
         run: npm ci
 
       - name: Format
@@ -37,21 +37,21 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Instalar Chromium do Playwright
+      - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Testes E2E (Playwright + axe)
+      - name: E2E tests (Playwright + axe)
         run: npm run test:e2e
 
-      - name: Lighthouse CI (mobile e desktop)
+      - name: Lighthouse CI (mobile and desktop)
         run: npm run lhci
 
-      - name: Relatórios
+      - name: Reports
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: relatorios
-          # .lighthouseci/ é pasta oculta: sem isto o upload-artifact a ignora
+          name: reports
+          # * .lighthouseci/ is a hidden folder: without this, upload-artifact skips it.
           include-hidden-files: true
           path: |
             playwright-report/

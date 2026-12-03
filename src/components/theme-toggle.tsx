@@ -18,7 +18,7 @@ const icons = { light: Sun, dark: Moon, system: Monitor } satisfies Record<
 
 const noop = () => () => {};
 
-/** Alterna entre claro → escuro → sistema. Só mostra o estado real depois de montar (evita divergência de hidratação). */
+/** Cycles through light → dark → system. Shows the real state only after mounting (avoids a hydration mismatch). */
 export function ThemeToggle({ className }: { className?: string }) {
   const site = useSite();
   const { theme, setTheme } = useTheme();

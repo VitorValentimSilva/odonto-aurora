@@ -1,7 +1,7 @@
 import type { SiteConfig, Treatment } from "@/config/types";
 import { homeHref, itemPath, localePath } from "@/lib/paths";
 
-/** Dados estruturados schema.org gerados a partir do site.ts. */
+/** schema.org structured data (JSON-LD) built from `site.ts`. */
 export function buildLocalBusinessJsonLd(site: SiteConfig) {
   return {
     "@context": "https://schema.org",
@@ -70,7 +70,7 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
   };
 }
 
-/** JSON-LD da página de um item: o item, a trilha de navegação e o FAQ. */
+/** JSON-LD for a treatment page: the treatment itself, the breadcrumb trail and the FAQ. */
 export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
   const url = `${site.url}${itemPath(site, item.slug)}`;
   const page = site.treatments.page;

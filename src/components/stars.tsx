@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 import { fill } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
-/** Estrelas de avaliação. `labelTemplate` vem de `site.ui.starsLabel` (modelo com {rating}). */
+/** Rating stars. `labelTemplate` comes from `site.ui.starsLabel` (a template with `{rating}`). */
 export function Stars({
   rating,
   labelTemplate,

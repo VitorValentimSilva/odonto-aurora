@@ -1,7 +1,7 @@
 import type { IllustrationName } from "@/components/illustrations";
 import type { IconName } from "@/lib/icons";
 
-// * Optional photo (place the file in /public/images and specify the path here).
+// * Optional photo (put the file in /public/images and set its path here).
 export type OptionalImage = {
   src: string;
   alt: string;
@@ -28,7 +28,7 @@ export type SectionHeading = {
 
 export type Stat = {
   value: number;
-  // * Decimal places displayed (e.g., 4.9 → 1).
+  // * Decimal places shown (e.g. 4.9 → 1).
   decimals?: number;
   prefix?: string;
   suffix?: string;
@@ -40,11 +40,11 @@ export type Treatment = {
   title: string;
   description: string;
   highlights: string[];
-  // * Optional price displayed on the menu (e.g., a restaurant menu).
+  // * Optional price shown on the treatment card and page.
   price?: string;
-  // * Final part of the item page URL (e.g., /menu/<slug>).
+  // * Last segment of the treatment page URL (e.g. /tratamentos/<slug>).
   slug: string;
-  // * Item page content.
+  // * Content of the treatment page.
   details: {
     metaDescription: string;
     intro: string;
@@ -58,7 +58,7 @@ export type Differential = {
   icon: IconName;
   title: string;
   description: string;
-  // * "wide" occupies two columns in the Bento grid (desktop).
+  // * "wide" spans two columns in the bento grid (desktop).
   size?: "default" | "wide";
 };
 
@@ -92,9 +92,9 @@ export type FaqItem = {
 export type OpeningHours = {
   label: string;
   hours: string;
-  /** schema.org: dias da semana (ex.: ["Monday", "Tuesday"]). */
+  /** schema.org days of the week (e.g. ["Monday", "Tuesday"]). */
   days: string[];
-  /** Horário contínuo. Para turnos (ex.: almoço e jantar), use `slots`. */
+  /** Continuous opening hours. For split shifts (e.g. morning and afternoon), use `slots`. */
   opens: string;
   closes: string;
   slots?: { opens: string; closes: string }[];
@@ -110,17 +110,17 @@ export type SocialLink = {
 export type FormOption = { value: string; label: string };
 
 export type SiteConfig = {
-  /** URL de produção (usada em SEO, sitemap e Open Graph). */
+  /** Production URL (used in SEO, sitemap and Open Graph). */
   url: string;
-  /** Código do idioma na rota (ex.: "pt", "en"). */
+  /** Language code in the route (e.g. "pt", "en"). */
   code: string;
-  /** Prefixo das URLs deste idioma ("" para o idioma padrão, "/en" para inglês). */
+  /** URL prefix for this language ("" for the default language, "/en" for English). */
   pathPrefix: string;
-  /** Nome do idioma no seletor (no próprio idioma). */
+  /** Language name shown in the selector (written in that language). */
   languageName: string;
-  /** Formato Open Graph (ex.: pt_BR). */
+  /** Open Graph locale (e.g. pt_BR). */
   locale: string;
-  /** Atributo lang do HTML (ex.: pt-BR). */
+  /** HTML `lang` attribute (e.g. pt-BR). */
   lang: string;
 
   brand: {
@@ -128,16 +128,16 @@ export type SiteConfig = {
     shortName: string;
     slogan: string;
     description: string;
-    /** Tipo schema.org do negócio (ex.: "Dentist", "Restaurant", "PetStore"). */
+    /** schema.org type of the business (e.g. "Dentist", "Restaurant", "PetStore"). */
     schemaType: string;
     priceRange: string;
-    /** schema.org `servesCuisine` (restaurantes). */
+    /** schema.org `servesCuisine` (restaurants only). */
     servesCuisine?: string[];
-    /** Logo: glifo branco (path SVG em viewBox 0 0 40 40) + traço de destaque opcional. */
+    /** Logo: white glyph (SVG path in a 0 0 40 40 viewBox) plus an optional accent stroke. */
     logo: { glyph: string; accent?: string };
   };
 
-  /** Cores em hex para o que não lê CSS: imagem Open Graph, ícones gerados e manifest. */
+  /** Hex colors for things that cannot read CSS: the Open Graph image, generated icons and the manifest. */
   theme: {
     primary: string;
     primaryDark: string;
@@ -145,7 +145,7 @@ export type SiteConfig = {
     warmLight: string;
     background: string;
     backgroundTint: string;
-    /** Fundo do modo escuro (themeColor do navegador). */
+    /** Dark mode background (browser `themeColor`). */
     backgroundDark: string;
     foreground: string;
   };
@@ -155,12 +155,12 @@ export type SiteConfig = {
     description: string;
     keywords: string[];
     ogImageAlt: string;
-    /** Tipo schema.org de cada item de `treatments` (ex.: "MedicalProcedure", "MenuItem"). */
+    /** schema.org type of each item in `treatments` (e.g. "MedicalProcedure", "MenuItem"). */
     serviceSchemaType: string;
   };
 
   contact: {
-    /** Somente dígitos, com DDI + DDD (ex.: 5519999999999). */
+    /** Digits only, with country code + area code (e.g. 5519999999999). */
     whatsapp: string;
     whatsappDisplay: string;
     whatsappLabel: string;
@@ -187,7 +187,7 @@ export type SiteConfig = {
 
   author: { name: string; url: string };
 
-  /** ids das âncoras de cada seção (aparecem na URL, ex.: /#cardapio). */
+  /** Anchor ids of each section (they show up in the URL, e.g. /#tratamentos). */
   sections: {
     home: string;
     treatments: string;
@@ -212,7 +212,7 @@ export type SiteConfig = {
     homeLabel: string;
     mainNavLabel: string;
     whatsappFab: string;
-    /** Modelo com {rating}. */
+    /** Template with {rating}. */
     starsLabel: string;
     externalLinkHint: string;
     pauseAnimation: string;
@@ -220,10 +220,9 @@ export type SiteConfig = {
     closeNotification: string;
     playAnimation: string;
     notFound: { title: string; description: string; cta: CTA };
-    /** Seletor de tema: nome de cada modo e rótulo do botão. */
-    /** `toggle` é um modelo com {mode}. */
+    /** Theme selector: name of each mode and the button label; `toggle` is a template with {mode}. */
     theme: { toggle: string; light: string; dark: string; system: string };
-    /** Seletor de idioma. */
+    /** Language selector. */
     language: { label: string };
   };
 
@@ -237,7 +236,7 @@ export type SiteConfig = {
     secondaryCta: CTA;
     trustBadges: { icon: IconName; label: string }[];
     visual: {
-      /** Ilustração SVG do hero (ver `src/components/illustrations`). */
+      /** Hero SVG illustration (see `src/components/illustrations`). */
       illustration: IllustrationName;
       cardTitle: string;
       cardSubtitle: string;
@@ -255,11 +254,11 @@ export type SiteConfig = {
     heading: SectionHeading;
     items: Treatment[];
     cta: CTA;
-    /** Rótulo do link de cada card para a página do item. */
+    /** Label of each card's link to the treatment page. */
     cardLinkLabel: string;
-    /** Primeiro segmento da URL das páginas de item (ex.: "cardapio" → /cardapio/<slug>). */
+    /** First URL segment of the treatment pages (e.g. "tratamentos" → /tratamentos/<slug>). */
     basePath: string;
-    /** Textos da página de item. */
+    /** Texts of the treatment page. */
     page: {
       breadcrumbHome: string;
       breadcrumbLabel: string;
@@ -280,12 +279,12 @@ export type SiteConfig = {
   payment: {
     heading: SectionHeading;
     insurancesTitle: string;
-    /** Ícone do card da lista (padrão: shieldCheck). */
+    /** Icon of the list card (default: shieldCheck). */
     insurancesIcon?: IconName;
     insurances: string[];
     methodsTitle: string;
     methods: { icon: IconName; label: string }[];
-    /** Card de destaque (padrão de ícone: creditCard). */
+    /** Highlight card (default icon: creditCard). */
     installments: { title: string; description: string; icon?: IconName };
     note: string;
   };
@@ -315,7 +314,7 @@ export type SiteConfig = {
         period: string;
         messageMax: string;
       };
-      /** Mensagem enviada ao WhatsApp: abertura + rótulo de cada campo. */
+      /** Message sent to WhatsApp: an intro plus the label of each field. */
       whatsappMessage: {
         intro: string;
         fields: {
@@ -330,9 +329,9 @@ export type SiteConfig = {
     };
   };
 
-  /** Política de privacidade. */
+  /** Privacy policy. */
   privacy: {
-    /** Segmento da URL (ex.: "privacidade" → /privacidade). */
+    /** URL segment (e.g. "privacidade" → /privacidade). */
     path: string;
     title: string;
     description: string;
@@ -340,7 +339,7 @@ export type SiteConfig = {
     updatedAt: string;
     intro: string;
     sections: { heading: string; paragraphs: string[] }[];
-    /** Texto do link no rodapé e no formulário. */
+    /** Link text in the footer and in the form. */
     linkLabel: string;
     backLabel: string;
   };

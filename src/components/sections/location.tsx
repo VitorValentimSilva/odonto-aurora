@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getSite } from "@/lib/i18n";
 import { buildMapsUrl } from "@/lib/links";
 
-/** Mapa ilustrativo em SVG (sem iframe, sem requisições externas). */
+/** Illustrative SVG map (no iframe, no external requests). */
 function MapIllustration({ caption }: { caption: string }) {
   return (
     <div className="relative h-full min-h-64 overflow-hidden rounded-3xl bg-map-bg">

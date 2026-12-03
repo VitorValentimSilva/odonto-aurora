@@ -3,8 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 const PORT = Number(process.env.PORT ?? 3000);
 const baseURL = process.env.BASE_URL ?? `http://localhost:${PORT}`;
 
-//* End-to-end tests run against the production build (after executing `npm run build`).
-//* The tests read data directly from the DOM, so they apply to any content on the site.
+// * End-to-end tests run against the production build (after executing `npm run build`).
+// * The tests read data directly from the DOM, so they apply to any content on the site.
 export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: true,

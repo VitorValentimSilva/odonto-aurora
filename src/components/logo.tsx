@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 type LogoData = SiteConfig["brand"]["logo"];
 
-/** Marca: glifo do negócio (site.brand.logo) sobre um quadrado em gradiente da cor primária. */
+/** Brand mark: the business glyph (`site.brand.logo`) on a square with a primary-color gradient. */
 export function LogoMark({
   logo,
   className,

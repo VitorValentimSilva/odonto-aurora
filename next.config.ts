@@ -52,7 +52,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // * Disabled: with this setting, the first visit to a non-existent URL (e.g., /cardapio/xyz)
+  // * Disabled: with this setting, the first visit to a non-existent URL (e.g., /tratamentos/xyz)
   // * would return a 200 status code along with a "not found" page (a "soft 404"), because the
   // * shell was sent before the `notFound()` function was triggered.
   partialPrefetching: false,

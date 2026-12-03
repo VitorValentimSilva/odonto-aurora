@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { localized } from "./helpers";
 
-test("The form validates fields and opens WhatsApp with the message already prepared.", async ({
+test("form validates fields and opens WhatsApp with the message prepared", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -25,7 +25,7 @@ test("The form validates fields and opens WhatsApp with the message already prep
 
   await expect(form).toBeVisible();
 
-  // * 1) Sending empty input → error messages, nothing opens.
+  // * 1) Submitting the empty form shows error messages and opens nothing.
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('[aria-invalid="true"]').first()).toBeVisible();
 
@@ -40,7 +40,7 @@ test("The form validates fields and opens WhatsApp with the message already prep
     ),
   ).toBe(0);
 
-  // * 2) Fills.
+  // * 2) Fill in the fields.
   await form.locator('input[name="name"]').fill("Maria Teste");
   await form.locator('input[name="phone"]').pressSequentially("19987654321");
   await expect(form.locator('input[name="phone"]')).toHaveValue(

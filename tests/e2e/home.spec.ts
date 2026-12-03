@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 
 import { collectErrors, localized, scrollThrough } from "./helpers";
 
-test.describe("Home page.", () => {
-  test("Loads without console errors and with a single h1.", async ({
+test.describe("Home page", () => {
+  test("loads without console errors and with a single h1", async ({
     page,
   }) => {
     const errors = collectErrors(page);
@@ -18,7 +18,7 @@ test.describe("Home page.", () => {
     expect(errors).toEqual([]);
   });
 
-  test("All internal links (#) point to existing elements.", async ({
+  test("all internal links (#) point to existing elements", async ({
     page,
   }) => {
     await page.goto(localized("/"));
@@ -34,7 +34,7 @@ test.describe("Home page.", () => {
     expect(broken).toEqual([]);
   });
 
-  test("External links open in a new tab with a secure rel attribute.", async ({
+  test("external links open in a new tab with a secure rel attribute", async ({
     page,
   }) => {
     await page.goto(localized("/"));
@@ -49,7 +49,7 @@ test.describe("Home page.", () => {
   });
 
   for (const width of [360, 768, 1024, 1440]) {
-    test(`no horizontal scrolling at ${width}px`, async ({ page }) => {
+    test(`has no horizontal scrolling at ${width}px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(localized("/"));
       await scrollThrough(page);
@@ -94,7 +94,7 @@ test.describe("Home page.", () => {
   }
 });
 
-test("The 404 page responds with a 404 status and the relevant content.", async ({
+test("404 page responds with a 404 status and relevant content", async ({
   page,
 }) => {
   const response = await page.goto(localized("/pagina-que-nao-existe"));
@@ -109,7 +109,7 @@ test("The 404 page responds with a 404 status and the relevant content.", async 
   expect(await page.title()).not.toMatch(/could not be found/i);
 });
 
-test("Security headers present.", async ({ request }) => {
+test("security headers are present", async ({ request }) => {
   const res = await request.get("/");
   const headers = res.headers();
 
@@ -121,7 +121,7 @@ test("Security headers present.", async ({ request }) => {
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 
-test("SEO files provide answers.", async ({ request }) => {
+test("SEO files respond with 200", async ({ request }) => {
   for (const path of [
     "/robots.txt",
     "/sitemap.xml",

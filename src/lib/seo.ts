@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { defaultLocale, sites } from "@/config/site";
 import type { SiteConfig } from "@/config/types";
 
-// * canonical + hreflang for a page.
-// * `pathFor` returns the page path for each language
-// * (or null if it does not exist in that language).
+// * Builds the canonical URL and hreflang alternates for a page.
+// * `pathFor` returns the page path for a given language
+// * (or null if the page does not exist in that language).
 export function alternatesFor(
   current: SiteConfig,
   pathFor: (site: SiteConfig) => string | null,

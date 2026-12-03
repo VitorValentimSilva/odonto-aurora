@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 import { localized } from "./helpers";
 
-test("Privacy policy opens from the footer.", async ({ page }) => {
+test("privacy policy opens from the footer", async ({ page }) => {
   await page.goto(localized("/"));
 
   const link = page.locator('footer a[data-testid="privacy-link"]');
@@ -18,7 +18,7 @@ test("Privacy policy opens from the footer.", async ({ page }) => {
   expect(await page.locator("main:visible h2").count()).toBeGreaterThan(2);
 });
 
-test("The privacy page menu leads to sections on the home page.", async ({
+test("privacy page menu leads to sections on the home page", async ({
   page,
   isMobile,
 }) => {
@@ -47,7 +47,7 @@ test("The privacy page menu leads to sections on the home page.", async ({
   await expect(page.locator(id)).toBeInViewport();
 });
 
-test("The form contains a link to the privacy policy.", async ({ page }) => {
+test("booking form contains a link to the privacy policy", async ({ page }) => {
   await page.goto(localized("/"));
   await page.evaluate(() =>
     document

@@ -178,7 +178,7 @@ try {
       const offenders = await page.evaluate(findOverflowing);
 
       console.log(
-        `[${locale.name}] ${t.name} (${t.width}px): ${offenders.length ? "⚠️ elementos vazando:\n  " + offenders.join("\n  ") : "sem rolagem horizontal ✓"}`,
+        `[${locale.name}] ${t.name} (${t.width}px): ${offenders.length ? "⚠️ overflowing elements:\n  " + offenders.join("\n  ") : "no horizontal scrolling ✓"}`,
       );
 
       if (!t.save) {

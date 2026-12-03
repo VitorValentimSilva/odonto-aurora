@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
 
 type FormCopy = ClientSite["booking"]["form"];
 
-/** Esquema de validação com as mensagens do idioma atual. */
+/** Validation schema using the current language's messages. */
 function makeSchema(copy: FormCopy) {
   const treatmentValues = copy.treatment.options.map((o) => o.value);
   const periodValues = copy.period.options.map((o) => o.value);

@@ -2,7 +2,7 @@ import { createElement, type SVGProps } from "react";
 
 import { icons, type IconName } from "@/lib/icons";
 
-/** Renderiza um ícone do mapa `src/lib/icons.ts` pelo nome (útil quando o nome vem do site.ts). */
+/** Renders an icon from the `src/lib/icons.ts` map by name (useful when the name comes from site.ts). */
 export function Icon({
   name,
   ...props

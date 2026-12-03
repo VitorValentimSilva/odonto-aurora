@@ -1,4 +1,4 @@
-// * Keep only digits (max. 11: area code + 9 digits).
+// * Keeps only the digits, up to `max` (11 by default: area code + 9 digits).
 export function onlyDigits(value: string, max = 11) {
   return value.replace(/\D/g, "").slice(0, max);
 }
@@ -17,7 +17,7 @@ export function formatBrazilianPhone(value: string) {
 }
 
 // * Valid with area code: 10 digits (landline) or 11 digits
-// * (mobile, starting with 9).
+// * (mobile, where the digit after the area code is 9).
 export function isValidBrazilianPhone(value: string) {
   const d = onlyDigits(value, 20);
 

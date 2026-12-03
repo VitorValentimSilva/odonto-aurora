@@ -1,16 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// * Languages ​​by URL prefix: Portuguese with no prefix ("/", "/cardapio/…") and English under "/en/…".
-// * The routes are located under `app/[lang]`; here, Portuguese is internally rewritten to "/pt/…".
-// * Keep these lists the same as those in `src/config/site.ts`
-// * (the proxy does not care about the site's content).
+// * Picks the language from the URL prefix: Portuguese has no prefix ("/", "/tratamentos/…") and English lives under "/en/…".
+// * Routes live under `app/[lang]`, so Portuguese requests are rewritten internally to "/pt/…".
+// ! Keep these two constants in sync with the languages in `src/config/site.ts`.
+// ? The proxy does not import the site config, so it stays light and independent of the content.
 const DEFAULT_LOCALE = "pt";
 const PREFIXED_LOCALES = ["en"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // * "/pt/…" is not a public URL: it redirects to the version without the prefix.
+  // * "/pt/…" is not a public URL, so redirect it to the same path without the prefix.
   if (
     pathname === `/${DEFAULT_LOCALE}` ||
     pathname.startsWith(`/${DEFAULT_LOCALE}/`)
@@ -36,8 +36,8 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // * Everything, except for internal Next files, images generated at the root,
-  // * and files with an extension.
+  // * Match every path except Next internals, the generated root images and metadata files,
+  // * and any path with a file extension.
   matcher: [
     "/((?!_next|icon|apple-icon|manifest.webmanifest|robots.txt|sitemap.xml|.*\\..*).*)",
   ],

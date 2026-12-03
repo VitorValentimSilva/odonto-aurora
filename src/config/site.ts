@@ -2,26 +2,17 @@ import { resolveSiteUrl } from "@/lib/site-url";
 
 import type { SiteConfig } from "./types";
 
-/**
- * ============================================================================
- *  CONTEÚDO DO SITE
- * ============================================================================
- *  Todo texto, número, contato e link do negócio vive aqui.
- *  Para transformar o site em outro negócio (restaurante, pet shop, estúdio…),
- *  edite este arquivo — os componentes não precisam ser alterados.
- *
- *  ⚠️ "Odonto Aurora" é uma clínica FICTÍCIA criada para portfólio.
- *  Telefones, endereço, CROs e depoimentos são inventados.
- * ============================================================================
- */
+// * Site content: every text, number, contact and link of the business lives here.
+// * To turn the site into another business (restaurant, pet shop, studio…),
+// * edit this file; the components do not need to change.
+// ! "Odonto Aurora" is a FICTIONAL clinic made for a portfolio.
+// ! Phone numbers, address, CRO registrations and testimonials are made up.
 
 const whatsapp = "5519999999999";
 
 const siteUrl = resolveSiteUrl("https://odonto-aurora.vercel.app");
 
-/* ----------------------------------------------------------------------------
- * Português (idioma padrão, sem prefixo na URL)
- * ------------------------------------------------------------------------- */
+// * Portuguese (default language, no URL prefix).
 const pt: SiteConfig = {
   url: siteUrl,
   code: "pt",
@@ -139,7 +130,7 @@ const pt: SiteConfig = {
     registry: "CRO-SP 000.001",
   },
 
-  /** Troque pelo seu nome e link (GitHub, LinkedIn, site…). */
+  // * Replace with your own name and link (GitHub, LinkedIn, website…).
   author: {
     name: "Vitor Valentim Silva",
     url: "https://github.com/vitorvalentimsilva",
@@ -922,11 +913,9 @@ const pt: SiteConfig = {
   },
 };
 
-/* ----------------------------------------------------------------------------
- * English (/en)
- * ------------------------------------------------------------------------- */
+// * English (/en).
 const en: SiteConfig = {
-  // o que não é texto vem do português
+  // * Everything that is not text is reused from the Portuguese config.
   ...pt,
   code: "en",
   pathPrefix: "/en",
@@ -1732,7 +1721,7 @@ const en: SiteConfig = {
   },
 };
 
-/** Conteúdo por idioma. O primeiro é o padrão (sem prefixo na URL). */
+/** Content per language. The first one is the default (no URL prefix). */
 export const sites = { pt, en } satisfies Record<string, SiteConfig>;
 
 export type Locale = keyof typeof sites;
