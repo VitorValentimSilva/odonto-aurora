@@ -8,11 +8,11 @@ Landing page moderna, rápida e acessível para uma clínica odontológica fict�
 um site real de agência: tipografia caprichada, paleta "saúde premium", animações sutis com Motion e agendamento que
 termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambiente**.
 
-**Demo:** https://odonto-aurora.vercel.app
+**Demo:** [odonto-aurora.vercel.app](https://odonto-aurora.vercel.app)
 
 > 🔀 **Mesmo template, outro negócio:** a branch `restaurante` traz este site trocado para um restaurante fictício
 > (Alecrim & Brasa) — só `site.ts`, paleta, ilustração e logo mudam, os componentes são os mesmos.
-> Demo do restaurante: https://alecrim-e-brasa.vercel.app
+> Demo do restaurante: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
 | Desktop (1440px) | Mobile (375px) |
 | --- | --- |
@@ -130,7 +130,7 @@ Para transformar o site em um restaurante, pet shop, estúdio etc.:
 
 ## Estrutura
 
-```
+```text
 src/
   app/                 layout, página, metadata, OG image, sitemap, robots, manifest
   config/              site.ts (conteúdo) e types.ts (tipos)

@@ -8,11 +8,11 @@ A modern, fast and accessible landing page for a fictional dental clinic in Camp
 agency website: polished typography, a "premium health" palette, subtle Motion animations and appointment booking that
 ends straight in WhatsApp — **no backend, no database and no environment variables**.
 
-**Demo:** https://odonto-aurora.vercel.app (English version: https://odonto-aurora.vercel.app/en)
+**Demo:** [odonto-aurora.vercel.app](https://odonto-aurora.vercel.app) (English version: [/en](https://odonto-aurora.vercel.app/en))
 
 > 🔀 **Same template, different business:** the `restaurante` branch turns this site into a fictional restaurant
 > (Alecrim & Brasa) — only `site.ts`, the palette, the illustration and the logo change; the components are the same.
-> Restaurant demo: https://alecrim-e-brasa.vercel.app
+> Restaurant demo: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
 | Desktop (1440px) | Mobile (375px) |
 | --- | --- |
@@ -131,7 +131,7 @@ To turn the site into a restaurant, pet shop, studio, etc.:
 
 ## Structure
 
-```
+```text
 src/
   app/                 layout, page, metadata, OG image, sitemap, robots, manifest
   config/              site.ts (content) and types.ts (types)
