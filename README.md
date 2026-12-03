@@ -1,149 +1,152 @@
-# Odonto Aurora — landing page de clínica odontológica
+# Odonto Aurora — dental clinic landing page
 
-> **Projeto fictício para portfólio.** A clínica, os profissionais, os CROs, os convênios e os depoimentos são inventados.
+**English** | [Português](README.pt-BR.md)
 
-Landing page moderna, rápida e acessível para uma clínica odontológica fictícia em Campinas – SP. Feita para parecer
-um site real de agência: tipografia caprichada, paleta "saúde premium", animações sutis com Motion e agendamento que
-termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambiente**.
+> **Fictional portfolio project.** The clinic, dentists, license numbers, insurance plans and testimonials are made up.
 
-**Demo:** https://odonto-aurora.vercel.app
+A modern, fast and accessible landing page for a fictional dental clinic in Campinas, Brazil. Built to look like a real
+agency website: polished typography, a "premium health" palette, subtle Motion animations and appointment booking that
+ends straight in WhatsApp — **no backend, no database and no environment variables**.
 
-> 🔀 **Mesmo template, outro negócio:** a branch `restaurante` traz este site trocado para um restaurante fictício
-> (Alecrim & Brasa) — só `site.ts`, paleta, ilustração e logo mudam, os componentes são os mesmos.
-> Demo do restaurante: https://alecrim-e-brasa.vercel.app
+**Demo:** [odonto-aurora.vercel.app](https://odonto-aurora.vercel.app) (English version: [/en](https://odonto-aurora.vercel.app/en))
+
+> 🔀 **Same template, different business:** the `restaurante` branch turns this site into a fictional restaurant
+> (Alecrim & Brasa) — only `site.ts`, the palette, the illustration and the logo change; the components are the same.
+> Restaurant demo: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
 | Desktop (1440px) | Mobile (375px) |
 | --- | --- |
-| <img src="docs/screenshots/desktop.png" alt="Página completa no desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Página completa no celular" width="220" /> |
+| <img src="docs/screenshots/desktop.png" alt="Full page on desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Full page on mobile" width="220" /> |
 
-> 🎨 Veja a [revisão de design com antes/depois](docs/revisao-design.md) (10 pontos de visual/UX corrigidos).
+> 🎨 See the [design review with before/after](docs/revisao-design.md) (10 visual/UX fixes, in Portuguese).
 
 ## Stack
 
-- **Next.js 16** (App Router, Server Components por padrão, Cache Components) + **TypeScript** estrito
-- **Tailwind CSS 4** + **shadcn/ui** (Radix) com tokens de tema próprios
-- **Motion** (`motion/react`, com `LazyMotion`) para animações
-- **lucide-react** para ícones · **next/font** com Plus Jakarta Sans (títulos) e Inter (texto)
-- **react-hook-form** + **zod** no formulário · **sonner** para notificações
-- **Playwright** + **axe** (testes E2E e de acessibilidade), **Lighthouse CI** e **GitHub Actions**
-- **Playwright** (dev) também para os screenshots
+- **Next.js 16** (App Router, Server Components by default, Cache Components) + strict **TypeScript**
+- **Tailwind CSS 4** + **shadcn/ui** (Radix) with custom theme tokens
+- **Motion** (`motion/react`, with `LazyMotion`) for animations
+- **lucide-react** for icons · **next/font** with Plus Jakarta Sans (headings) and Inter (body)
+- **react-hook-form** + **zod** for the form · **sonner** for notifications
+- **Playwright** + **axe** (E2E and accessibility tests), **Lighthouse CI** and **GitHub Actions**
+- **Playwright** (dev) also for the screenshots
 
-## Funcionalidades
+## Features
 
-- **Conteúdo 100% centralizado** em [`src/config/site.ts`](src/config/site.ts) (tipado) — troque o arquivo e tenha outro negócio
-- Header fixo com blur ao rolar, menu mobile (Sheet) acessível e destaque da seção ativa
-- **Modo escuro** (claro/escuro/sistema, sem "piscar") com paleta própria em tokens — prints em
-  [`docs/screenshots/desktop-dark.png`](docs/screenshots/desktop-dark.png) e [`mobile-dark.png`](docs/screenshots/mobile-dark.png)
-- Hero com composição em SVG/gradientes (sem fotos) e animação de entrada em CSS (não atrasa o LCP)
-- Contadores animados ao entrar na tela, cards com hover animado, bento grid, timeline que "preenche" com a rolagem
-- Equipe com avatares de iniciais (aceita foto opcional via `next/image`)
-- Depoimentos em marquee com pausa (hover, foco e botão) e fallback estático para "reduzir movimento"
-- FAQ com Accordion, convênios em chips, "parcelamos em até 12x"
-- **Página para cada tratamento** (`/tratamentos/<slug>`) com descrição longa, o que está incluso, FAQ próprio, "outros
-  tratamentos", metadata e JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), geradas a partir do `site.ts`
-- **Política de privacidade (LGPD)** em `/privacidade`, com link no rodapé e no formulário (inclui dados de saúde).
-  Sem aviso de cookies porque o site não usa cookies nem rastreamento (só a preferência de tema fica no `localStorage`)
-- **Agendamento**: formulário com máscara de WhatsApp, Select de tratamento, período e validação zod → abre o
-  `wa.me` com a mensagem pronta + toast de sucesso
-- Localização com mapa ilustrativo em SVG e botão "Como chegar" (Google Maps, sem iframe)
-- Botão flutuante do WhatsApp
-- **SEO**: metadata completa, Open Graph/Twitter gerados com `next/og`, ícones, `sitemap.xml`, `robots.txt`,
-  manifest e JSON-LD `Dentist` (schema.org) gerado do `site.ts`
-- **Acessibilidade**: HTML semântico, skip link, foco visível, rótulos ARIA, contraste AA e `MotionConfig reducedMotion="user"`
+- **All content in one place:** [`src/config/site.ts`](src/config/site.ts) (typed) — swap the file and you have another business
+- Sticky header with blur on scroll, accessible mobile menu (Sheet) and active-section highlight
+- **Dark mode** (light/dark/system, no flash) with its own token palette — screenshots in
+  [`docs/screenshots/desktop-dark.png`](docs/screenshots/desktop-dark.png) and [`mobile-dark.png`](docs/screenshots/mobile-dark.png)
+- Hero built with SVG/gradients (no photos) and a CSS entrance animation (doesn't delay LCP)
+- Counters that animate into view, cards with animated hover, bento grid, timeline that "fills" as you scroll
+- Team with initials avatars (optional photo via `next/image`)
+- Testimonials marquee with pause (hover, focus and button) and a static fallback for "reduce motion"
+- FAQ with Accordion, insurance plans as chips, "up to 12 interest-free installments"
+- **A page for each treatment** (`/en/treatments/<slug>`) with a long description, what's included, its own FAQ,
+  "other treatments", metadata and JSON-LD (`MedicalProcedure` + `BreadcrumbList` + `FAQPage`), all generated from `site.ts`
+- **Privacy policy (Brazil's LGPD)** at `/en/privacy`, linked from the footer and the form (covers health data).
+  No cookie banner because the site uses no cookies or tracking (only the theme preference goes to `localStorage`)
+- **Booking**: form with WhatsApp number mask, treatment Select, time of day and zod validation → opens
+  `wa.me` with the message ready + a success toast
+- Location with an illustrative SVG map and a "Get directions" button (Google Maps, no iframe)
+- Floating WhatsApp button
+- **SEO**: full metadata, Open Graph/Twitter images generated with `next/og`, icons, `sitemap.xml`, `robots.txt`,
+  manifest and `Dentist` JSON-LD (schema.org) generated from `site.ts`
+- **Accessibility**: semantic HTML, skip link, visible focus, ARIA labels, AA contrast and `MotionConfig reducedMotion="user"`
 
-### Lighthouse (build de produção, no CI)
+### Lighthouse (production build, in CI)
 
-| | Performance | Acessibilidade | Boas práticas | SEO |
+| | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
 | Mobile | 98–100 | 100 | 100 | 100 |
 | Desktop | 100 | 100 | 100 | 100 |
 
-Medido no GitHub Actions (3 execuções por PR); os relatórios ficam no artefato `relatorios` de cada execução. Medido em outra
-máquina, o número de performance mobile muda (depende da CPU).
+Measured on GitHub Actions (3 runs per PR); the reports are in each run's `relatorios` artifact. On another machine the
+mobile performance score changes (it depends on the CPU).
 
-## Como rodar
+## Getting started
 
-Requer **Node 22** e npm.
+Requires **Node 22** (or newer) and npm.
 
 ```bash
 npm install
 npm run dev          # http://localhost:3000
 ```
 
-Outros comandos:
+Other commands:
 
 ```bash
 npm run lint         # ESLint
-npm run build        # build de produção
-npm run start        # serve o build de produção
-npm run screenshots  # (com o start rodando) gera docs/screenshots/{mobile,desktop}{,-dark}.png
-npm run test:e2e     # (depois do build) testes E2E: formulário, menu, âncoras, overflow, acessibilidade, SEO
-npm run lhci         # (depois do build) Lighthouse CI mobile e desktop com notas mínimas
+npm run build        # production build
+npm run start        # serves the production build
+npm run screenshots  # (with start running) writes docs/screenshots/{mobile,desktop}{,-dark}.png
+npm run test:e2e     # (after build) E2E tests: form, menu, anchors, overflow, accessibility, SEO
+npm run lhci         # (after build) Lighthouse CI on mobile and desktop with minimum scores
 ```
 
-Não é preciso ter Chrome instalado: `screenshots`, `test:e2e` e `lhci` baixam antes o Chromium do Playwright
-(`npm run browsers`, só na primeira vez) e usam ele, qualquer que seja o seu navegador. O Lighthouse aceita `CHROME_PATH`
-para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx playwright install-deps chromium` (pede sudo).
+You don't need Chrome installed: `screenshots`, `test:e2e` and `lhci` first download Playwright's Chromium
+(`npm run browsers`, only the first time) and use it, whatever your browser is. Lighthouse accepts `CHROME_PATH`
+to use another Chrome. On Linux, if a system library is missing, run `npx playwright install-deps chromium` (needs sudo).
 
-## Idiomas (português e inglês)
+## Languages (Portuguese and English)
 
-- Português na raiz (`/`, `/tratamentos/…`, `/privacidade`) e inglês em `/en` (`/en/treatments/…`, `/en/privacy`), com seletor
-  no header que mantém a página equivalente, `hreflang`, sitemap com os dois idiomas e imagem Open Graph por idioma.
-- Os textos ficam no mesmo `src/config/site.ts`: `const pt = {…}` e `const en = {…}` (o inglês reaproveita do
-  português o que não é texto, como cores, logo e contatos). Para adicionar um idioma, crie outro objeto, inclua em
-  `sites` e no `src/proxy.ts`.
-- Cada página envia ao navegador só o texto do idioma dela — o conteúdo não entra no bundle de JavaScript.
+- Portuguese at the root (`/`, `/tratamentos/…`, `/privacidade`) and English under `/en` (`/en/treatments/…`, `/en/privacy`),
+  with a header switcher that keeps the equivalent page, `hreflang`, a sitemap with both languages and an Open Graph image
+  per language.
+- The copy lives in the same `src/config/site.ts`: `const pt = {…}` and `const en = {…}` (English reuses from Portuguese
+  everything that isn't text, such as colors, logo and contacts). To add a language, create another object and add it to
+  `sites` and to `src/proxy.ts`.
+- Each page sends the browser only its own language's text — the content doesn't go into the JavaScript bundle.
 
-## Como trocar o conteúdo (`site.ts`)
+## Changing the content (`site.ts`)
 
-Todo texto, número, serviço, depoimento, contato e link está em **`src/config/site.ts`**, tipado por
-`src/config/types.ts`. Os componentes **não têm texto do negócio no JSX** — só leem esse objeto.
+Every text, number, service, testimonial, contact and link is in **`src/config/site.ts`**, typed by
+`src/config/types.ts`. Components have **no business copy in the JSX** — they only read that object.
 
-Para transformar o site em um restaurante, pet shop, estúdio etc.:
+To turn the site into a restaurant, pet shop, studio, etc.:
 
-1. Edite `brand`, `seo`, `contact`, `address`, `openingHours` e `social`.
-2. Troque `brand.schemaType` pelo tipo schema.org do negócio (`Restaurant`, `PetStore`, `BeautySalon`…).
-3. Reescreva as seções (`hero`, `stats`, `treatments`, `differentials`, `steps`, `team`, `testimonials`,
-   `payment`, `faq`, `booking`, `location`, `footer`). O nome dos campos é genérico o bastante para serviços em geral
-   (ex.: `treatments` vira o cardápio/serviços).
-4. Ícones são referenciados por nome (`icon: "sparkles"`). A lista fica em [`src/lib/icons.ts`](src/lib/icons.ts) —
-   para usar outro ícone do lucide, importe e adicione ao mapa.
-5. A mensagem enviada ao WhatsApp é montada por `booking.form.buildMessage`, e as opções do formulário vêm de
-   `booking.form.treatment.options` e `booking.form.period.options`.
-6. Atualize `author` com seu nome e link (aparece no rodapé: "Projeto fictício desenvolvido para portfólio por …").
-7. Cores: ajuste os tokens em `src/app/globals.css` (`--primary`, `--accent`, `--warm`, `--primary-deep`, `--footer`,
-   `--illus-*`…) e as cores em hex de `site.theme` (imagem Open Graph, favicon e manifest).
-8. Visual do hero e logo: `hero.visual.illustration` escolhe uma ilustração de
-   [`src/components/illustrations`](src/components/illustrations/index.tsx) e `brand.logo.glyph` é o desenho do logo
-   (path SVG em 40×40).
-9. Fotos reais (opcionais): veja [`public/images/README.md`](public/images/README.md).
+1. Edit `brand`, `seo`, `contact`, `address`, `openingHours` and `social`.
+2. Change `brand.schemaType` to the business's schema.org type (`Restaurant`, `PetStore`, `BeautySalon`…).
+3. Rewrite the sections (`hero`, `stats`, `treatments`, `differentials`, `steps`, `team`, `testimonials`,
+   `payment`, `faq`, `booking`, `location`, `footer`). Field names are generic enough for services in general
+   (e.g. `treatments` becomes the menu/services).
+4. Icons are referenced by name (`icon: "sparkles"`). The list is in [`src/lib/icons.ts`](src/lib/icons.ts) —
+   to use another lucide icon, import it and add it to the map.
+5. The message sent to WhatsApp is built by `booking.form.buildMessage`, and the form options come from
+   `booking.form.treatment.options` and `booking.form.period.options`.
+6. Update `author` with your name and link (shown in the footer: "Fictitious project built for a portfolio by …").
+7. Colors: adjust the tokens in `src/app/globals.css` (`--primary`, `--accent`, `--warm`, `--primary-deep`, `--footer`,
+   `--illus-*`…) and the hex colors in `site.theme` (Open Graph image, favicon and manifest).
+8. Hero visual and logo: `hero.visual.illustration` picks an illustration from
+   [`src/components/illustrations`](src/components/illustrations/index.tsx) and `brand.logo.glyph` is the logo drawing
+   (SVG path on a 40×40 grid).
+9. Real photos (optional): see [`public/images/README.md`](public/images/README.md) (in Portuguese).
 
-## Deploy na Vercel
+## Deploying to Vercel
 
-1. Suba o repositório no GitHub.
-2. Em [vercel.com/new](https://vercel.com/new), importe o repositório — o framework Next.js é detectado sozinho.
-3. Clique em **Deploy**. Não há variáveis de ambiente, banco ou serviço externo para configurar.
-4. Depois do primeiro deploy, atualize `url` em `src/config/site.ts` com o domínio final (usado em SEO, sitemap e
-   Open Graph) e faça um novo push.
+1. Push the repository to GitHub.
+2. At [vercel.com/new](https://vercel.com/new), import the repository — Next.js is detected automatically.
+3. Click **Deploy**. There are no environment variables, database or external services to configure.
+4. The public URL (used for SEO, the sitemap and Open Graph) is detected automatically from the Vercel production domain.
+   For a custom domain, set `NEXT_PUBLIC_SITE_URL` in the project's environment variables (optional).
 
-## Estrutura
+## Structure
 
-```
+```text
 src/
-  app/                 layout, página, metadata, OG image, sitemap, robots, manifest
-  config/              site.ts (conteúdo) e types.ts (tipos)
+  app/                 layout, page, metadata, OG image, sitemap, robots, manifest
+  config/              site.ts (content) and types.ts (types)
   components/
-    sections/          uma seção por arquivo (hero, treatments, booking…)
-    layout/            header, footer, botão do WhatsApp
-    motion/            Reveal/Stagger/HoverCard (animações reutilizáveis)
-    ui/                componentes do shadcn/ui
-  lib/                 ícones, links (wa.me/Maps), máscara de telefone, JSON-LD
-scripts/               screenshots e Lighthouse CI (Chromium do Playwright)
-tests/e2e/             testes Playwright (rodam no CI a cada PR)
-.github/workflows/     CI: lint, build, E2E e Lighthouse
-docs/screenshots/      prints usados neste README
+    sections/          one section per file (hero, treatments, booking…)
+    layout/            header, footer, WhatsApp button
+    motion/            Reveal/Stagger/HoverCard (reusable animations)
+    ui/                shadcn/ui components
+  lib/                 icons, links (wa.me/Maps), phone mask, JSON-LD
+scripts/               screenshots and Lighthouse CI (Playwright's Chromium)
+tests/e2e/             Playwright tests (run in CI on every PR)
+.github/workflows/     CI: lint, build, E2E and Lighthouse
+docs/screenshots/      screenshots used in the READMEs
 ```
 
 ---
 
-Projeto fictício desenvolvido para portfólio por [Vitor Valentim Silva](https://github.com/vitorvalentimsilva).
+Fictional project built for a portfolio by [Vitor Valentim Silva](https://github.com/vitorvalentimsilva).
