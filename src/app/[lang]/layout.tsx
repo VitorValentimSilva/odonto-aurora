@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
+import { NoScriptReveal } from "@/components/motion/no-script-reveal";
 import { Providers } from "@/components/providers";
 import { localeRoutes, toClientSite } from "@/config/client-site";
-import { locales, sites } from "@/config/site";
+import { locales } from "@/config/site";
 import { getSite } from "@/lib/i18n";
 import { localePath } from "@/lib/paths";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialMetadata } from "@/lib/seo";
 
 import "../globals.css";
 
@@ -22,6 +23,8 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+  // ? "swap" (not "optional" like Inter): headings must always end up in the brand font,
+  // ? even on a slow first visit; the adjusted fallback keeps the shift small.
   display: "swap",
 });
 
@@ -43,22 +46,11 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: [{ name: site.author.name, url: site.author.url }],
     creator: site.author.name,
     alternates: alternatesFor(site, (s) => localePath(s, "/")),
-    openGraph: {
-      type: "website",
-      locale: site.locale,
-      alternateLocale: Object.values(sites)
-        .filter((s) => s.code !== site.code)
-        .map((s) => s.locale),
-      url: localePath(site, "/"),
-      siteName: site.brand.name,
+    ...socialMetadata(site, {
       title: site.seo.title,
       description: site.seo.description,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: site.seo.title,
-      description: site.seo.description,
-    },
+      path: localePath(site, "/"),
+    }),
     robots: { index: true, follow: true },
     formatDetection: { telephone: false },
   };
@@ -88,6 +80,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       className={`${inter.variable} ${jakarta.variable}`}
     >
       <body>
+        <NoScriptReveal />
         <a
           href="#conteudo"
           className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lift transition-transform focus:translate-y-0"

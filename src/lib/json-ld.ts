@@ -1,12 +1,17 @@
 import type { SiteConfig, Treatment } from "@/config/types";
 import { homeHref, itemPath, localePath } from "@/lib/paths";
 
+/** Per-language entity id, so pt and en do not share one `@id` with different content. */
+function businessId(site: SiteConfig) {
+  return `${site.url}${localePath(site, "/")}#business`;
+}
+
 /** schema.org structured data (JSON-LD) built from `site.ts`. */
 export function buildLocalBusinessJsonLd(site: SiteConfig) {
   return {
     "@context": "https://schema.org",
     "@type": site.brand.schemaType,
-    "@id": `${site.url}/#business`,
+    "@id": businessId(site),
     name: site.brand.name,
     slogan: site.brand.slogan,
     description: site.brand.description,
@@ -81,7 +86,7 @@ export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
       name: item.title,
       description: item.details.metaDescription,
       url,
-      provider: { "@id": `${site.url}/#business` },
+      provider: { "@id": businessId(site) },
       ...(item.price
         ? {
             offers: {

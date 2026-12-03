@@ -16,11 +16,12 @@ import { Testimonials } from "@/components/sections/testimonials";
 import { Treatments } from "@/components/sections/treatments";
 import { getSite } from "@/lib/i18n";
 import { buildLocalBusinessJsonLd } from "@/lib/json-ld";
+import { currentYear } from "@/lib/year";
 
 export default async function Home() {
   "use cache";
   cacheLife("days");
-  const year = new Date().getFullYear();
+  const year = await currentYear();
   const site = await getSite();
   const jsonLd = buildLocalBusinessJsonLd(site);
 

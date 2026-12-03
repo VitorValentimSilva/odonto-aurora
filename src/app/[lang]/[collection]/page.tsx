@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { getSite } from "@/lib/i18n";
 import { localePath, privacyPath } from "@/lib/paths";
-import { alternatesFor } from "@/lib/seo";
+import { alternatesFor, socialMetadata } from "@/lib/seo";
 import { currentYear } from "@/lib/year";
 
 type Params = { collection: string };
@@ -30,6 +30,11 @@ export async function generateMetadata({
     title: site.privacy.title,
     description: site.privacy.description,
     alternates: alternatesFor(site, (s) => privacyPath(s)),
+    ...socialMetadata(site, {
+      title: `${site.privacy.title} | ${site.brand.name}`,
+      description: site.privacy.description,
+      path: privacyPath(site),
+    }),
   };
 }
 

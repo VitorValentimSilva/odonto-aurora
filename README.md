@@ -18,7 +18,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 | ------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/en/desktop.png" alt="Full page on desktop" width="520" /> | <img src="docs/screenshots/en/mobile.png" alt="Full page on mobile" width="220" /> |
 
-> 🎨 See the [design review with before/after](docs/revisao-design.md) (10 visual/UX fixes).
+> 🎨 See the [design review with before/after](docs/design-review.md) (10 visual/UX fixes).
 
 ## Stack
 
@@ -27,8 +27,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 - **Motion** (`motion/react`, with `LazyMotion`) for animations
 - **lucide-react** for icons · **next/font** with Plus Jakarta Sans (headings) and Inter (body)
 - **react-hook-form** + **zod** for the form · **sonner** for notifications
-- **Playwright** + **axe** (E2E and accessibility tests), **Lighthouse CI** and **GitHub Actions**
-- **Playwright** (dev) also for the screenshots
+- **Playwright** + **axe** (E2E and accessibility tests, screenshots), **Lighthouse CI** and **GitHub Actions**
 
 ## Features
 
@@ -133,18 +132,25 @@ To turn the site into a restaurant, pet shop, studio, etc.:
 
 ```text
 src/
-  app/                 layout, page, metadata, OG image, sitemap, robots, manifest
-  config/              site.ts (content) and types.ts (types)
+  app/[lang]/          routes per language: layout, page, privacy, [collection]/[slug], not-found, OG/Twitter images
+  app/                 globals.css, sitemap, robots, manifest, icons, shared OG
+  proxy.ts             serves Portuguese without a prefix and redirects /pt/*
+  config/              site.ts (content), types.ts (types), client-site.ts (client-safe slice)
   components/
     sections/          one section per file (hero, treatments, booking…)
     layout/            header, footer, WhatsApp button
     motion/            Reveal/Stagger/HoverCard (reusable animations)
+    icons/             brand icons
+    illustrations/     hero SVG illustrations
     ui/                shadcn/ui components
-  lib/                 icons, links (wa.me/Maps), phone mask, JSON-LD
+  lib/                 format, i18n, icons, items, json-ld, links, paths, phone, seo, site-url, utils, year
+  assets/fonts/        Plus Jakarta Sans files (OG images)
+public/images/         optional real photos
 scripts/               screenshots and Lighthouse CI (Playwright's Chromium)
 tests/e2e/             Playwright tests (run in CI on every PR)
 .github/workflows/     CI: lint, build, E2E and Lighthouse
-docs/screenshots/      screenshots used in the READMEs (Portuguese at the root, English in en/)
+.claude/rules/         project rules for Claude Code
+docs/                  design review and screenshots (Portuguese at the root, English in en/)
 ```
 
 ---

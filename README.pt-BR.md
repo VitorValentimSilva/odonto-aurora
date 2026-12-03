@@ -18,7 +18,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/desktop.png" alt="Página completa no desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Página completa no celular" width="220" /> |
 
-> 🎨 Veja a [revisão de design com antes/depois](docs/revisao-design.md) (10 pontos de visual/UX corrigidos, em inglês).
+> 🎨 Veja a [revisão de design com antes/depois](docs/design-review.md) (10 pontos de visual/UX corrigidos, em inglês).
 
 ## Stack
 
@@ -27,8 +27,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 - **Motion** (`motion/react`, com `LazyMotion`) para animações
 - **lucide-react** para ícones · **next/font** com Plus Jakarta Sans (títulos) e Inter (texto)
 - **react-hook-form** + **zod** no formulário · **sonner** para notificações
-- **Playwright** + **axe** (testes E2E e de acessibilidade), **Lighthouse CI** e **GitHub Actions**
-- **Playwright** (dev) também para os screenshots
+- **Playwright** + **axe** (testes E2E e de acessibilidade, screenshots), **Lighthouse CI** e **GitHub Actions**
 
 ## Funcionalidades
 
@@ -132,18 +131,25 @@ Para transformar o site em um restaurante, pet shop, estúdio etc.:
 
 ```text
 src/
-  app/                 layout, página, metadata, OG image, sitemap, robots, manifest
-  config/              site.ts (conteúdo) e types.ts (tipos)
+  app/[lang]/          rotas por idioma: layout, página, privacidade, [collection]/[slug], not-found, imagens OG/Twitter
+  app/                 globals.css, sitemap, robots, manifest, ícones, OG compartilhado
+  proxy.ts             serve o português sem prefixo e redireciona /pt/*
+  config/              site.ts (conteúdo), types.ts (tipos), client-site.ts (parte segura para o cliente)
   components/
     sections/          uma seção por arquivo (hero, treatments, booking…)
     layout/            header, footer, botão do WhatsApp
     motion/            Reveal/Stagger/HoverCard (animações reutilizáveis)
+    icons/             ícones de marca
+    illustrations/     ilustrações SVG do hero
     ui/                componentes do shadcn/ui
-  lib/                 ícones, links (wa.me/Maps), máscara de telefone, JSON-LD
+  lib/                 format, i18n, icons, items, json-ld, links, paths, phone, seo, site-url, utils, year
+  assets/fonts/        fontes Plus Jakarta Sans (imagens OG)
+public/images/         fotos reais opcionais
 scripts/               screenshots e Lighthouse CI (Chromium do Playwright)
 tests/e2e/             testes Playwright (rodam no CI a cada PR)
 .github/workflows/     CI: lint, build, E2E e Lighthouse
-docs/screenshots/      prints usados nos READMEs (português na raiz, inglês em en/)
+.claude/rules/         regras do projeto para o Claude Code
+docs/                  revisão de design e prints (português na raiz, inglês em en/)
 ```
 
 ---

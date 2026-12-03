@@ -6,13 +6,7 @@ import { cn } from "@/lib/utils";
 type LogoData = SiteConfig["brand"]["logo"];
 
 /** Brand mark: the business glyph (`site.brand.logo`) on a square with a primary-color gradient. */
-export function LogoMark({
-  logo,
-  className,
-}: {
-  logo: LogoData;
-  className?: string;
-}) {
+function LogoMark({ logo, className }: { logo: LogoData; className?: string }) {
   const id = useId();
   const bg = `${id}-bg`;
   const accent = `${id}-accent`;

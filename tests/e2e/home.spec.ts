@@ -121,16 +121,64 @@ test("security headers are present", async ({ request }) => {
   expect(headers["x-powered-by"]).toBeUndefined();
 });
 
-test("SEO files respond with 200", async ({ request }) => {
+test("SEO files respond with 200", async ({ page, request }) => {
+  await page.goto("/");
+  // * Social images come from the page metadata (their URL includes the locale and an id).
+  const socialImages = await page
+    .locator('meta[property="og:image"], meta[name="twitter:image"]')
+    .evaluateAll((metas) =>
+      metas.map((m) => new URL(m.getAttribute("content") ?? "").pathname),
+    );
+  expect(socialImages.length).toBeGreaterThan(0);
+
   for (const path of [
     "/robots.txt",
     "/sitemap.xml",
     "/manifest.webmanifest",
-    "/opengraph-image",
     "/icon",
+    ...socialImages,
   ]) {
     const res = await request.get(path);
 
     expect(res.status(), path).toBe(200);
+  }
+});
+
+test("social image alt follows the page language", async ({ page }) => {
+  // * Home and privacy page: the home gets its image from the file convention,
+  // * the privacy page from `socialMetadata()`.
+  await page.goto("/");
+  const privacyHref = (await page
+    .locator('footer a[data-testid="privacy-link"]')
+    .getAttribute("href"))!;
+
+  for (const path of ["/", privacyHref]) {
+    await page.goto(path);
+    const ogAlt = await page
+      .locator('meta[property="og:image:alt"]')
+      .getAttribute("content");
+    const twitterAlt = await page
+      .locator('meta[name="twitter:image:alt"]')
+      .getAttribute("content");
+    expect(ogAlt, path).toBeTruthy();
+    expect(twitterAlt, path).toBe(ogAlt);
+
+    // * The other language's version (from hreflang) must use a different alt.
+    const lang = await page.locator("html").getAttribute("lang");
+    const otherHref = await page
+      .locator('link[rel="alternate"][hreflang]:not([hreflang="x-default"])')
+      .evaluateAll(
+        (links, current) =>
+          links
+            .find((l) => l.getAttribute("hreflang") !== current)
+            ?.getAttribute("href") ?? "",
+        lang,
+      );
+    await page.goto(new URL(otherHref).pathname);
+    const otherAlt = await page
+      .locator('meta[property="og:image:alt"]')
+      .getAttribute("content");
+    expect(otherAlt, otherHref).toBeTruthy();
+    expect(otherAlt, otherHref).not.toBe(ogAlt);
   }
 });

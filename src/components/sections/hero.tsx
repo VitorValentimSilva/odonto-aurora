@@ -37,8 +37,8 @@ export async function Hero() {
             className={`${enter} inline-flex items-center gap-2 rounded-full border bg-card px-3 py-1.5 text-xs font-semibold text-secondary-foreground shadow-soft sm:text-sm`}
           >
             <span className="relative flex size-2">
-              <span className="absolute inline-flex size-full animate-soft-ping rounded-full bg-emerald-500" />
-              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+              <span className="absolute inline-flex size-full animate-soft-ping rounded-full bg-status-online" />
+              <span className="relative inline-flex size-2 rounded-full bg-status-online" />
             </span>
             {hero.badge}
           </p>

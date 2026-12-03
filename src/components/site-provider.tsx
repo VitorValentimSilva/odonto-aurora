@@ -27,7 +27,7 @@ export function SiteProvider({
 
 function useSiteContext() {
   const value = useContext(SiteContext);
-  if (!value) throw new Error("SiteProvider ausente");
+  if (!value) throw new Error("SiteProvider is missing");
   return value;
 }
 

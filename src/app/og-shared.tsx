@@ -7,23 +7,41 @@ import { defaultLocale, sites } from "@/config/site";
 // * Logo and colors are the same in every language.
 const site = sites[defaultLocale];
 
-/** Plus Jakarta Sans (OFL license) bundled locally so the images are generated at build time without network access. */
-export async function loadOgFonts() {
+// ? Cached so the per-language image routes (`/[lang]/opengraph-image/[id]`) work with
+// ? Cache Components: uncached file IO makes them fail at request time.
+async function readOgFontFiles() {
+  "use cache";
   const dir = join(process.cwd(), "src/assets/fonts");
-  const [medium, extraBold] = await Promise.all([
+  const files = await Promise.all([
     readFile(join(dir, "PlusJakartaSans-500.ttf")),
     readFile(join(dir, "PlusJakartaSans-800.ttf")),
   ]);
+  // ? Base64 strings, because Buffers do not survive the cache serialization.
+  return files.map((file) => file.toString("base64"));
+}
+
+// * next/og needs an ArrayBuffer.
+const toArrayBuffer = (base64: string) => {
+  const bytes = Buffer.from(base64, "base64");
+  return bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength,
+  ) as ArrayBuffer;
+};
+
+/** Plus Jakarta Sans (OFL license) bundled locally so the images are generated without network access. */
+export async function loadOgFonts() {
+  const [medium, extraBold] = await readOgFontFiles();
   return [
     {
       name: "Jakarta",
-      data: medium,
+      data: toArrayBuffer(medium),
       weight: 500 as const,
       style: "normal" as const,
     },
     {
       name: "Jakarta",
-      data: extraBold,
+      data: toArrayBuffer(extraBold),
       weight: 800 as const,
       style: "normal" as const,
     },

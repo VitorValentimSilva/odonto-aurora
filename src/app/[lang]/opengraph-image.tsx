@@ -1,12 +1,24 @@
 import { ImageResponse } from "next/og";
 
 import { defaultLocale, hasLocale, sites } from "@/config/site";
+import { OG_IMAGE_ID } from "@/lib/seo";
 
 import { BrandMark, brandColors as c, loadOgFonts } from "../og-shared";
 
-export const alt = sites[defaultLocale].seo.ogImageAlt;
+// ? A static `alt` export would be fixed to the default language, so the alt comes from
+// ? `generateImageMetadata` (per `lang`). Child pages set the same image and alt in `socialMetadata()`.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+export async function generateImageMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }> | { lang: string };
+}) {
+  const { lang } = await params;
+  const site = sites[hasLocale(lang) ? lang : defaultLocale];
+  return [{ id: OG_IMAGE_ID, alt: site.seo.ogImageAlt, size, contentType }];
+}
 
 export default async function OpengraphImage({
   params,

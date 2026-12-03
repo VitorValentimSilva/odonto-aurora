@@ -33,6 +33,7 @@ export type ClientSite = ReturnType<typeof toClientSite>;
 export function localeRoutes() {
   return Object.values(sites).map((s) => ({
     code: s.code,
+    lang: s.lang,
     name: s.languageName,
     prefix: s.pathPrefix,
     privacy: s.privacy.path,

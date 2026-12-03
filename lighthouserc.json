@@ -3,7 +3,12 @@
     "collect": {
       "startServerCommand": "npm run start",
       "startServerReadyPattern": "Ready",
-      "url": ["http://localhost:3000/"],
+      "url": [
+        "http://localhost:3000/",
+        "http://localhost:3000/en",
+        "http://localhost:3000/privacidade",
+        "http://localhost:3000/tratamentos/clareamento-dental"
+      ],
       "numberOfRuns": 3,
       "settings": {
         "chromeFlags": "--headless=new --no-sandbox"
