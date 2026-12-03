@@ -78,7 +78,7 @@ Outros comandos:
 npm run lint         # ESLint
 npm run build        # build de produção
 npm run start        # serve o build de produção
-npm run screenshots  # (com o start rodando) gera docs/screenshots/{mobile,desktop}{,-dark}.png
+npm run screenshots  # (com o start rodando) gera docs/screenshots/{,en/}{mobile,desktop}{,-dark}.png
 npm run test:e2e     # (depois do build) testes E2E: formulário, menu, âncoras, overflow, acessibilidade, SEO
 npm run lhci         # (depois do build) Lighthouse CI mobile e desktop com notas mínimas
 ```
@@ -143,7 +143,7 @@ src/
 scripts/               screenshots e Lighthouse CI (Chromium do Playwright)
 tests/e2e/             testes Playwright (rodam no CI a cada PR)
 .github/workflows/     CI: lint, build, E2E e Lighthouse
-docs/screenshots/      prints usados nos READMEs
+docs/screenshots/      prints usados nos READMEs (português na raiz, inglês em en/)
 ```
 
 ---

@@ -2,7 +2,8 @@
  * Tira prints de página inteira do site rodando em produção.
  *
  *   npm run build && npm run start   # em outro terminal
- *   npm run screenshots              # gera docs/screenshots/{mobile,desktop}.png
+ *   npm run screenshots              # gera docs/screenshots/{mobile,desktop}{,-dark}.png (português)
+ *                                    # e docs/screenshots/en/… (inglês)
  *
  * Usa o Chromium baixado pelo Playwright (o `prescreenshots` roda `playwright install chromium`), então funciona
  * sem Chrome instalado na máquina. Variável: BASE_URL (padrão http://localhost:3000).
@@ -13,6 +14,12 @@ import { chromium } from "@playwright/test";
 
 const BASE_URL = process.env.BASE_URL ?? "http://localhost:3000";
 const OUT = fileURLToPath(new URL("../docs/screenshots/", import.meta.url));
+
+// Um conjunto de prints por idioma: português na raiz (README.pt-BR.md) e inglês em en/ (README.md).
+const locales = [
+  { name: "pt", path: "/", dir: OUT },
+  { name: "en", path: "/en", dir: `${OUT}en/` },
+];
 
 const targets = [
   { name: "mobile", width: 375, height: 812, mobile: true, save: true },
@@ -60,36 +67,38 @@ async function scrollThrough(page) {
   await sleep(1800);
 }
 
-await mkdir(OUT, { recursive: true });
 const browser = await chromium.launch();
 
 try {
-  for (const t of targets) {
-    const context = await browser.newContext({
-      viewport: { width: t.width, height: t.height },
-      deviceScaleFactor: t.mobile ? 2 : 1,
-      isMobile: t.mobile,
-      hasTouch: t.mobile,
-      colorScheme: t.dark ? "dark" : "light",
-    });
-    const page = await context.newPage();
-    // "load" em vez de "networkidle0": o prefetch de links do Next (ex.: seletor de idioma no desktop)
-    // pode deixar requisições abertas e a rede nunca fica ociosa. scrollThrough() já espera o conteúdo.
-    await page.goto(BASE_URL, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    await scrollThrough(page);
+  for (const locale of locales) {
+    await mkdir(locale.dir, { recursive: true });
+    for (const t of targets) {
+      const context = await browser.newContext({
+        viewport: { width: t.width, height: t.height },
+        deviceScaleFactor: t.mobile ? 2 : 1,
+        isMobile: t.mobile,
+        hasTouch: t.mobile,
+        colorScheme: t.dark ? "dark" : "light",
+      });
+      const page = await context.newPage();
+      // "load" em vez de "networkidle0": o prefetch de links do Next (ex.: seletor de idioma no desktop)
+      // pode deixar requisições abertas e a rede nunca fica ociosa. scrollThrough() já espera o conteúdo.
+      await page.goto(new URL(locale.path, BASE_URL).href, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await scrollThrough(page);
 
-    const offenders = await page.evaluate(findOverflowing);
-    console.log(`${t.name} (${t.width}px): ${offenders.length ? "⚠️ elementos vazando:\n  " + offenders.join("\n  ") : "sem rolagem horizontal ✓"}`);
-    if (!t.save) {
+      const offenders = await page.evaluate(findOverflowing);
+      console.log(`[${locale.name}] ${t.name} (${t.width}px): ${offenders.length ? "⚠️ elementos vazando:\n  " + offenders.join("\n  ") : "sem rolagem horizontal ✓"}`);
+      if (!t.save) {
+        await context.close();
+        continue;
+      }
+
+      const file = `${locale.dir}${t.name}.png`;
+      await page.screenshot({ path: file, fullPage: true });
+      console.log(`✓ ${file}`);
       await context.close();
-      continue;
     }
-
-    const file = `${OUT}${t.name}.png`;
-    await page.screenshot({ path: file, fullPage: true });
-    console.log(`✓ ${file}`);
-    await context.close();
   }
 } finally {
   await browser.close();

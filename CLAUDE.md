@@ -52,7 +52,7 @@ npm run dev          # desenvolvimento
 npm run lint         # precisa passar sem erros/avisos
 npm run build        # precisa passar sem erros de TypeScript
 npm run start        # produção (porta 3000)
-npm run screenshots  # com o start rodando: docs/screenshots + checagem de overflow em 360/375/768/1024/1440
+npm run screenshots  # com o start rodando: docs/screenshots (pt) e docs/screenshots/en + overflow em 360/375/768/1024/1440
 npm run test:e2e     # após o build: Playwright + axe (formulário, menu, âncoras, overflow, a11y, SEO, headers)
 npm run lhci         # após o build: Lighthouse CI (mobile ≥ 90 perf; demais ≥ 95) — roda no GitHub Actions
 ```
