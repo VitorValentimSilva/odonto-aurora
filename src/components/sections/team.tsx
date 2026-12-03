@@ -9,9 +9,9 @@ import type { TeamMember } from "@/config/types";
 import { getSite } from "@/lib/i18n";
 
 const gradients = [
-  "from-[var(--avatar-1a)] to-[var(--avatar-1b)]",
-  "from-[var(--avatar-2a)] to-[var(--avatar-2b)]",
-  "from-[var(--avatar-3a)] to-[var(--avatar-3b)]",
+  "from-avatar-1a to-avatar-1b",
+  "from-avatar-2a to-avatar-2b",
+  "from-avatar-3a to-avatar-3b",
 ];
 
 function Avatar({ member, index }: { member: TeamMember; index: number }) {
@@ -32,19 +32,19 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
     <div
       role="img"
       aria-label={member.name}
-      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br ${gradients[index % gradients.length]} shadow-lift`}
+      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br text-avatar-foreground ${gradients[index % gradients.length]} shadow-lift`}
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 96 96"
         className="absolute inset-0 size-full"
       >
-        <circle cx="80" cy="14" r="26" fill="white" fillOpacity="0.14" />
+        <circle cx="80" cy="14" r="26" fill="currentColor" fillOpacity="0.14" />
 
         <path
           d="M-4 80a52 52 0 0 1 104 0"
           fill="none"
-          stroke="white"
+          stroke="currentColor"
           strokeOpacity="0.22"
           strokeWidth="2"
         />
@@ -52,7 +52,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
 
       <span
         aria-hidden="true"
-        className="relative font-heading text-3xl font-extrabold tracking-tight text-white"
+        className="relative font-heading text-3xl font-extrabold tracking-tight"
       >
         {member.initials}
       </span>

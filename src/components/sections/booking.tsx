@@ -56,7 +56,7 @@ export async function Booking() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-5 transition-colors hover:bg-secondary/60"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-whatsapp text-white">
+                <span className="grid size-11 place-items-center rounded-xl bg-whatsapp text-whatsapp-foreground">
                   <WhatsAppIcon className="size-6" />
                 </span>
 

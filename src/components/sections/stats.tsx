@@ -36,7 +36,7 @@ export async function Stats() {
 
             <Stagger
               as="ul"
-              className="mt-10 grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-white/15"
+              className="mt-10 grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-primary-foreground/15"
             >
               {stats.items.map((stat) => (
                 <StaggerItem

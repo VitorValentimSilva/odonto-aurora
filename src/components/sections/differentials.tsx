@@ -48,7 +48,7 @@ export async function Differentials() {
                   {featured && (
                     <div
                       aria-hidden="true"
-                      className="absolute -top-20 -right-20 size-64 rounded-full border-24 border-white/10 sm:-top-24 sm:-right-12"
+                      className="absolute -top-20 -right-20 size-64 rounded-full border-24 border-primary-foreground/10 sm:-top-24 sm:-right-12"
                     />
                   )}
 
