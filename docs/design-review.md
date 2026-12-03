@@ -1,7 +1,7 @@
 # Design review — 10 fixes
 
 A critical review of the whole site (desktop 1440px and mobile 375px), covering the 10 weakest visual/UX points and what
-changed in each. The side-by-side comparisons are in [`docs/revisao-design/`](revisao-design/).
+changed in each. The side-by-side comparisons are in [`docs/design-review/`](design-review/).
 
 | #   | Where            | Problem (before)                                                                                   | Fix (after)                                                                                                                  |
 | --- | ---------------- | -------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -18,11 +18,11 @@ changed in each. The side-by-side comparisons are in [`docs/revisao-design/`](re
 
 ## Comparisons
 
-![Hero desktop](revisao-design/01-hero.png)
-![Hero mobile](revisao-design/02-hero-mobile.png)
-![Numbers](revisao-design/03-numeros.png)
-![Treatments mobile](revisao-design/04-tratamentos-mobile.png)
-![Features](revisao-design/05-diferenciais.png)
-![How it works](revisao-design/06-como-funciona.png)
-![Backgrounds and insurance plans](revisao-design/07-08-fundos-e-convenios.png)
-![Booking](revisao-design/09-agendamento.png)
+![Hero desktop](design-review/01-hero.png)
+![Hero mobile](design-review/02-hero-mobile.png)
+![Numbers](design-review/03-numeros.png)
+![Treatments mobile](design-review/04-tratamentos-mobile.png)
+![Features](design-review/05-diferenciais.png)
+![How it works](design-review/06-como-funciona.png)
+![Backgrounds and insurance plans](design-review/07-08-fundos-e-convenios.png)
+![Booking](design-review/09-agendamento.png)

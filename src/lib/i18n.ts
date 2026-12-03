@@ -4,7 +4,7 @@ import { lang } from "next/root-params";
 import { hasLocale, sites, type Locale } from "@/config/site";
 
 // * Language of the current route (Server Components).
-export async function getLocale(): Promise<Locale> {
+async function getLocale(): Promise<Locale> {
   const value = await lang();
 
   if (!hasLocale(value)) notFound();
