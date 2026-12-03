@@ -13,19 +13,34 @@ export async function Booking() {
   const site = await getSite();
   const { booking, contact, ui, location, openingHours } = site;
   return (
-    <section data-section="booking" id={site.sections.booking} aria-labelledby={`${site.sections.booking}-title`} className="relative isolate py-20 sm:py-24">
+    <section
+      data-section="booking"
+      id={site.sections.booking}
+      aria-labelledby={`${site.sections.booking}-title`}
+      className="relative isolate py-20 sm:py-24"
+    >
       <div
         aria-hidden="true"
         className="absolute inset-x-0 top-0 -z-10 h-2/3 bg-gradient-to-b from-secondary/60 to-transparent"
       />
       <Container className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
         <div className="flex flex-col">
-          <SectionHeading id={`${site.sections.booking}-title`} align="left" {...booking.heading} />
+          <SectionHeading
+            id={`${site.sections.booking}-title`}
+            align="left"
+            {...booking.heading}
+          />
           <Reveal delay={0.1}>
             <ul className="mt-8 flex flex-col gap-3">
               {booking.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3 text-foreground/85">
-                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+                <li
+                  key={b}
+                  className="flex items-start gap-3 text-foreground/85"
+                >
+                  <CheckCircle2
+                    className="mt-0.5 size-5 shrink-0 text-primary"
+                    aria-hidden="true"
+                  />
                   {b}
                 </li>
               ))}
@@ -41,11 +56,18 @@ export async function Booking() {
                   <WhatsAppIcon className="size-6" />
                 </span>
                 <span>
-                  <span className="block text-xs text-muted-foreground">{contact.whatsappLabel}</span>
-                  <span className="block font-heading text-lg font-bold">{contact.whatsappDisplay}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {contact.whatsappLabel}
+                  </span>
+                  <span className="block font-heading text-lg font-bold">
+                    {contact.whatsappDisplay}
+                  </span>
                 </span>
                 <span className="sr-only">{ui.externalLinkHint}</span>
-                <ArrowUpRight className="ml-auto size-5 text-muted-foreground" aria-hidden="true" />
+                <ArrowUpRight
+                  className="ml-auto size-5 text-muted-foreground"
+                  aria-hidden="true"
+                />
               </a>
               <div className="border-t bg-muted/40 p-5">
                 <p className="flex items-center gap-2 text-sm font-semibold text-foreground/80">
@@ -65,7 +87,10 @@ export async function Booking() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.05} className="rounded-3xl border bg-card p-5 shadow-lift sm:p-8">
+        <Reveal
+          delay={0.05}
+          className="rounded-3xl border bg-card p-5 shadow-lift sm:p-8"
+        >
           <LazyBookingForm />
         </Reveal>
       </Container>

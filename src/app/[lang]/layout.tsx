@@ -69,7 +69,10 @@ export async function generateViewport(): Promise<Viewport> {
   return {
     themeColor: [
       { media: "(prefers-color-scheme: light)", color: site.theme.background },
-      { media: "(prefers-color-scheme: dark)", color: site.theme.backgroundDark },
+      {
+        media: "(prefers-color-scheme: dark)",
+        color: site.theme.backgroundDark,
+      },
     ],
     width: "device-width",
     initialScale: 1,
@@ -79,7 +82,11 @@ export async function generateViewport(): Promise<Viewport> {
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const site = await getSite();
   return (
-    <html lang={site.lang} suppressHydrationWarning className={`${inter.variable} ${jakarta.variable}`}>
+    <html
+      lang={site.lang}
+      suppressHydrationWarning
+      className={`${inter.variable} ${jakarta.variable}`}
+    >
       <body>
         <a
           href="#conteudo"

@@ -1,7 +1,7 @@
 import type { IllustrationName } from "@/components/illustrations";
 import type { IconName } from "@/lib/icons";
 
-/** Foto opcional (coloque o arquivo em /public/images e aponte o caminho aqui). */
+// * Optional photo (place the file in /public/images and specify the path here).
 export type OptionalImage = {
   src: string;
   alt: string;
@@ -9,12 +9,18 @@ export type OptionalImage = {
   height: number;
 };
 
-export type NavItem = { label: string; href: string };
+export type NavItem = {
+  label: string;
+  href: string;
+};
 
-export type CTA = { label: string; href: string };
+export type CTA = {
+  label: string;
+  href: string;
+};
 
 export type SectionHeading = {
-  /** Texto pequeno acima do título (eyebrow). */
+  // * Small text above the title (eyebrow).
   eyebrow: string;
   title: string;
   description?: string;
@@ -22,7 +28,7 @@ export type SectionHeading = {
 
 export type Stat = {
   value: number;
-  /** Casas decimais exibidas (ex.: 4,9 → 1). */
+  // * Decimal places displayed (e.g., 4.9 → 1).
   decimals?: number;
   prefix?: string;
   suffix?: string;
@@ -34,11 +40,11 @@ export type Treatment = {
   title: string;
   description: string;
   highlights: string[];
-  /** Preço opcional exibido no card (ex.: cardápio). */
+  // * Optional price displayed on the menu (e.g., a restaurant menu).
   price?: string;
-  /** Parte final da URL da página do item (ex.: /cardapio/<slug>). */
+  // * Final part of the item page URL (e.g., /menu/<slug>).
   slug: string;
-  /** Conteúdo da página do item. */
+  // * Item page content.
   details: {
     metaDescription: string;
     intro: string;
@@ -52,11 +58,15 @@ export type Differential = {
   icon: IconName;
   title: string;
   description: string;
-  /** "wide" ocupa duas colunas no bento grid (desktop). */
+  // * "wide" occupies two columns in the Bento grid (desktop).
   size?: "default" | "wide";
 };
 
-export type Step = { icon: IconName; title: string; description: string };
+export type Step = {
+  icon: IconName;
+  title: string;
+  description: string;
+};
 
 export type TeamMember = {
   name: string;
@@ -74,7 +84,10 @@ export type Testimonial = {
   rating: number;
 };
 
-export type FaqItem = { question: string; answer: string };
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
 
 export type OpeningHours = {
   label: string;
@@ -276,7 +289,12 @@ export type SiteConfig = {
     installments: { title: string; description: string; icon?: IconName };
     note: string;
   };
-  faq: { heading: SectionHeading; items: FaqItem[]; contactPrompt: string; contactCta: CTA };
+  faq: {
+    heading: SectionHeading;
+    items: FaqItem[];
+    contactPrompt: string;
+    contactCta: CTA;
+  };
 
   booking: {
     heading: SectionHeading;
@@ -300,7 +318,13 @@ export type SiteConfig = {
       /** Mensagem enviada ao WhatsApp: abertura + rótulo de cada campo. */
       whatsappMessage: {
         intro: string;
-        fields: { name: string; phone: string; treatment: string; period: string; message: string };
+        fields: {
+          name: string;
+          phone: string;
+          treatment: string;
+          period: string;
+          message: string;
+        };
       };
       toast: { title: string; description: string };
     };

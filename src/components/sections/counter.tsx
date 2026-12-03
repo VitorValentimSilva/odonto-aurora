@@ -7,18 +7,33 @@ import type { Stat } from "@/config/types";
 
 function formatNumber(stat: Stat, value: number, locale: string) {
   const decimals = stat.decimals ?? 0;
-  return new Intl.NumberFormat(locale, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value);
+  return new Intl.NumberFormat(locale, {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  }).format(value);
 }
 
 function format(stat: Stat, value: number, locale: string) {
-  const suffix = stat.suffix ? (/^[a-zà-ú]/i.test(stat.suffix) ? ` ${stat.suffix}` : stat.suffix) : "";
+  const suffix = stat.suffix
+    ? /^[a-zà-ú]/i.test(stat.suffix)
+      ? ` ${stat.suffix}`
+      : stat.suffix
+    : "";
   return `${stat.prefix ?? ""}${formatNumber(stat, value, locale)}${suffix}`;
 }
 
 const easeOutExpo = (t: number) => (t === 1 ? 1 : 1 - 2 ** (-10 * t));
 
 /** Número que conta de 0 até o valor quando entra na tela. */
-export function Counter({ stat, locale, duration = 1600 }: { stat: Stat; locale: string; duration?: number }) {
+export function Counter({
+  stat,
+  locale,
+  duration = 1600,
+}: {
+  stat: Stat;
+  locale: string;
+  duration?: number;
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -60px 0px" });
   const reduce = useReducedMotion();
@@ -44,11 +59,19 @@ export function Counter({ stat, locale, duration = 1600 }: { stat: Stat; locale:
   return (
     <>
       <span aria-hidden="true" className="inline-flex items-baseline">
-        {stat.prefix && <span className="mr-0.5 text-[0.6em] font-bold opacity-80">{stat.prefix}</span>}
+        {stat.prefix && (
+          <span className="mr-0.5 text-[0.6em] font-bold opacity-80">
+            {stat.prefix}
+          </span>
+        )}
         <span ref={ref} className="tabular-nums">
           {formatNumber(stat, 0, locale)}
         </span>
-        {stat.suffix && <span className="ml-1 text-[0.45em] font-semibold tracking-normal opacity-80">{stat.suffix}</span>}
+        {stat.suffix && (
+          <span className="ml-1 text-[0.45em] font-semibold tracking-normal opacity-80">
+            {stat.suffix}
+          </span>
+        )}
       </span>
       <span className="sr-only">{format(stat, stat.value, locale)}</span>
     </>

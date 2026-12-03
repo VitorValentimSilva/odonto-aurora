@@ -1,14 +1,14 @@
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
-// A barra de feedback da Vercel (vercel.live) só aparece em deploys de preview.
+
+// * The Vercel feedback bar (vercel.live) only appears on preview deployments.
 const isVercelPreview = process.env.VERCEL_ENV === "preview";
 const vercelLive = isVercelPreview ? " https://vercel.live" : "";
 
-/**
- * Content Security Policy sem nonce (mantém a página estática).
- * O site não carrega nada de terceiros: scripts, fontes e imagens vêm do próprio domínio.
- */
+// * Content Security Policy without a nonce (keeps the page static).
+// * The site does not load anything from third parties: scripts, fonts, and images
+// * all come from the site's own domain.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelLive}`,
@@ -24,22 +24,46 @@ const csp = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy", value: csp },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "DENY" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
-  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  {
+    key: "Content-Security-Policy",
+    value: csp,
+  },
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin",
+  },
+  {
+    key: "X-Frame-Options",
+    value: "DENY",
+  },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+  },
+  {
+    key: "Strict-Transport-Security",
+    value: "max-age=63072000; includeSubDomains; preload",
+  },
 ];
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
-  // Desligado: com ele, a 1ª visita a uma URL inexistente (ex.: /cardapio/xyz) respondia 200 com a página
-  // "não encontrada" (soft 404), porque o shell era enviado antes do notFound().
+  // * Disabled: with this setting, the first visit to a non-existent URL (e.g., /cardapio/xyz)
+  // * would return a 200 status code along with a "not found" page (a "soft 404"), because the
+  // * shell was sent before the `notFound()` function was triggered.
   partialPrefetching: false,
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      {
+        source: "/(.*)",
+        headers: securityHeaders,
+      },
+    ];
   },
   turbopack: {
     rules: {

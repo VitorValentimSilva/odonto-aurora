@@ -8,12 +8,25 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
-import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { useSite } from "@/components/site-provider";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
 import type { ClientSite } from "@/config/client-site";
 import { buildWhatsAppMessage } from "@/lib/format";
 import { buildWhatsAppUrl } from "@/lib/links";
@@ -28,10 +41,18 @@ function makeSchema(copy: FormCopy) {
   const treatmentValues = copy.treatment.options.map((o) => o.value);
   const periodValues = copy.period.options.map((o) => o.value);
   return z.object({
-    name: z.string().trim().min(3, copy.errors.nameMin).max(80, copy.errors.nameMax),
+    name: z
+      .string()
+      .trim()
+      .min(3, copy.errors.nameMin)
+      .max(80, copy.errors.nameMax),
     phone: z.string().refine(isValidBrazilianPhone, copy.errors.phone),
-    treatment: z.string().refine((v) => treatmentValues.includes(v), copy.errors.treatment),
-    period: z.string().refine((v) => periodValues.includes(v), copy.errors.period),
+    treatment: z
+      .string()
+      .refine((v) => treatmentValues.includes(v), copy.errors.treatment),
+    period: z
+      .string()
+      .refine((v) => periodValues.includes(v), copy.errors.period),
     message: z.string().trim().max(500, copy.errors.messageMax),
   });
 }
@@ -47,7 +68,13 @@ export function BookingForm() {
   const schema = useMemo(() => makeSchema(copy), [copy]);
   const form = useForm<BookingValues>({
     resolver: zodResolver(schema),
-    defaultValues: { name: "", phone: "", treatment: "", period: "", message: "" },
+    defaultValues: {
+      name: "",
+      phone: "",
+      treatment: "",
+      period: "",
+      message: "",
+    },
     mode: "onTouched",
   });
 
@@ -110,7 +137,9 @@ export function BookingForm() {
                   placeholder={copy.phone.placeholder}
                   className="h-12 rounded-xl bg-background px-4 text-base md:text-base"
                   {...field}
-                  onChange={(e) => field.onChange(formatBrazilianPhone(e.target.value))}
+                  onChange={(e) =>
+                    field.onChange(formatBrazilianPhone(e.target.value))
+                  }
                 />
               </FormControl>
               <FormMessage />
@@ -124,7 +153,11 @@ export function BookingForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{copy.treatment.label}</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value} name={field.name}>
+              <Select
+                onValueChange={field.onChange}
+                value={field.value}
+                name={field.name}
+              >
                 <FormControl>
                   <SelectTrigger
                     onBlur={field.onBlur}
@@ -136,7 +169,11 @@ export function BookingForm() {
                 </FormControl>
                 <SelectContent>
                   {copy.treatment.options.map((o) => (
-                    <SelectItem key={o.value} value={o.value} className="py-2.5 text-base">
+                    <SelectItem
+                      key={o.value}
+                      value={o.value}
+                      className="py-2.5 text-base"
+                    >
                       {o.label}
                     </SelectItem>
                   ))}
@@ -152,7 +189,9 @@ export function BookingForm() {
           name="period"
           render={({ field, fieldState }) => (
             <FormItem className="sm:col-span-2">
-              <fieldset aria-describedby={fieldState.error ? "period-error" : undefined}>
+              <fieldset
+                aria-describedby={fieldState.error ? "period-error" : undefined}
+              >
                 <legend
                   className="mb-2 text-sm leading-none font-medium data-[error=true]:text-destructive"
                   data-error={!!fieldState.error}
@@ -167,8 +206,12 @@ export function BookingForm() {
                         key={o.value}
                         className={cn(
                           "flex h-12 cursor-pointer items-center justify-center rounded-xl border bg-background text-sm font-medium transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
-                          checked ? "border-primary bg-secondary text-secondary-foreground" : "hover:bg-muted",
-                          fieldState.error && !checked && "border-destructive/60",
+                          checked
+                            ? "border-primary bg-secondary text-secondary-foreground"
+                            : "hover:bg-muted",
+                          fieldState.error &&
+                            !checked &&
+                            "border-destructive/60",
                         )}
                       >
                         <input
@@ -178,7 +221,11 @@ export function BookingForm() {
                           checked={checked}
                           onChange={() => field.onChange(o.value)}
                           onBlur={field.onBlur}
-                          ref={o.value === copy.period.options[0]?.value ? field.ref : undefined}
+                          ref={
+                            o.value === copy.period.options[0]?.value
+                              ? field.ref
+                              : undefined
+                          }
                           className="sr-only"
                         />
                         {o.label}
@@ -216,13 +263,23 @@ export function BookingForm() {
         />
 
         <div className="flex flex-col gap-3 sm:col-span-2">
-          <Button type="submit" size="xl" className="w-full shadow-lift" disabled={form.formState.isSubmitting}>
+          <Button
+            type="submit"
+            size="xl"
+            className="w-full shadow-lift"
+            disabled={form.formState.isSubmitting}
+          >
             <Send aria-hidden="true" />
             {copy.submit}
           </Button>
           <p className="text-center text-xs text-muted-foreground">
             {copy.privacy}{" "}
-            <Link prefetch={false} data-testid="privacy-link" href={privacyPath(site)} className="font-medium text-primary underline underline-offset-2">
+            <Link
+              prefetch={false}
+              data-testid="privacy-link"
+              href={privacyPath(site)}
+              className="font-medium text-primary underline underline-offset-2"
+            >
               {site.privacy.linkLabel}
             </Link>
             .

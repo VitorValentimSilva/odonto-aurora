@@ -38,7 +38,12 @@ type StaggerProps = {
 const viewport = { once: true, margin: "0px 0px -80px 0px" } as const;
 
 /** Container que revela os filhos (`StaggerItem`) em sequência. */
-export function Stagger({ stagger = 0.08, as = "div", className, children }: StaggerProps) {
+export function Stagger({
+  stagger = 0.08,
+  as = "div",
+  className,
+  children,
+}: StaggerProps) {
   const Comp = as === "ul" ? m.ul : as === "ol" ? m.ol : m.div;
   return (
     <Comp
@@ -46,16 +51,27 @@ export function Stagger({ stagger = 0.08, as = "div", className, children }: Sta
       initial="hidden"
       whileInView="visible"
       viewport={viewport}
-      variants={{ hidden: {}, visible: { transition: { staggerChildren: stagger } } }}
+      variants={{
+        hidden: {},
+        visible: { transition: { staggerChildren: stagger } },
+      }}
     >
       {children}
     </Comp>
   );
 }
 
-type StaggerItemProps = { as?: "div" | "li"; className?: string; children: ReactNode };
+type StaggerItemProps = {
+  as?: "div" | "li";
+  className?: string;
+  children: ReactNode;
+};
 
-export function StaggerItem({ as = "div", className, children }: StaggerItemProps) {
+export function StaggerItem({
+  as = "div",
+  className,
+  children,
+}: StaggerItemProps) {
   const Comp = as === "li" ? m.li : m.div;
   return (
     <Comp className={className} variants={itemVariants}>

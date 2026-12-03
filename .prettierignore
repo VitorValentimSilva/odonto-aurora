@@ -1,0 +1,11 @@
+.next/
+out/
+build/
+coverage/
+node_modules/
+playwright-report/
+test-results/
+.lighthouseci/
+docs/screenshots/
+package-lock.json
+next-env.d.ts

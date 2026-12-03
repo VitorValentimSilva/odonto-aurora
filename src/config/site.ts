@@ -79,7 +79,8 @@ const pt: SiteConfig = {
     whatsappLabel: "WhatsApp",
     phone: "+55 19 99999-9999",
     email: "contato@odontoaurora.com.br",
-    defaultWhatsAppMessage: "Olá, Odonto Aurora! Vim pelo site e gostaria de agendar uma avaliação.",
+    defaultWhatsAppMessage:
+      "Olá, Odonto Aurora! Vim pelo site e gostaria de agendar uma avaliação.",
   },
 
   address: {
@@ -190,7 +191,8 @@ const pt: SiteConfig = {
     language: { label: "Idioma" },
     notFound: {
       title: "Página não encontrada",
-      description: "Não encontramos essa página. Que tal voltar ao início e agendar a sua avaliação?",
+      description:
+        "Não encontramos essa página. Que tal voltar ao início e agendar a sua avaliação?",
       cta: { label: "Voltar ao início", href: "/" },
     },
   },
@@ -238,13 +240,15 @@ const pt: SiteConfig = {
     heading: {
       eyebrow: "Tratamentos",
       title: "Tudo o que seu sorriso precisa, em um só lugar",
-      description: "Do check-up preventivo à reabilitação completa, com tecnologia digital e planejamento individual.",
+      description:
+        "Do check-up preventivo à reabilitação completa, com tecnologia digital e planejamento individual.",
     },
     items: [
       {
         icon: "sparkles",
         title: "Clareamento dental",
-        description: "Dentes até 4 tons mais claros com protocolo seguro, combinando consultório e moldeira caseira.",
+        description:
+          "Dentes até 4 tons mais claros com protocolo seguro, combinando consultório e moldeira caseira.",
         highlights: ["Baixa sensibilidade", "Resultado em 3 semanas"],
         slug: "clareamento-dental",
         details: {
@@ -275,7 +279,8 @@ const pt: SiteConfig = {
             },
             {
               question: "Grávidas podem clarear?",
-              answer: "Recomendamos adiar o clareamento durante a gestação e a amamentação, por precaução.",
+              answer:
+                "Recomendamos adiar o clareamento durante a gestação e a amamentação, por precaução.",
             },
           ],
         },
@@ -283,7 +288,8 @@ const pt: SiteConfig = {
       {
         icon: "shieldCheck",
         title: "Implantes",
-        description: "Reposição de dentes com implantes de titânio e planejamento guiado por tomografia digital.",
+        description:
+          "Reposição de dentes com implantes de titânio e planejamento guiado por tomografia digital.",
         highlights: ["Cirurgia guiada", "Planejamento 3D"],
         slug: "implantes",
         details: {
@@ -345,11 +351,13 @@ const pt: SiteConfig = {
           faq: [
             {
               question: "Adulto pode usar aparelho?",
-              answer: "Sim, não há idade limite. Muitos adultos escolhem os alinhadores pela discrição.",
+              answer:
+                "Sim, não há idade limite. Muitos adultos escolhem os alinhadores pela discrição.",
             },
             {
               question: "Quantas horas por dia uso o alinhador?",
-              answer: "Cerca de 22 horas por dia, tirando só para comer e escovar os dentes.",
+              answer:
+                "Cerca de 22 horas por dia, tirando só para comer e escovar os dentes.",
             },
             {
               question: "O tratamento dói?",
@@ -362,7 +370,8 @@ const pt: SiteConfig = {
       {
         icon: "gem",
         title: "Lentes de contato dental",
-        description: "Facetas ultrafinas de porcelana para corrigir cor, forma e alinhamento com naturalidade.",
+        description:
+          "Facetas ultrafinas de porcelana para corrigir cor, forma e alinhamento com naturalidade.",
         highlights: ["Ensaio estético", "Mínimo desgaste"],
         slug: "lentes-de-contato-dental",
         details: {
@@ -383,11 +392,13 @@ const pt: SiteConfig = {
           faq: [
             {
               question: "Quanto tempo duram?",
-              answer: "Com cuidados de higiene e consultas regulares, mais de 10 anos.",
+              answer:
+                "Com cuidados de higiene e consultas regulares, mais de 10 anos.",
             },
             {
               question: "Preciso desgastar os dentes?",
-              answer: "Muitas vezes o desgaste é mínimo ou nenhum. Isso é definido no planejamento, caso a caso.",
+              answer:
+                "Muitas vezes o desgaste é mínimo ou nenhum. Isso é definido no planejamento, caso a caso.",
             },
             {
               question: "Fica com aparência artificial?",
@@ -400,7 +411,8 @@ const pt: SiteConfig = {
       {
         icon: "smilePlus",
         title: "Limpeza e prevenção",
-        description: "Profilaxia, aplicação de flúor e check-up completo para manter a saúde bucal em dia.",
+        description:
+          "Profilaxia, aplicação de flúor e check-up completo para manter a saúde bucal em dia.",
         highlights: ["Check-up semestral", "Orientação de higiene"],
         slug: "limpeza-e-prevencao",
         details: {
@@ -426,7 +438,8 @@ const pt: SiteConfig = {
             },
             {
               question: "A limpeza dói?",
-              answer: "Normalmente não. Em casos de muito tártaro ou gengiva sensível, usamos anestésico tópico.",
+              answer:
+                "Normalmente não. Em casos de muito tártaro ou gengiva sensível, usamos anestésico tópico.",
             },
             {
               question: "O convênio cobre?",
@@ -470,7 +483,8 @@ const pt: SiteConfig = {
             },
             {
               question: "Os pais podem acompanhar?",
-              answer: "Sim, os pais ou responsáveis ficam na sala durante todo o atendimento.",
+              answer:
+                "Sim, os pais ou responsáveis ficam na sala durante todo o atendimento.",
             },
           ],
         },
@@ -487,7 +501,8 @@ const pt: SiteConfig = {
       relatedTitle: "Outros tratamentos",
       cta: {
         title: "Quer saber se é indicado para você?",
-        description: "Agende uma avaliação pelo WhatsApp e tire suas dúvidas com a equipe.",
+        description:
+          "Agende uma avaliação pelo WhatsApp e tire suas dúvidas com a equipe.",
         button: {
           label: "Agendar avaliação",
           href: "#agendar",
@@ -514,22 +529,26 @@ const pt: SiteConfig = {
       {
         icon: "scanLine",
         title: "Tecnologia digital",
-        description: "Escaneamento intraoral 3D, sem moldagens desconfortáveis.",
+        description:
+          "Escaneamento intraoral 3D, sem moldagens desconfortáveis.",
       },
       {
         icon: "clipboardList",
         title: "Orçamento transparente",
-        description: "Plano por escrito, com valores e prazos claros. Sem surpresas.",
+        description:
+          "Plano por escrito, com valores e prazos claros. Sem surpresas.",
       },
       {
         icon: "microscope",
         title: "Biossegurança rigorosa",
-        description: "Esterilização com rastreio de cada instrumental, ciclo a ciclo.",
+        description:
+          "Esterilização com rastreio de cada instrumental, ciclo a ciclo.",
       },
       {
         icon: "clock",
         title: "Horários estendidos",
-        description: "Até as 20h durante a semana e aos sábados pela manhã, para caber na sua rotina.",
+        description:
+          "Até as 20h durante a semana e aos sábados pela manhã, para caber na sua rotina.",
       },
     ],
   },
@@ -551,17 +570,20 @@ const pt: SiteConfig = {
       {
         icon: "stethoscope",
         title: "Avaliação completa",
-        description: "Exame clínico, fotos e escaneamento digital para entender sua saúde bucal e seus objetivos.",
+        description:
+          "Exame clínico, fotos e escaneamento digital para entender sua saúde bucal e seus objetivos.",
       },
       {
         icon: "clipboardList",
         title: "Plano personalizado",
-        description: "Você recebe um plano de tratamento por escrito, com etapas, prazos e opções de pagamento.",
+        description:
+          "Você recebe um plano de tratamento por escrito, com etapas, prazos e opções de pagamento.",
       },
       {
         icon: "smile",
         title: "Tratamento e acompanhamento",
-        description: "Iniciamos o cuidado com conforto e seguimos com retornos programados para manter o resultado.",
+        description:
+          "Iniciamos o cuidado com conforto e seguimos com retornos programados para manter o resultado.",
       },
     ],
   },
@@ -654,7 +676,8 @@ const pt: SiteConfig = {
     heading: {
       eyebrow: "Convênios e pagamento",
       title: "Cuidar do sorriso cabe no seu planejamento",
-      description: "Trabalhamos com os principais convênios e condições facilitadas para tratamentos particulares.",
+      description:
+        "Trabalhamos com os principais convênios e condições facilitadas para tratamentos particulares.",
     },
     insurancesTitle: "Convênios aceitos",
     insurances: [
@@ -724,7 +747,8 @@ const pt: SiteConfig = {
       },
       {
         question: "Tem estacionamento?",
-        answer: "Sim, temos estacionamento conveniado em frente à clínica e a recepção é totalmente acessível.",
+        answer:
+          "Sim, temos estacionamento conveniado em frente à clínica e a recepção é totalmente acessível.",
       },
     ],
   },
@@ -733,7 +757,8 @@ const pt: SiteConfig = {
     heading: {
       eyebrow: "Agendamento",
       title: "Agende sua avaliação em menos de 1 minuto",
-      description: "Preencha os dados abaixo e continue a conversa direto no WhatsApp com nossa equipe de recepção.",
+      description:
+        "Preencha os dados abaixo e continue a conversa direto no WhatsApp com nossa equipe de recepção.",
     },
     benefits: [
       "Resposta rápida no horário comercial",
@@ -769,7 +794,8 @@ const pt: SiteConfig = {
         placeholder: "Conte um pouco sobre o que você procura…",
       },
       submit: "Enviar pelo WhatsApp",
-      privacy: "Seus dados são usados apenas para o contato sobre o agendamento. Saiba mais na",
+      privacy:
+        "Seus dados são usados apenas para o contato sobre o agendamento. Saiba mais na",
       errors: {
         nameMin: "Informe seu nome (mínimo de 3 letras).",
         nameMax: "Nome muito longo.",
@@ -798,7 +824,8 @@ const pt: SiteConfig = {
   privacy: {
     path: "privacidade",
     title: "Política de privacidade",
-    description: "Como o site da Odonto Aurora trata seus dados pessoais, em linguagem simples e de acordo com a LGPD.",
+    description:
+      "Como o site da Odonto Aurora trata seus dados pessoais, em linguagem simples e de acordo com a LGPD.",
     updatedLabel: "Última atualização",
     updatedAt: "3 de novembro de 2026",
     intro:
@@ -858,7 +885,9 @@ const pt: SiteConfig = {
       },
       {
         heading: "Alterações",
-        paragraphs: ["Se esta política mudar, a data de atualização no topo da página será alterada."],
+        paragraphs: [
+          "Se esta política mudar, a data de atualização no topo da página será alterada.",
+        ],
       },
     ],
     linkLabel: "Política de privacidade",
@@ -869,7 +898,8 @@ const pt: SiteConfig = {
     heading: {
       eyebrow: "Localização",
       title: "Venha nos visitar",
-      description: "Fácil acesso, estacionamento conveniado e recepção acessível.",
+      description:
+        "Fácil acesso, estacionamento conveniado e recepção acessível.",
     },
     addressTitle: "Endereço",
     hoursTitle: "Horário de atendimento",
@@ -885,7 +915,8 @@ const pt: SiteConfig = {
     contactTitle: "Contato",
     socialTitle: "Redes sociais",
     rights: "Todos os direitos reservados.",
-    disclaimer: "Clínica, profissionais, registros, convênios e depoimentos são fictícios.",
+    disclaimer:
+      "Clínica, profissionais, registros, convênios e depoimentos são fictícios.",
     portfolioPrefix: "Projeto fictício desenvolvido para portfólio por",
     backToTop: "Voltar ao topo",
   },
@@ -929,10 +960,14 @@ const en: SiteConfig = {
 
   contact: {
     ...pt.contact,
-    defaultWhatsAppMessage: "Hi, Odonto Aurora! I found you on the website and would like to book a check-up.",
+    defaultWhatsAppMessage:
+      "Hi, Odonto Aurora! I found you on the website and would like to book a check-up.",
   },
 
-  address: { ...pt.address, reference: "Partner parking right across the street" },
+  address: {
+    ...pt.address,
+    reference: "Partner parking right across the street",
+  },
 
   openingHours: [
     { ...pt.openingHours[0], label: "Monday to Friday", hours: "8am–8pm" },
@@ -988,7 +1023,8 @@ const en: SiteConfig = {
     language: { label: "Language" },
     notFound: {
       title: "Page not found",
-      description: "We couldn't find this page. How about going back home and booking your check-up?",
+      description:
+        "We couldn't find this page. How about going back home and booking your check-up?",
       cta: { label: "Back to home", href: "/" },
     },
   },
@@ -1020,7 +1056,10 @@ const en: SiteConfig = {
   },
 
   stats: {
-    heading: { eyebrow: "By the numbers", title: "Trust built one smile at a time" },
+    heading: {
+      eyebrow: "By the numbers",
+      title: "Trust built one smile at a time",
+    },
     items: [
       { value: 12, suffix: "years", label: "caring for Campinas" },
       { value: 2000, prefix: "+", label: "patients treated" },
@@ -1033,7 +1072,8 @@ const en: SiteConfig = {
     heading: {
       eyebrow: "Treatments",
       title: "Everything your smile needs, in one place",
-      description: "From preventive check-ups to full rehabilitation, with digital technology and an individual plan.",
+      description:
+        "From preventive check-ups to full rehabilitation, with digital technology and an individual plan.",
     },
     items: [
       {
@@ -1071,7 +1111,8 @@ const en: SiteConfig = {
             },
             {
               question: "Can pregnant women whiten their teeth?",
-              answer: "We recommend postponing whitening during pregnancy and breastfeeding, as a precaution.",
+              answer:
+                "We recommend postponing whitening during pregnancy and breastfeeding, as a precaution.",
             },
           ],
         },
@@ -1079,7 +1120,8 @@ const en: SiteConfig = {
       {
         icon: "shieldCheck",
         title: "Dental implants",
-        description: "Titanium implants to replace missing teeth, planned with digital CT scans.",
+        description:
+          "Titanium implants to replace missing teeth, planned with digital CT scans.",
         highlights: ["Guided surgery", "3D planning"],
         slug: "dental-implants",
         details: {
@@ -1110,7 +1152,8 @@ const en: SiteConfig = {
             },
             {
               question: "Does it hurt?",
-              answer: "Surgery is done under local anaesthesia. Recovery is usually managed with simple painkillers.",
+              answer:
+                "Surgery is done under local anaesthesia. Recovery is usually managed with simple painkillers.",
             },
           ],
         },
@@ -1118,7 +1161,8 @@ const en: SiteConfig = {
       {
         icon: "orthodontics",
         title: "Braces and aligners",
-        description: "Aesthetic fixed braces or clear aligners, with a 3D simulation of the result before you start.",
+        description:
+          "Aesthetic fixed braces or clear aligners, with a 3D simulation of the result before you start.",
         highlights: ["3D simulation", "Clear aligners"],
         slug: "braces-and-aligners",
         details: {
@@ -1139,11 +1183,13 @@ const en: SiteConfig = {
           faq: [
             {
               question: "Can adults wear braces?",
-              answer: "Yes, there is no age limit. Many adults choose aligners because they are discreet.",
+              answer:
+                "Yes, there is no age limit. Many adults choose aligners because they are discreet.",
             },
             {
               question: "How many hours a day do I wear aligners?",
-              answer: "About 22 hours a day, taking them out only to eat and brush your teeth.",
+              answer:
+                "About 22 hours a day, taking them out only to eat and brush your teeth.",
             },
             {
               question: "Does it hurt?",
@@ -1156,11 +1202,13 @@ const en: SiteConfig = {
       {
         icon: "gem",
         title: "Porcelain veneers",
-        description: "Ultra-thin porcelain veneers to correct colour, shape and alignment with a natural look.",
+        description:
+          "Ultra-thin porcelain veneers to correct colour, shape and alignment with a natural look.",
         highlights: ["Smile preview", "Minimal preparation"],
         slug: "porcelain-veneers",
         details: {
-          metaDescription: "Porcelain veneers with a smile preview and minimal preparation at Odonto Aurora, Campinas.",
+          metaDescription:
+            "Porcelain veneers with a smile preview and minimal preparation at Odonto Aurora, Campinas.",
           intro:
             "Ultra-thin porcelain veneers to correct colour, shape and small misalignments with a natural appearance.",
           body: [
@@ -1176,11 +1224,13 @@ const en: SiteConfig = {
           faq: [
             {
               question: "How long do they last?",
-              answer: "With good hygiene and regular check-ups, more than 10 years.",
+              answer:
+                "With good hygiene and regular check-ups, more than 10 years.",
             },
             {
               question: "Do my teeth need to be reduced?",
-              answer: "Often reduction is minimal or none at all. This is decided during planning, case by case.",
+              answer:
+                "Often reduction is minimal or none at all. This is decided during planning, case by case.",
             },
             {
               question: "Will they look artificial?",
@@ -1193,7 +1243,8 @@ const en: SiteConfig = {
       {
         icon: "smilePlus",
         title: "Cleaning and prevention",
-        description: "Professional cleaning, fluoride and a full check-up to keep your oral health on track.",
+        description:
+          "Professional cleaning, fluoride and a full check-up to keep your oral health on track.",
         highlights: ["Six-monthly check-up", "Hygiene coaching"],
         slug: "cleaning-and-prevention",
         details: {
@@ -1219,11 +1270,13 @@ const en: SiteConfig = {
             },
             {
               question: "Does cleaning hurt?",
-              answer: "Usually not. With a lot of tartar or sensitive gums, we use a topical anaesthetic.",
+              answer:
+                "Usually not. With a lot of tartar or sensitive gums, we use a topical anaesthetic.",
             },
             {
               question: "Does my dental plan cover it?",
-              answer: "Most dental plans cover cleanings and check-ups. Confirm on WhatsApp with your plan details.",
+              answer:
+                "Most dental plans cover cleanings and check-ups. Confirm on WhatsApp with your plan details.",
             },
           ],
         },
@@ -1262,7 +1315,8 @@ const en: SiteConfig = {
             },
             {
               question: "Can parents stay in the room?",
-              answer: "Yes, parents or guardians stay in the room for the whole visit.",
+              answer:
+                "Yes, parents or guardians stay in the room for the whole visit.",
             },
           ],
         },
@@ -1296,7 +1350,8 @@ const en: SiteConfig = {
       {
         icon: "heartHandshake",
         title: "Unhurried appointments",
-        description: "Time to listen, explain and answer every question. You understand each step before you decide.",
+        description:
+          "Time to listen, explain and answer every question. You understand each step before you decide.",
         size: "wide",
       },
       {
@@ -1307,17 +1362,20 @@ const en: SiteConfig = {
       {
         icon: "clipboardList",
         title: "Transparent quotes",
-        description: "A written plan with clear prices and timelines. No surprises.",
+        description:
+          "A written plan with clear prices and timelines. No surprises.",
       },
       {
         icon: "microscope",
         title: "Strict biosafety",
-        description: "Sterilisation with every instrument tracked, cycle by cycle.",
+        description:
+          "Sterilisation with every instrument tracked, cycle by cycle.",
       },
       {
         icon: "clock",
         title: "Extended hours",
-        description: "Open until 8pm on weekdays and on Saturday mornings, to fit your routine.",
+        description:
+          "Open until 8pm on weekdays and on Saturday mornings, to fit your routine.",
       },
     ],
   },
@@ -1333,22 +1391,26 @@ const en: SiteConfig = {
       {
         icon: "messages",
         title: "Get in touch",
-        description: "Send us a WhatsApp message or fill in the form. We reply within minutes during business hours.",
+        description:
+          "Send us a WhatsApp message or fill in the form. We reply within minutes during business hours.",
       },
       {
         icon: "stethoscope",
         title: "Full assessment",
-        description: "Clinical exam, photos and a digital scan to understand your oral health and your goals.",
+        description:
+          "Clinical exam, photos and a digital scan to understand your oral health and your goals.",
       },
       {
         icon: "clipboardList",
         title: "Personalised plan",
-        description: "You get a written treatment plan with stages, timelines and payment options.",
+        description:
+          "You get a written treatment plan with stages, timelines and payment options.",
       },
       {
         icon: "smile",
         title: "Treatment and follow-up",
-        description: "We start your care comfortably and follow up with scheduled visits to keep the results.",
+        description:
+          "We start your care comfortably and follow up with scheduled visits to keep the results.",
       },
     ],
   },
@@ -1357,7 +1419,8 @@ const en: SiteConfig = {
     heading: {
       eyebrow: "Team",
       title: "Specialists who look after you",
-      description: "Professionals in continuous training with one shared goal: making dental care easy and effective.",
+      description:
+        "Professionals in continuous training with one shared goal: making dental care easy and effective.",
     },
     items: [
       {
@@ -1379,7 +1442,10 @@ const en: SiteConfig = {
   },
 
   testimonials: {
-    heading: { eyebrow: "Reviews", title: "Patients who smile with Aurora recommend it" },
+    heading: {
+      eyebrow: "Reviews",
+      title: "Patients who smile with Aurora recommend it",
+    },
     summary: "4.9 average rating from patient reviews",
     items: [
       {
@@ -1399,13 +1465,15 @@ const en: SiteConfig = {
       {
         name: "Patrícia L.",
         detail: "Theo's mom, 6 years old",
-        quote: "My son was terrified of dentists. Now he asks when he's going back! Dr. Marina is incredibly patient.",
+        quote:
+          "My son was terrified of dentists. Now he asks when he's going back! Dr. Marina is incredibly patient.",
         rating: 5,
       },
       {
         name: "Bruno S.",
         detail: "Clear aligners",
-        quote: "Seeing the 3D simulation before starting made all the difference. Nobody notices I'm wearing aligners.",
+        quote:
+          "Seeing the 3D simulation before starting made all the difference. Nobody notices I'm wearing aligners.",
         rating: 5,
       },
       {
@@ -1418,7 +1486,8 @@ const en: SiteConfig = {
       {
         name: "Sérgio A.",
         detail: "Cleaning and prevention",
-        quote: "Punctual, spotless clinic and evening hours that fit my routine. I'm a loyal patient now.",
+        quote:
+          "Punctual, spotless clinic and evening hours that fit my routine. I'm a loyal patient now.",
         rating: 4,
       },
     ],
@@ -1429,7 +1498,8 @@ const en: SiteConfig = {
     heading: {
       eyebrow: "Insurance and payment",
       title: "Caring for your smile fits your budget",
-      description: "We accept the main dental plans and offer easy payment terms for private treatments.",
+      description:
+        "We accept the main dental plans and offer easy payment terms for private treatments.",
     },
     insurancesTitle: "Accepted dental plans",
     methodsTitle: "Payment methods",
@@ -1482,11 +1552,13 @@ const en: SiteConfig = {
       },
       {
         question: "Which payment methods do you accept?",
-        answer: "Pix, debit and credit cards (up to 12 instalments) and cash. We also accept several dental plans.",
+        answer:
+          "Pix, debit and credit cards (up to 12 instalments) and cash. We also accept several dental plans.",
       },
       {
         question: "Is there parking?",
-        answer: "Yes, there is partner parking across the street and the reception is fully accessible.",
+        answer:
+          "Yes, there is partner parking across the street and the reception is fully accessible.",
       },
     ],
   },
@@ -1495,7 +1567,8 @@ const en: SiteConfig = {
     heading: {
       eyebrow: "Booking",
       title: "Book your check-up in under a minute",
-      description: "Fill in your details and continue the conversation on WhatsApp with our reception team.",
+      description:
+        "Fill in your details and continue the conversation on WhatsApp with our reception team.",
     },
     benefits: [
       "Quick reply during business hours",
@@ -1527,9 +1600,13 @@ const en: SiteConfig = {
           { value: "noite", label: "Evening" },
         ],
       },
-      message: { label: "Message (optional)", placeholder: "Tell us a little about what you're looking for…" },
+      message: {
+        label: "Message (optional)",
+        placeholder: "Tell us a little about what you're looking for…",
+      },
       submit: "Send on WhatsApp",
-      privacy: "Your details are only used to contact you about your appointment. Learn more in our",
+      privacy:
+        "Your details are only used to contact you about your appointment. Learn more in our",
       errors: {
         nameMin: "Please enter your name (at least 3 letters).",
         nameMax: "Name is too long.",
@@ -1540,9 +1617,18 @@ const en: SiteConfig = {
       },
       whatsappMessage: {
         intro: "Hi, Odonto Aurora! I'd like to book a check-up.",
-        fields: { name: "Name", phone: "WhatsApp", treatment: "Treatment", period: "Best time", message: "Message" },
+        fields: {
+          name: "Name",
+          phone: "WhatsApp",
+          treatment: "Treatment",
+          period: "Best time",
+          message: "Message",
+        },
       },
-      toast: { title: "All set! Opening WhatsApp…", description: "Your message is ready. Just tap send." },
+      toast: {
+        title: "All set! Opening WhatsApp…",
+        description: "Your message is ready. Just tap send.",
+      },
     },
   },
 
@@ -1610,7 +1696,9 @@ const en: SiteConfig = {
       },
       {
         heading: "Changes",
-        paragraphs: ["If this policy changes, the update date at the top of the page will change too."],
+        paragraphs: [
+          "If this policy changes, the update date at the top of the page will change too.",
+        ],
       },
     ],
     linkLabel: "Privacy policy",
@@ -1631,12 +1719,14 @@ const en: SiteConfig = {
   },
 
   footer: {
-    about: "Modern, caring dentistry in Campinas. We look after your smile with skill, technology and warmth.",
+    about:
+      "Modern, caring dentistry in Campinas. We look after your smile with skill, technology and warmth.",
     linksTitle: "Navigation",
     contactTitle: "Contact",
     socialTitle: "Social media",
     rights: "All rights reserved.",
-    disclaimer: "Clinic, professionals, registrations, dental plans and reviews are fictitious.",
+    disclaimer:
+      "Clinic, professionals, registrations, dental plans and reviews are fictitious.",
     portfolioPrefix: "Fictitious project built for a portfolio by",
     backToTop: "Back to top",
   },

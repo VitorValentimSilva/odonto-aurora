@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+reviews:
+  auto_review:
+    # * Also review stacked PRs, whose base is another branch instead of main.
+    base_branches:
+      - ".*"

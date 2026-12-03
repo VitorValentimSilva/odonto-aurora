@@ -4,10 +4,25 @@ import { createContext, useContext, type ReactNode } from "react";
 
 import type { ClientSite, LocaleRoutes } from "@/config/client-site";
 
-const SiteContext = createContext<{ site: ClientSite; routes: LocaleRoutes } | null>(null);
+const SiteContext = createContext<{
+  site: ClientSite;
+  routes: LocaleRoutes;
+} | null>(null);
 
-export function SiteProvider({ site, routes, children }: { site: ClientSite; routes: LocaleRoutes; children: ReactNode }) {
-  return <SiteContext.Provider value={{ site, routes }}>{children}</SiteContext.Provider>;
+export function SiteProvider({
+  site,
+  routes,
+  children,
+}: {
+  site: ClientSite;
+  routes: LocaleRoutes;
+  children: ReactNode;
+}) {
+  return (
+    <SiteContext.Provider value={{ site, routes }}>
+      {children}
+    </SiteContext.Provider>
+  );
 }
 
 function useSiteContext() {
