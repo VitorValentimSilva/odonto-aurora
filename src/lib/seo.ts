@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { defaultLocale, sites } from "@/config/site";
 import type { SiteConfig } from "@/config/types";
-import { localePath } from "@/lib/paths";
 
 // * Builds the canonical URL and hreflang alternates for a page.
 // * `pathFor` returns the page path for a given language
@@ -41,7 +40,9 @@ export function socialMetadata(
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const { title, description, path } = page;
   const image = (route: string) => ({
-    url: localePath(site, route),
+    // ! Always prefixed with the locale (also "/pt/…"): the home page gets this exact URL from the
+    // ! file-based image in `app/[lang]`, and `src/proxy.ts` lets these image routes through.
+    url: `/${site.code}${route}`,
     width: 1200,
     height: 630,
     alt: site.seo.ogImageAlt,

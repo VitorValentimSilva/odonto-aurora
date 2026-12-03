@@ -10,6 +10,12 @@ const PREFIXED_LOCALES = ["en"];
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // ? Generated social images keep the locale prefix (Next builds "/pt/opengraph-image/…" for
+  // ? the home page), so they must not be redirected or rewritten.
+  if (/^\/[^/]+\/(opengraph|twitter)-image(\/|$)/.test(pathname)) {
+    return NextResponse.next();
+  }
+
   // * "/pt/…" is not a public URL, so redirect it to the same path without the prefix.
   if (
     pathname === `/${DEFAULT_LOCALE}` ||

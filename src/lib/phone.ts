@@ -1,9 +1,9 @@
 // * Keeps only the digits, up to `max` (11 by default: area code + 9 digits).
-// * Drops a leading +55 country code when the number is longer than 11 digits.
+// * Drops the country code only when it is explicit ("+55 …", e.g. a pasted number).
+// ! Never strip a bare leading 55: it is also a valid area code (Rio Grande do Sul).
 function onlyDigits(value: string, max = 11) {
   let d = value.replace(/\D/g, "");
-  if ((d.length === 12 || d.length === 13) && d.startsWith("55"))
-    d = d.slice(2);
+  if (/^\s*\+\s*55/.test(value)) d = d.slice(2);
   return d.slice(0, max);
 }
 

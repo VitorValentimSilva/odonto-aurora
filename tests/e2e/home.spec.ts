@@ -144,20 +144,41 @@ test("SEO files respond with 200", async ({ page, request }) => {
   }
 });
 
-test("social image alt matches the page language", async ({ page }) => {
+test("social image alt follows the page language", async ({ page }) => {
+  // * Home and privacy page: the home gets its image from the file convention,
+  // * the privacy page from `socialMetadata()`.
   await page.goto("/");
-  const alts = await page
-    .locator('meta[property="og:image:alt"], meta[name="twitter:image:alt"]')
-    .evaluateAll((metas) => metas.map((m) => m.getAttribute("content")));
-  expect(alts).toHaveLength(2);
+  const privacyHref = (await page
+    .locator('footer a[data-testid="privacy-link"]')
+    .getAttribute("href"))!;
 
-  const lang = await page.locator("html").getAttribute("lang");
-  await page.goto(lang?.startsWith("pt") ? "/en" : "/");
-  const otherAlt = await page
-    .locator('meta[property="og:image:alt"]')
-    .getAttribute("content");
+  for (const path of ["/", privacyHref]) {
+    await page.goto(path);
+    const ogAlt = await page
+      .locator('meta[property="og:image:alt"]')
+      .getAttribute("content");
+    const twitterAlt = await page
+      .locator('meta[name="twitter:image:alt"]')
+      .getAttribute("content");
+    expect(ogAlt, path).toBeTruthy();
+    expect(twitterAlt, path).toBe(ogAlt);
 
-  expect(alts[0]).toBeTruthy();
-  expect(otherAlt).toBeTruthy();
-  expect(otherAlt).not.toBe(alts[0]);
+    // * The other language's version (from hreflang) must use a different alt.
+    const lang = await page.locator("html").getAttribute("lang");
+    const otherHref = await page
+      .locator('link[rel="alternate"][hreflang]:not([hreflang="x-default"])')
+      .evaluateAll(
+        (links, current) =>
+          links
+            .find((l) => l.getAttribute("hreflang") !== current)
+            ?.getAttribute("href") ?? "",
+        lang,
+      );
+    await page.goto(new URL(otherHref).pathname);
+    const otherAlt = await page
+      .locator('meta[property="og:image:alt"]')
+      .getAttribute("content");
+    expect(otherAlt, otherHref).toBeTruthy();
+    expect(otherAlt, otherHref).not.toBe(ogAlt);
+  }
 });

@@ -23,8 +23,9 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
-  // ? "optional" like Inter: the LCP h1 (weight 800) never swaps fonts late.
-  display: "optional",
+  // ? "swap" (not "optional" like Inter): headings must always end up in the brand font,
+  // ? even on a slow first visit; the adjusted fallback keeps the shift small.
+  display: "swap",
 });
 
 export function generateStaticParams() {
