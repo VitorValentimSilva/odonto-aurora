@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/container";
 import { GitHubIcon } from "@/components/icons/brand-icons";
@@ -44,9 +45,7 @@ export async function SiteFooter({ year }: { year: number }) {
         </div>
 
         <nav aria-label={footer.linksTitle}>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
-            {footer.linksTitle}
-          </h2>
+          <FooterHeading>{footer.linksTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {nav.map((item) => (
@@ -63,9 +62,7 @@ export async function SiteFooter({ year }: { year: number }) {
         </nav>
 
         <div>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
-            {footer.contactTitle}
-          </h2>
+          <FooterHeading>{footer.contactTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
@@ -91,9 +88,7 @@ export async function SiteFooter({ year }: { year: number }) {
         </div>
 
         <div>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
-            {footer.socialTitle}
-          </h2>
+          <FooterHeading>{footer.socialTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {social.map((s) => {
@@ -168,5 +163,13 @@ export async function SiteFooter({ year }: { year: number }) {
         </Container>
       </div>
     </footer>
+  );
+}
+
+function FooterHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
+      {children}
+    </h2>
   );
 }

@@ -1,10 +1,12 @@
 import { CalendarClock, Check, Star } from "lucide-react";
 import Image from "next/image";
+import type { ReactNode } from "react";
 
 import { IconTile } from "@/components/icon-tile";
 import { Illustration } from "@/components/illustrations";
 import { Badge } from "@/components/ui/badge";
 import { getSite } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 /**
  * Hero visual composition made only of SVG, gradients and cards.
@@ -40,7 +42,7 @@ export async function HeroVisual() {
       </div>
 
       {/* * Card: treatment plan */}
-      <div className="absolute top-[3%] left-0 max-w-[60%] animate-float rounded-2xl border border-glass-border bg-card/95 px-3 py-2.5 shadow-lift backdrop-blur sm:max-w-60 sm:p-4">
+      <FloatingCard className="top-[3%] left-0 max-w-[60%] animate-float px-3 py-2.5 sm:max-w-60 sm:p-4">
         <p className="text-xs font-medium text-muted-foreground">
           {visual.cardTitle}
         </p>
@@ -65,10 +67,10 @@ export async function HeroVisual() {
             </Badge>
           ))}
         </ul>
-      </div>
+      </FloatingCard>
 
       {/* * Card: rating */}
-      <div className="absolute right-0 bottom-[20%] flex animate-float-slow items-center gap-2.5 rounded-2xl border border-glass-border bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-3s] sm:bottom-[16%] sm:gap-3 sm:p-3 sm:pr-4">
+      <FloatingCard className="right-0 bottom-[20%] flex animate-float-slow items-center gap-2.5 p-2.5 pr-3.5 [animation-delay:-3s] sm:bottom-[16%] sm:gap-3 sm:p-3 sm:pr-4">
         <IconTile tone="accent" className="size-9 rounded-xl sm:size-10">
           <Star className="size-5 fill-current" aria-hidden="true" />
         </IconTile>
@@ -82,10 +84,10 @@ export async function HeroVisual() {
             {visual.ratingLabel}
           </span>
         </span>
-      </div>
+      </FloatingCard>
 
       {/* * Card: next appointment */}
-      <div className="absolute bottom-[1%] left-0 flex animate-float items-center gap-2.5 rounded-2xl border border-glass-border bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-1.5s] sm:left-[6%] sm:gap-3 sm:p-3 sm:pr-4">
+      <FloatingCard className="bottom-[1%] left-0 flex animate-float items-center gap-2.5 p-2.5 pr-3.5 [animation-delay:-1.5s] sm:left-[6%] sm:gap-3 sm:p-3 sm:pr-4">
         <IconTile className="size-9 rounded-xl sm:size-10">
           <CalendarClock className="size-5" aria-hidden="true" />
         </IconTile>
@@ -99,7 +101,27 @@ export async function HeroVisual() {
             {visual.nextSlotValue}
           </span>
         </span>
-      </div>
+      </FloatingCard>
+    </div>
+  );
+}
+
+/** Glass card floating over the hero illustration. */
+function FloatingCard({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "absolute rounded-2xl border border-glass-border bg-card/95 shadow-lift backdrop-blur",
+        className,
+      )}
+    >
+      {children}
     </div>
   );
 }
