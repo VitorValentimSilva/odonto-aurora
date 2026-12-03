@@ -30,8 +30,8 @@ paths:
 
 - Always use `localePath` / `homeHref` / `itemPath` / `privacyPath(site, …)` from `src/lib/paths.ts`.
 - Links to pages without a prefix in pt use `prefetch={false}` when prefetching confuses the route (e.g. privacy).
-- `buildWhatsAppUrl()`, `buildMapsUrl()` and `homeHref()` (home anchor that works from any page) are in
-  `src/lib/links.ts`.
+- `homeHref()` (in `paths.ts`) builds a home anchor that works from any page.
+- `buildWhatsAppUrl()` and `buildMapsUrl()` are in `src/lib/links.ts`.
 - Section anchors: `site.sections` (ids in the URL); `nav` and CTA hrefs must use the same ids.
 - Item pages: route `src/app/[lang]/[collection]/[slug]`, generated from `site.treatments.items` (`slug` + `details`)
   and `site.treatments.basePath`. Unknown item → `notFound()` (real 404; `partialPrefetching` stays off for this).
