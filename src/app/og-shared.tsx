@@ -15,8 +15,18 @@ export async function loadOgFonts() {
     readFile(join(dir, "PlusJakartaSans-800.ttf")),
   ]);
   return [
-    { name: "Jakarta", data: medium, weight: 500 as const, style: "normal" as const },
-    { name: "Jakarta", data: extraBold, weight: 800 as const, style: "normal" as const },
+    {
+      name: "Jakarta",
+      data: medium,
+      weight: 500 as const,
+      style: "normal" as const,
+    },
+    {
+      name: "Jakarta",
+      data: extraBold,
+      weight: 800 as const,
+      style: "normal" as const,
+    },
   ];
 }
 
@@ -29,7 +39,15 @@ export function BrandMark({ size }: { size: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 40 40">
       <rect width="40" height="40" rx="12" fill={brandColors.primary} />
-      {accent && <path d={accent} fill="none" stroke={brandColors.warm} strokeWidth="2.4" strokeLinecap="round" />}
+      {accent && (
+        <path
+          d={accent}
+          fill="none"
+          stroke={brandColors.warm}
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+      )}
       <path d={glyph} fill="#fff" />
     </svg>
   );

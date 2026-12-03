@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 test("The theme follows the system default.", async ({ page }) => {

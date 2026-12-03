@@ -14,8 +14,8 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 > (Alecrim & Brasa) — só `site.ts`, paleta, ilustração e logo mudam, os componentes são os mesmos.
 > Demo do restaurante: [alecrim-e-brasa.vercel.app](https://alecrim-e-brasa.vercel.app)
 
-| Desktop (1440px) | Mobile (375px) |
-| --- | --- |
+| Desktop (1440px)                                                                        | Mobile (375px)                                                                         |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | <img src="docs/screenshots/desktop.png" alt="Página completa no desktop" width="520" /> | <img src="docs/screenshots/mobile.png" alt="Página completa no celular" width="220" /> |
 
 > 🎨 Veja a [revisão de design com antes/depois](docs/revisao-design.md) (10 pontos de visual/UX corrigidos).
@@ -55,10 +55,10 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 
 ### Lighthouse (build de produção, no CI)
 
-| | Performance | Acessibilidade | Boas práticas | SEO |
-| --- | --- | --- | --- | --- |
-| Mobile | 98–100 | 100 | 100 | 100 |
-| Desktop | 100 | 100 | 100 | 100 |
+|         | Performance | Acessibilidade | Boas práticas | SEO |
+| ------- | ----------- | -------------- | ------------- | --- |
+| Mobile  | 98–100      | 100            | 100           | 100 |
+| Desktop | 100         | 100            | 100           | 100 |
 
 Medido no GitHub Actions (3 execuções por PR); os relatórios ficam no artefato `relatorios` de cada execução. Medido em outra
 máquina, o número de performance mobile muda (depende da CPU).

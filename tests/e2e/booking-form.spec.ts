@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 test("The form validates fields and opens WhatsApp with the message already prepared.", async ({

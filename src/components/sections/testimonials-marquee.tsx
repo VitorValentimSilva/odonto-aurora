@@ -21,9 +21,14 @@ function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
     <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-3xl border bg-card p-6 shadow-soft sm:w-[22rem]">
       <div className="flex items-center justify-between">
         <Stars rating={t.rating} labelTemplate={starsLabel} />
-        <Quote className="size-7 text-accent-foreground/30" aria-hidden="true" />
+        <Quote
+          className="size-7 text-accent-foreground/30"
+          aria-hidden="true"
+        />
       </div>
-      <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">“{t.quote}”</blockquote>
+      <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
+        “{t.quote}”
+      </blockquote>
       <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
         <span
           aria-hidden="true"
@@ -33,7 +38,9 @@ function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
         </span>
         <span>
           <span className="block text-sm font-semibold">{t.name}</span>
-          <span className="block text-xs text-muted-foreground">{t.detail}</span>
+          <span className="block text-xs text-muted-foreground">
+            {t.detail}
+          </span>
         </span>
       </figcaption>
     </figure>
@@ -44,7 +51,13 @@ function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
  * Marquee infinito em CSS. Pausa no hover/foco, tem botão de pausa (WCAG 2.2.2)
  * e vira uma lista com rolagem horizontal quando "reduzir movimento" está ativo.
  */
-export function TestimonialsMarquee({ items, label, starsLabel, pauseLabel, playLabel }: Props) {
+export function TestimonialsMarquee({
+  items,
+  label,
+  starsLabel,
+  pauseLabel,
+  playLabel,
+}: Props) {
   const [paused, setPaused] = useState(false);
 
   return (
@@ -54,7 +67,7 @@ export function TestimonialsMarquee({ items, label, starsLabel, pauseLabel, play
         aria-label={label}
         tabIndex={0}
         className={cn(
-          "group relative overflow-hidden rounded-3xl py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]",
+          "group relative overflow-hidden rounded-3xl [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
           "motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]",
         )}
       >
@@ -72,7 +85,11 @@ export function TestimonialsMarquee({ items, label, starsLabel, pauseLabel, play
           ))}
           {/* cópia para o loop contínuo — escondida de leitores de tela */}
           {items.map((t) => (
-            <li key={`${t.name}-copy`} aria-hidden="true" className="motion-reduce:hidden">
+            <li
+              key={`${t.name}-copy`}
+              aria-hidden="true"
+              className="motion-reduce:hidden"
+            >
               <Card t={t} starsLabel={starsLabel} />
             </li>
           ))}
@@ -85,7 +102,11 @@ export function TestimonialsMarquee({ items, label, starsLabel, pauseLabel, play
           aria-pressed={paused}
           className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground/80 shadow-soft transition-colors hover:bg-secondary"
         >
-          {paused ? <Play className="size-4" aria-hidden="true" /> : <Pause className="size-4" aria-hidden="true" />}
+          {paused ? (
+            <Play className="size-4" aria-hidden="true" />
+          ) : (
+            <Pause className="size-4" aria-hidden="true" />
+          )}
           {paused ? playLabel : pauseLabel}
         </button>
       </div>

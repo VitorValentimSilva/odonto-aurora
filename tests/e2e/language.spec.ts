@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 // * Open the page, follow the language selector, and go back: you should end up on

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+
 import { defaultLocale, sites } from "@/config/site";
 
 const site = sites[defaultLocale];

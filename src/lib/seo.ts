@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+
 import { defaultLocale, sites } from "@/config/site";
 import type { SiteConfig } from "@/config/types";
 

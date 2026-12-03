@@ -7,10 +7,10 @@ formatos modernos automáticos).
 
 ## Onde cada foto entra
 
-| Foto | Campo no `site.ts` | Tamanho sugerido | Observações |
-| --- | --- | --- | --- |
-| Destaque do hero (recepção, consultório, sorriso) | `hero.image` | 1200 × 1400 px (vertical) | Substitui a ilustração do dente dentro do cartão azul. |
-| Foto de cada profissional | `team.items[n].photo` | 600 × 600 px (quadrada) | Substitui o avatar com iniciais. |
+| Foto                                              | Campo no `site.ts`    | Tamanho sugerido          | Observações                                            |
+| ------------------------------------------------- | --------------------- | ------------------------- | ------------------------------------------------------ |
+| Destaque do hero (recepção, consultório, sorriso) | `hero.image`          | 1200 × 1400 px (vertical) | Substitui a ilustração do dente dentro do cartão azul. |
+| Foto de cada profissional                         | `team.items[n].photo` | 600 × 600 px (quadrada)   | Substitui o avatar com iniciais.                       |
 
 ## Exemplo
 

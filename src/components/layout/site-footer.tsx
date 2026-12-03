@@ -5,30 +5,52 @@ import { Container } from "@/components/container";
 import { GitHubIcon } from "@/components/icons/brand-icons";
 import { Logo } from "@/components/logo";
 import { getSite } from "@/lib/i18n";
-import { homeHref, privacyPath } from "@/lib/paths";
 import { getIcon } from "@/lib/icons";
+import { homeHref, privacyPath } from "@/lib/paths";
 
 export async function SiteFooter({ year }: { year: number }) {
   const site = await getSite();
-  const { brand, footer, nav, contact, address, social, responsible, author, ui } = site;
+  const {
+    brand,
+    footer,
+    nav,
+    contact,
+    address,
+    social,
+    responsible,
+    author,
+    ui,
+  } = site;
   return (
     <footer className="border-t bg-footer text-white/80">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Logo name={brand.name} logo={brand.logo} className="text-white [&_.text-primary]:text-footer-accent" />
+          <Logo
+            name={brand.name}
+            logo={brand.logo}
+            className="text-white [&_.text-primary]:text-footer-accent"
+          />
           <p className="mt-4 max-w-xs text-sm">{footer.about}</p>
           <p className="mt-4 text-sm">
-            <span className="font-semibold text-white">{responsible.role}:</span> {responsible.name} —{" "}
+            <span className="font-semibold text-white">
+              {responsible.role}:
+            </span>{" "}
+            {responsible.name} —{" "}
             <span className="whitespace-nowrap">{responsible.registry}</span>
           </p>
         </div>
 
         <nav aria-label={footer.linksTitle}>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">{footer.linksTitle}</h2>
+          <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
+            {footer.linksTitle}
+          </h2>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={homeHref(site, item.href)} className="hover:text-white hover:underline">
+                <a
+                  href={homeHref(site, item.href)}
+                  className="hover:text-white hover:underline"
+                >
                   {item.label}
                 </a>
               </li>
@@ -42,12 +64,18 @@ export async function SiteFooter({ year }: { year: number }) {
           </h2>
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
-              <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} className="hover:text-white hover:underline">
+              <a
+                href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                className="hover:text-white hover:underline"
+              >
                 {contact.whatsappDisplay}
               </a>
             </li>
             <li>
-              <a href={`mailto:${contact.email}`} className="break-all hover:text-white hover:underline">
+              <a
+                href={`mailto:${contact.email}`}
+                className="break-all hover:text-white hover:underline"
+              >
                 {contact.email}
               </a>
             </li>
@@ -90,7 +118,12 @@ export async function SiteFooter({ year }: { year: number }) {
               © {year} {brand.name}. {footer.rights} {footer.disclaimer}
             </p>
             <p>
-              <Link prefetch={false} data-testid="privacy-link" href={privacyPath(site)} className="font-semibold text-white underline-offset-4 hover:underline">
+              <Link
+                prefetch={false}
+                data-testid="privacy-link"
+                href={privacyPath(site)}
+                className="font-semibold text-white underline-offset-4 hover:underline"
+              >
                 {site.privacy.linkLabel}
               </Link>
             </p>

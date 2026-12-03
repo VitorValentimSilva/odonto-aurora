@@ -9,7 +9,12 @@ import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { getSite } from "@/lib/i18n";
 import { findItem } from "@/lib/items";
@@ -22,10 +27,17 @@ type Params = { collection: string; slug: string };
 
 export async function generateStaticParams(): Promise<Params[]> {
   const site = await getSite();
-  return site.treatments.items.map((item) => ({ collection: site.treatments.basePath, slug: item.slug }));
+  return site.treatments.items.map((item) => ({
+    collection: site.treatments.basePath,
+    slug: item.slug,
+  }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const site = await getSite();
   const { collection, slug } = await params;
   const item = findItem(site, collection, slug);
@@ -39,11 +51,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       const equivalent = s.treatments.items[index];
       return equivalent ? itemPath(s, equivalent.slug) : null;
     }),
-    openGraph: { title: `${item.title} | ${site.brand.name}`, description: item.details.metaDescription, url: path },
+    openGraph: {
+      title: `${item.title} | ${site.brand.name}`,
+      description: item.details.metaDescription,
+      url: path,
+    },
   };
 }
 
-export default async function ItemPage({ params }: { params: Promise<Params> }) {
+export default async function ItemPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
   const site = await getSite();
   const { collection, slug } = await params;
   const item = findItem(site, collection, slug);
@@ -58,7 +78,9 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
       />
       <SiteHeader />
       <main id="conteudo" tabIndex={-1} className="outline-none">
@@ -72,7 +94,10 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
             <nav aria-label={page.breadcrumbLabel}>
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                 <li>
-                  <Link href={localePath(site, "/")} className="hover:text-foreground hover:underline">
+                  <Link
+                    href={localePath(site, "/")}
+                    className="hover:text-foreground hover:underline"
+                  >
                     {page.breadcrumbHome}
                   </Link>
                 </li>
@@ -80,7 +105,10 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
                   <ChevronRight className="size-3.5" />
                 </li>
                 <li>
-                  <Link href={homeHref(site, `#${site.sections.treatments}`)} className="hover:text-foreground hover:underline">
+                  <Link
+                    href={homeHref(site, `#${site.sections.treatments}`)}
+                    className="hover:text-foreground hover:underline"
+                  >
                     {page.breadcrumbLabel}
                   </Link>
                 </li>
@@ -99,14 +127,19 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
                   <Icon name={item.icon} className="size-7" />
                 </span>
                 <div>
-                  <h1 className="text-4xl leading-tight font-extrabold sm:text-5xl">{item.title}</h1>
+                  <h1 className="text-4xl leading-tight font-extrabold sm:text-5xl">
+                    {item.title}
+                  </h1>
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {item.highlights.map((h) => (
                       <li
                         key={h}
                         className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-sm font-medium text-foreground/80 shadow-soft"
                       >
-                        <Check className="size-3.5 text-primary" aria-hidden="true" />
+                        <Check
+                          className="size-3.5 text-primary"
+                          aria-hidden="true"
+                        />
                         {h}
                       </li>
                     ))}
@@ -120,7 +153,9 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
               )}
             </div>
 
-            <p className="mt-8 text-lg text-pretty text-foreground/85 sm:text-xl">{item.details.intro}</p>
+            <p className="mt-8 text-lg text-pretty text-foreground/85 sm:text-xl">
+              {item.details.intro}
+            </p>
             <Button asChild size="xl" className="mt-8 shadow-lift">
               <a href={homeHref(site, page.cta.button.href)}>
                 <WhatsAppIcon />
@@ -135,7 +170,10 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
           <Container className="grid max-w-4xl grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="flex flex-col gap-4 text-pretty text-muted-foreground">
               {item.details.body.map((p) => (
-                <p key={p.slice(0, 40)} className="text-base leading-relaxed sm:text-lg">
+                <p
+                  key={p.slice(0, 40)}
+                  className="text-base leading-relaxed sm:text-lg"
+                >
                   {p}
                 </p>
               ))}
@@ -144,9 +182,15 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
               <h2 className="text-lg font-bold">{page.benefitsTitle}</h2>
               <ul className="mt-4 flex flex-col gap-3">
                 {item.details.benefits.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-sm text-foreground/85">
+                  <li
+                    key={b}
+                    className="flex items-start gap-2.5 text-sm text-foreground/85"
+                  >
                     <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
-                      <Check className="size-3 text-primary" aria-hidden="true" />
+                      <Check
+                        className="size-3 text-primary"
+                        aria-hidden="true"
+                      />
                     </span>
                     {b}
                   </li>
@@ -157,20 +201,31 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
         </section>
 
         {/* FAQ do item */}
-        <section aria-labelledby="item-faq-title" className="bg-secondary/50 py-16 sm:py-20">
+        <section
+          aria-labelledby="item-faq-title"
+          className="bg-secondary/50 py-16 sm:py-20"
+        >
           <Container className="max-w-3xl">
             <h2 id="item-faq-title" className="text-3xl font-bold">
               {page.faqTitle}
             </h2>
-            <Accordion type="single" collapsible className="mt-8 flex flex-col gap-3">
+            <Accordion
+              type="single"
+              collapsible
+              className="mt-8 flex flex-col gap-3"
+            >
               {item.details.faq.map((f, i) => (
                 <AccordionItem
                   key={f.question}
                   value={`faq-${i}`}
                   className="rounded-2xl border bg-card px-5 shadow-soft last:border-b data-[state=open]:border-primary/25"
                 >
-                  <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">{f.question}</AccordionTrigger>
-                  <AccordionContent className="text-base text-muted-foreground">{f.answer}</AccordionContent>
+                  <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
+                    {f.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base text-muted-foreground">
+                    {f.answer}
+                  </AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -193,11 +248,18 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
                     <span className="grid size-11 place-items-center rounded-2xl bg-secondary text-primary">
                       <Icon name={r.icon} className="size-5" />
                     </span>
-                    <span className="mt-4 font-heading text-lg font-bold">{r.title}</span>
-                    <span className="mt-1 line-clamp-2 text-sm text-muted-foreground">{r.description}</span>
+                    <span className="mt-4 font-heading text-lg font-bold">
+                      {r.title}
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-sm text-muted-foreground">
+                      {r.description}
+                    </span>
                     <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-primary">
                       {site.treatments.cardLinkLabel}
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight
+                        className="size-4 transition-transform group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
                     </span>
                   </Link>
                 </li>
@@ -206,10 +268,19 @@ export default async function ItemPage({ params }: { params: Promise<Params> }) 
 
             <div className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-gradient-to-br from-primary to-primary-deep p-8 text-primary-foreground shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-10">
               <div>
-                <p className="font-heading text-2xl font-bold">{page.cta.title}</p>
-                <p className="mt-1 text-primary-foreground/85">{page.cta.description}</p>
+                <p className="font-heading text-2xl font-bold">
+                  {page.cta.title}
+                </p>
+                <p className="mt-1 text-primary-foreground/85">
+                  {page.cta.description}
+                </p>
               </div>
-              <Button asChild size="xl" variant="secondary" className="shrink-0">
+              <Button
+                asChild
+                size="xl"
+                variant="secondary"
+                className="shrink-0"
+              >
                 <a href={homeHref(site, page.cta.button.href)}>
                   <WhatsAppIcon />
                   {page.cta.button.label}

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { collectErrors, localized, scrollThrough } from "./helpers";
 
 test.describe("Home page.", () => {

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 // * Links from the cards in the treatments/menu section to the item pages.

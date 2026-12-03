@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 test("Mobile menu opens, navigates, and closes.", async ({

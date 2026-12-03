@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 import { localized } from "./helpers";
 
 test("Privacy policy opens from the footer.", async ({ page }) => {

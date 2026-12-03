@@ -17,7 +17,9 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
     telephone: site.contact.phone,
     email: site.contact.email,
     priceRange: site.brand.priceRange,
-    ...(site.brand.servesCuisine ? { servesCuisine: site.brand.servesCuisine } : {}),
+    ...(site.brand.servesCuisine
+      ? { servesCuisine: site.brand.servesCuisine }
+      : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: site.address.street,
@@ -40,7 +42,8 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: (
-        site.testimonials.items.reduce((acc, t) => acc + t.rating, 0) / site.testimonials.items.length
+        site.testimonials.items.reduce((acc, t) => acc + t.rating, 0) /
+        site.testimonials.items.length
       ).toFixed(1),
       reviewCount: site.testimonials.items.length,
     },
@@ -54,7 +57,15 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
       name: t.title,
       url: `${site.url}${itemPath(site, t.slug)}`,
       description: t.description,
-      ...(t.price ? { offers: { "@type": "Offer", price: t.price.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "BRL" } } : {}),
+      ...(t.price
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: t.price.replace(/[^\d,]/g, "").replace(",", "."),
+              priceCurrency: "BRL",
+            },
+          }
+        : {}),
     })),
   };
 }
@@ -72,15 +83,31 @@ export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
       url,
       provider: { "@id": `${site.url}/#business` },
       ...(item.price
-        ? { offers: { "@type": "Offer", price: item.price.replace(/[^\d,]/g, "").replace(",", "."), priceCurrency: "BRL" } }
+        ? {
+            offers: {
+              "@type": "Offer",
+              price: item.price.replace(/[^\d,]/g, "").replace(",", "."),
+              priceCurrency: "BRL",
+            },
+          }
         : {}),
     },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: page.breadcrumbHome, item: `${site.url}${localePath(site, "/")}` },
-        { "@type": "ListItem", position: 2, name: page.breadcrumbLabel, item: `${site.url}${homeHref(site, `#${site.sections.treatments}`)}` },
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: page.breadcrumbHome,
+          item: `${site.url}${localePath(site, "/")}`,
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: page.breadcrumbLabel,
+          item: `${site.url}${homeHref(site, `#${site.sections.treatments}`)}`,
+        },
         { "@type": "ListItem", position: 3, name: item.title, item: url },
       ],
     },

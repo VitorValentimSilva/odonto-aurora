@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
-import { BrandMark, brandColors } from "./og-shared";
+
+import { brandColors, BrandMark } from "./og-shared";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";

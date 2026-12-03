@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+
 import { defaultLocale, sites } from "@/config/site";
 import type { SiteConfig } from "@/config/types";
 import { itemPath, localePath, privacyPath } from "@/lib/paths";

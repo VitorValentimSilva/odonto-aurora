@@ -5,6 +5,7 @@
 // * so it works even without Chrome installed on the machine.
 
 import { spawnSync } from "node:child_process";
+
 import { chromium } from "@playwright/test";
 
 const env = {

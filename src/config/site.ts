@@ -1,4 +1,5 @@
 import { resolveSiteUrl } from "@/lib/site-url";
+
 import type { SiteConfig } from "./types";
 
 /**

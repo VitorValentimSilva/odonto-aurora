@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { lang } from "next/root-params";
+
 import { hasLocale, sites, type Locale } from "@/config/site";
 
 // * Language of the current route (Server Components).

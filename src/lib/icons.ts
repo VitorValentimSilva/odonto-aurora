@@ -31,7 +31,12 @@ import {
 } from "lucide-react";
 import type { ComponentType, SVGProps } from "react";
 
-import { GitHubIcon, InstagramIcon, OrthodonticsIcon, WhatsAppIcon } from "@/components/icons/brand-icons";
+import {
+  GitHubIcon,
+  InstagramIcon,
+  OrthodonticsIcon,
+  WhatsAppIcon,
+} from "@/components/icons/brand-icons";
 
 type IconComponent = LucideIcon | ComponentType<SVGProps<SVGSVGElement>>;
 
