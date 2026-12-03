@@ -92,7 +92,7 @@ para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx pla
   no header que mantém a página equivalente, `hreflang`, sitemap com os dois idiomas e imagem Open Graph por idioma.
 - Os textos ficam em `src/config/content/pt/` e `content/en/` (o inglês herda o português e sobrescreve só o texto,
   então cores, logo e contatos são compartilhados). Para adicionar um idioma, crie uma pasta em `content/`, registre em
-  `sites` (`src/config/site.ts`) e atualize as constantes de `src/proxy.ts`.
+  `sites` (`src/config/site.ts`) e adicione o código em `src/config/locales.ts`.
 - Cada página envia ao navegador só o texto do idioma dela — o conteúdo não entra no bundle de JavaScript.
 
 ## Como trocar o conteúdo (`content/`)

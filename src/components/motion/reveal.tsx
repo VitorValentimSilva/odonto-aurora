@@ -4,7 +4,8 @@ import type { HTMLMotionProps, Variants } from "motion/react";
 import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
-const ease = [0.22, 1, 0.36, 1] as const;
+import { easeOut, revealViewport } from "./presets";
+
 const itemVariants: Variants = {
   hidden: {
     opacity: 0,
@@ -15,7 +16,7 @@ const itemVariants: Variants = {
     y: 0,
     transition: {
       duration: 0.55,
-      ease,
+      ease: easeOut,
     },
   },
 };
@@ -29,8 +30,8 @@ export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
       data-reveal=""
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -80px 0px" }}
-      transition={{ duration: 0.55, ease, delay }}
+      viewport={revealViewport}
+      transition={{ duration: 0.55, ease: easeOut, delay }}
       {...props}
     >
       {children}
@@ -44,8 +45,6 @@ type StaggerProps = {
   className?: string;
   children: ReactNode;
 };
-
-const viewport = { once: true, margin: "0px 0px -80px 0px" } as const;
 
 /** Container that reveals its children (`StaggerItem`) in sequence. */
 export function Stagger({
@@ -61,7 +60,7 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={viewport}
+      viewport={revealViewport}
       variants={{
         hidden: {},
         visible: { transition: { staggerChildren: stagger } },

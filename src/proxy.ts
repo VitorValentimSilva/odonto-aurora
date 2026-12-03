@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { defaultLocale, locales } from "@/config/locales";
+
 // * Picks the language from the URL prefix:
 // * Portuguese has no prefix ("/", "/tratamentos/…") and English lives under "/en/…".
 // * Routes live under `app/[lang]`, so Portuguese requests are rewritten internally to "/pt/…".
-// ! Keep these two constants in sync with the languages in `src/config/site.ts`.
-// ? The proxy does not import the site config, so it stays light and independent of the content.
-const DEFAULT_LOCALE = "pt";
-const PREFIXED_LOCALES = ["en"];
+// ? It imports only the language codes, not the site content, so it stays light.
+const PREFIXED_LOCALES = locales.filter((l) => l !== defaultLocale);
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -20,12 +20,12 @@ export function proxy(request: NextRequest) {
 
   // * "/pt/…" is not a public URL, so redirect it to the same path without the prefix.
   if (
-    pathname === `/${DEFAULT_LOCALE}` ||
-    pathname.startsWith(`/${DEFAULT_LOCALE}/`)
+    pathname === `/${defaultLocale}` ||
+    pathname.startsWith(`/${defaultLocale}/`)
   ) {
     const url = request.nextUrl.clone();
 
-    url.pathname = pathname.slice(DEFAULT_LOCALE.length + 1) || "/";
+    url.pathname = pathname.slice(defaultLocale.length + 1) || "/";
 
     return NextResponse.redirect(url, 308);
   }
@@ -38,7 +38,7 @@ export function proxy(request: NextRequest) {
 
   const url = request.nextUrl.clone();
 
-  url.pathname = `/${DEFAULT_LOCALE}${pathname === "/" ? "" : pathname}`;
+  url.pathname = `/${defaultLocale}${pathname === "/" ? "" : pathname}`;
 
   return NextResponse.rewrite(url);
 }
