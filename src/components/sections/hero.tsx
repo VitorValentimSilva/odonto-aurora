@@ -11,13 +11,16 @@ import { HeroVisual } from "./hero-visual";
 // ? CSS entrance animation: it runs before hydration, which helps LCP.
 const enter =
   "animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out fill-mode-both";
-// ! The title and subtitle (LCP candidates) only slide; they must not start at opacity 0.
+
+// ! The title and subtitle (LCP candidates) only slide;
+// ! they must not start at opacity 0.
 const enterText =
   "animate-in slide-in-from-bottom-3 duration-700 ease-out fill-mode-both";
 
 export async function Hero() {
   const site = await getSite();
   const { hero } = site;
+
   return (
     <section
       id={site.sections.home}
@@ -26,9 +29,11 @@ export async function Hero() {
     >
       {/* * Background */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-40 -right-40 size-[36rem] rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
-        <div className="absolute top-1/3 -left-48 size-[30rem] rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_65%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-border to-transparent" />
+        <div className="absolute -top-40 -right-40 size-144 rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
+
+        <div className="absolute top-1/3 -left-48 size-120 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_65%)]" />
+
+        <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border to-transparent" />
       </div>
 
       <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
@@ -38,8 +43,10 @@ export async function Hero() {
           >
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-soft-ping rounded-full bg-status-online" />
+
               <span className="relative inline-flex size-2 rounded-full bg-status-online" />
             </span>
+
             {hero.badge}
           </p>
 
@@ -66,9 +73,11 @@ export async function Hero() {
             <Button asChild size="xl" className="shadow-lift">
               <a href={hero.primaryCta.href}>
                 <WhatsAppIcon />
+
                 {hero.primaryCta.label}
               </a>
             </Button>
+
             <Button
               asChild
               size="xl"
@@ -77,6 +86,7 @@ export async function Hero() {
             >
               <a href={hero.secondaryCta.href}>
                 {hero.secondaryCta.label}
+
                 <ArrowRight
                   className="transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -90,6 +100,7 @@ export async function Hero() {
           >
             {hero.trustBadges.map((badge) => {
               const Icon = getIcon(badge.icon);
+
               return (
                 <li
                   key={badge.label}
@@ -98,6 +109,7 @@ export async function Hero() {
                   <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
                     <Icon className="size-4" aria-hidden="true" />
                   </span>
+
                   {badge.label}
                 </li>
               );

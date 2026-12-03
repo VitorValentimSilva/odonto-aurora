@@ -1,4 +1,5 @@
-// * Fills a template such as "Rating: {rating}" with the given values; unknown placeholders are left as they are.
+// * Fills a template such as "Rating: {rating}" with the given values;
+// * unknown placeholders are left as they are.
 export function fill(
   template: string,
   values: Record<string, string | number>,

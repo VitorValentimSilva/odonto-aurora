@@ -36,25 +36,29 @@ export function Timeline() {
         aria-hidden="true"
         className="absolute top-2 bottom-2 left-6 w-0.5 rounded-full bg-border lg:hidden"
       />
+
       <m.div
         aria-hidden="true"
         style={{ scaleY: progress }}
-        className="absolute top-2 bottom-2 left-6 w-0.5 origin-top rounded-full bg-gradient-to-b from-primary to-warm lg:hidden"
+        className="absolute top-2 bottom-2 left-6 w-0.5 origin-top rounded-full bg-linear-to-b from-primary to-warm lg:hidden"
       />
+
       {/* * Horizontal track (lg and up) */}
       <div
         aria-hidden="true"
         className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 rounded-full bg-border lg:block"
       />
+
       <m.div
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 origin-left rounded-full bg-gradient-to-r from-primary to-warm lg:block"
+        className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 origin-left rounded-full bg-linear-to-r from-primary to-warm lg:block"
       />
 
       {steps.items.map((step, i) => {
         const Icon = getIcon(step.icon);
         const number = String(i + 1).padStart(2, "0");
+
         return (
           <li
             key={step.title}
@@ -74,6 +78,7 @@ export function Timeline() {
             >
               <Icon className="size-5" aria-hidden="true" />
             </m.span>
+
             <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -92,12 +97,15 @@ export function Timeline() {
                 >
                   {number}
                 </span>
+
                 <p className="relative text-xs font-semibold tracking-wide text-primary uppercase">
                   {steps.stepLabel} {number}
                 </p>
+
                 <h3 className="relative mt-1 text-lg font-bold sm:text-xl">
                   {step.title}
                 </h3>
+
                 <p className="relative mt-2 text-muted-foreground">
                   {step.description}
                 </p>

@@ -6,6 +6,7 @@ import { Timeline } from "./timeline";
 
 export async function HowItWorks() {
   const site = await getSite();
+
   return (
     <section
       id={site.sections.steps}
@@ -17,6 +18,7 @@ export async function HowItWorks() {
           id={`${site.sections.steps}-title`}
           {...site.steps.heading}
         />
+
         <Timeline />
       </Container>
     </section>

@@ -14,6 +14,7 @@ import "../globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+
   // ? "optional" avoids a late font swap in body text (better LCP/CLS);
   // ? next/font's adjusted fallback keeps the metrics very close.
   display: "optional",
@@ -23,6 +24,7 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["600", "700", "800"],
+
   // ? "swap" (not "optional" like Inter): headings must always end up in the brand font,
   // ? even on a slow first visit; the adjusted fallback keeps the shift small.
   display: "swap",
@@ -34,6 +36,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
+
   return {
     metadataBase: new URL(site.url),
     title: {
@@ -51,16 +54,25 @@ export async function generateMetadata(): Promise<Metadata> {
       description: site.seo.description,
       path: localePath(site, "/"),
     }),
-    robots: { index: true, follow: true },
-    formatDetection: { telephone: false },
+    robots: {
+      index: true,
+      follow: true,
+    },
+    formatDetection: {
+      telephone: false,
+    },
   };
 }
 
 export async function generateViewport(): Promise<Viewport> {
   const site = await getSite();
+
   return {
     themeColor: [
-      { media: "(prefers-color-scheme: light)", color: site.theme.background },
+      {
+        media: "(prefers-color-scheme: light)",
+        color: site.theme.background,
+      },
       {
         media: "(prefers-color-scheme: dark)",
         color: site.theme.backgroundDark,
@@ -73,6 +85,7 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const site = await getSite();
+
   return (
     <html
       lang={site.lang}
@@ -81,12 +94,14 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     >
       <body>
         <NoScriptReveal />
+
         <a
           href="#conteudo"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lift transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-100 -translate-y-24 rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground shadow-lift transition-transform focus:translate-y-0"
         >
           {site.ui.skipToContent}
         </a>
+
         <Providers site={toClientSite(site)} routes={localeRoutes()}>
           {children}
         </Providers>

@@ -22,12 +22,14 @@ function FormSkeleton() {
         (span, i) => (
           <div key={i} className={`flex flex-col gap-2 ${span}`}>
             <div className="h-3.5 w-28 rounded bg-muted" />
+
             <div
               className={`rounded-xl bg-muted ${i === 4 ? "h-28" : "h-12"}`}
             />
           </div>
         ),
       )}
+
       <div className="h-12 rounded-full bg-muted sm:col-span-2" />
     </div>
   );
@@ -39,17 +41,24 @@ export function LazyBookingForm() {
 
   useEffect(() => {
     const el = ref.current;
+
     if (!el) return;
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry?.isIntersecting) {
           setVisible(true);
+
           io.disconnect();
         }
       },
-      { rootMargin: "800px 0px" },
+      {
+        rootMargin: "800px 0px",
+      },
     );
+
     io.observe(el);
+
     return () => io.disconnect();
   }, []);
 

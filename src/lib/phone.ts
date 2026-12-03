@@ -3,7 +3,9 @@
 // ! Never strip a bare leading 55: it is also a valid area code (Rio Grande do Sul).
 function onlyDigits(value: string, max = 11) {
   let d = value.replace(/\D/g, "");
+
   if (/^\s*\+\s*55/.test(value)) d = d.slice(2);
+
   return d.slice(0, max);
 }
 

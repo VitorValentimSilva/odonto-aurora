@@ -14,6 +14,7 @@ import { getSite } from "@/lib/i18n";
 export async function Faq() {
   const site = await getSite();
   const { faq } = site;
+
   return (
     <section
       id={site.sections.faq}
@@ -27,6 +28,7 @@ export async function Faq() {
             align="left"
             {...faq.heading}
           />
+
           <Reveal
             delay={0.1}
             className="mt-8 hidden rounded-3xl border bg-card p-6 shadow-soft lg:block"
@@ -34,9 +36,11 @@ export async function Faq() {
             <p className="font-heading text-lg font-bold">
               {faq.contactPrompt}
             </p>
+
             <Button asChild size="xl" className="mt-4">
               <a href={faq.contactCta.href}>
                 <WhatsAppIcon />
+
                 {faq.contactCta.label}
               </a>
             </Button>
@@ -54,19 +58,23 @@ export async function Faq() {
                 <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
                   {item.question}
                 </AccordionTrigger>
+
                 <AccordionContent className="text-base text-muted-foreground">
                   {item.answer}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
+
           <div className="mt-8 rounded-3xl border bg-card p-6 text-center shadow-soft lg:hidden">
             <p className="font-heading text-lg font-bold">
               {faq.contactPrompt}
             </p>
+
             <Button asChild size="xl" className="mt-4 w-full sm:w-auto">
               <a href={faq.contactCta.href}>
                 <WhatsAppIcon />
+
                 {faq.contactCta.label}
               </a>
             </Button>

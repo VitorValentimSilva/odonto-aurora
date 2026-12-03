@@ -79,6 +79,7 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
 export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
   const url = `${site.url}${itemPath(site, item.slug)}`;
   const page = site.treatments.page;
+
   return [
     {
       "@context": "https://schema.org",
@@ -86,7 +87,9 @@ export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
       name: item.title,
       description: item.details.metaDescription,
       url,
-      provider: { "@id": businessId(site) },
+      provider: {
+        "@id": businessId(site),
+      },
       ...(item.price
         ? {
             offers: {

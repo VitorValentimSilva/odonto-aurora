@@ -5,8 +5,9 @@ import { OG_IMAGE_ID } from "@/lib/seo";
 
 import { BrandMark, brandColors as c, loadOgFonts } from "../og-shared";
 
-// ? A static `alt` export would be fixed to the default language, so the alt comes from
-// ? `generateImageMetadata` (per `lang`). Child pages set the same image and alt in `socialMetadata()`.
+// ? A static `alt` export would be fixed to the default language,
+// ? so the alt comes from `generateImageMetadata` (per `lang`).
+// ? Child pages set the same image and alt in `socialMetadata()`.
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,7 +18,15 @@ export async function generateImageMetadata({
 }) {
   const { lang } = await params;
   const site = sites[hasLocale(lang) ? lang : defaultLocale];
-  return [{ id: OG_IMAGE_ID, alt: site.seo.ogImageAlt, size, contentType }];
+
+  return [
+    {
+      id: OG_IMAGE_ID,
+      alt: site.seo.ogImageAlt,
+      size,
+      contentType,
+    },
+  ];
 }
 
 export default async function OpengraphImage({
@@ -27,6 +36,7 @@ export default async function OpengraphImage({
 }) {
   const { lang } = await params;
   const site = sites[hasLocale(lang) ? lang : defaultLocale];
+
   return new ImageResponse(
     <div
       style={{
@@ -51,6 +61,7 @@ export default async function OpengraphImage({
           opacity: 0.35,
         }}
       />
+
       <div
         style={{
           position: "absolute",
@@ -63,6 +74,7 @@ export default async function OpengraphImage({
           opacity: 0.12,
         }}
       />
+
       <div
         style={{
           display: "flex",
@@ -73,10 +85,12 @@ export default async function OpengraphImage({
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <BrandMark size={84} />
+
           <span style={{ fontSize: 44, fontWeight: 800, color: c.foreground }}>
             {site.brand.name}
           </span>
         </div>
+
         <div
           style={{ display: "flex", flexDirection: "column", maxWidth: 860 }}
         >
@@ -91,6 +105,7 @@ export default async function OpengraphImage({
           >
             {site.brand.slogan}
           </span>
+
           <span
             style={{
               marginTop: 24,
@@ -105,6 +120,9 @@ export default async function OpengraphImage({
         </div>
       </div>
     </div>,
-    { ...size, fonts: await loadOgFonts() },
+    {
+      ...size,
+      fonts: await loadOgFonts(),
+    },
   );
 }

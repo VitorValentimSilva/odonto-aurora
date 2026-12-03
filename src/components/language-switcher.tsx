@@ -14,8 +14,10 @@ function equivalentPath(
   from: LocaleRoutes[number],
   to: LocaleRoutes[number],
 ) {
-  // ? In the default language the path may be rewritten by the proxy ("/pt/…"), so strip that internal prefix too.
+  // ? In the default language the path may be rewritten by the proxy ("/pt/…"),
+  // ? so strip that internal prefix too.
   const internal = `/${from.code}`;
+
   const strip =
     from.prefix ||
     (pathname === internal || pathname.startsWith(`${internal}/`)
@@ -23,15 +25,19 @@ function equivalentPath(
       : "");
   const rest = (strip ? pathname.slice(strip.length) : pathname) || "/";
   const [first, second] = rest.split("/").filter(Boolean);
+
   let target = "/";
+
   if (first === from.privacy) target = `/${to.privacy}`;
   else if (first === from.basePath && second) {
     const index = from.slugs.indexOf(second);
+
     target =
       index >= 0 && to.slugs[index]
         ? `/${to.basePath}/${to.slugs[index]}`
         : "/";
   }
+
   return target === "/" ? to.prefix || "/" : `${to.prefix}${target}`;
 }
 
@@ -57,7 +63,9 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           title={other.name}
         >
           <Languages className="hidden size-4 sm:block" aria-hidden="true" />
+
           <span aria-hidden="true">{other.code}</span>
+
           <span className="sr-only">{other.name}</span>
         </Link>
       ))}

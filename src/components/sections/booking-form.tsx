@@ -40,6 +40,7 @@ type FormCopy = ClientSite["booking"]["form"];
 function makeSchema(copy: FormCopy) {
   const treatmentValues = copy.treatment.options.map((o) => o.value);
   const periodValues = copy.period.options.map((o) => o.value);
+
   return z.object({
     name: z
       .string()
@@ -87,12 +88,13 @@ export function BookingForm() {
       message: values.message || undefined,
     });
     const url = buildWhatsAppUrl(site, text);
-
     const win = window.open(url, "_blank");
+
     if (win) win.opener = null;
     else window.location.assign(url);
 
     toast.success(copy.toast.title, { description: copy.toast.description });
+
     form.reset();
   }
 
@@ -110,6 +112,7 @@ export function BookingForm() {
           render={({ field }) => (
             <FormItem className="sm:col-span-2">
               <FormLabel>{copy.name.label}</FormLabel>
+
               <FormControl>
                 <Input
                   autoComplete="name"
@@ -118,6 +121,7 @@ export function BookingForm() {
                   {...field}
                 />
               </FormControl>
+
               <FormMessage />
             </FormItem>
           )}
@@ -129,6 +133,7 @@ export function BookingForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>{copy.phone.label}</FormLabel>
+
               <FormControl>
                 <Input
                   type="tel"
@@ -142,6 +147,7 @@ export function BookingForm() {
                   }
                 />
               </FormControl>
+
               <FormMessage />
             </FormItem>
           )}
@@ -167,6 +173,7 @@ export function BookingForm() {
                     <SelectValue placeholder={copy.treatment.placeholder} />
                   </SelectTrigger>
                 </FormControl>
+
                 <SelectContent>
                   {copy.treatment.options.map((o) => (
                     <SelectItem
@@ -179,6 +186,7 @@ export function BookingForm() {
                   ))}
                 </SelectContent>
               </Select>
+
               <FormMessage />
             </FormItem>
           )}
@@ -198,9 +206,11 @@ export function BookingForm() {
                 >
                   {copy.period.label}
                 </legend>
+
                 <div className="grid grid-cols-3 gap-2">
                   {copy.period.options.map((o) => {
                     const checked = field.value === o.value;
+
                     return (
                       <label
                         key={o.value}
@@ -234,6 +244,7 @@ export function BookingForm() {
                   })}
                 </div>
               </fieldset>
+
               {fieldState.error && (
                 <p id="period-error" className="text-sm text-destructive">
                   {fieldState.error.message}
@@ -249,6 +260,7 @@ export function BookingForm() {
           render={({ field }) => (
             <FormItem className="sm:col-span-2">
               <FormLabel>{copy.message.label}</FormLabel>
+
               <FormControl>
                 <Textarea
                   rows={4}
@@ -257,6 +269,7 @@ export function BookingForm() {
                   {...field}
                 />
               </FormControl>
+
               <FormMessage />
             </FormItem>
           )}
@@ -270,8 +283,10 @@ export function BookingForm() {
             disabled={form.formState.isSubmitting}
           >
             <Send aria-hidden="true" />
+
             {copy.submit}
           </Button>
+
           <p className="text-center text-xs text-muted-foreground">
             {copy.privacy}{" "}
             <Link

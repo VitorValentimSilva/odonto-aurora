@@ -10,12 +10,13 @@ import { fill } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 const order = ["light", "dark", "system"] as const;
+
 type Mode = (typeof order)[number];
+
 const icons = { light: Sun, dark: Moon, system: Monitor } satisfies Record<
   Mode,
   unknown
 >;
-
 const noop = () => () => {};
 
 /** Cycles through light → dark → system. Shows the real state only after mounting (avoids a hydration mismatch). */

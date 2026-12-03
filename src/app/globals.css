@@ -4,8 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * * "Premium health" theme: off-white base, deep teal primary
- * * and a warm peach/coral accent. All text/background pairs in use meet WCAG AA.
+ * "Premium health" theme: off-white base,
+ * deep teal primary and a warm peach/coral accent.
+ * All text/background pairs in use meet WCAG AA.
  */
 :root {
   --radius: 1rem;
@@ -32,7 +33,10 @@
   --accent: oklch(0.935 0.04 50);
   --accent-foreground: oklch(0.38 0.09 35);
 
-  /* ! Stronger coral for graphic details only, not for small text */
+  /*
+   ! Stronger coral for graphic details only,
+   ! not for small text
+  */
   --warm: oklch(0.78 0.11 42);
   --warm-foreground: oklch(0.3 0.08 35);
 
@@ -80,7 +84,10 @@
     0 24px 48px -16px oklch(0.35 0.08 205 / 0.22);
 }
 
-/* * Dark mode: deep teal, light teal and peach. Text/background pairs meet WCAG AA. */
+/*
+ * Dark mode: deep teal, light teal and peach.
+ * Text/background pairs meet WCAG AA.
+*/
 .dark {
   --background: oklch(0.17 0.015 220);
   --foreground: oklch(0.95 0.01 200);

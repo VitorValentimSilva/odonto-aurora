@@ -21,6 +21,7 @@ export async function SiteFooter({ year }: { year: number }) {
     author,
     ui,
   } = site;
+
   return (
     <footer className="border-t bg-footer text-white/80">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
@@ -30,7 +31,9 @@ export async function SiteFooter({ year }: { year: number }) {
             logo={brand.logo}
             className="text-white [&_.text-primary]:text-footer-accent"
           />
+
           <p className="mt-4 max-w-xs text-sm">{footer.about}</p>
+
           <p className="mt-4 text-sm">
             <span className="font-semibold text-white">
               {responsible.role}:
@@ -44,6 +47,7 @@ export async function SiteFooter({ year }: { year: number }) {
           <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
             {footer.linksTitle}
           </h2>
+
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
@@ -62,6 +66,7 @@ export async function SiteFooter({ year }: { year: number }) {
           <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
             {footer.contactTitle}
           </h2>
+
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
               <a
@@ -71,6 +76,7 @@ export async function SiteFooter({ year }: { year: number }) {
                 {contact.whatsappDisplay}
               </a>
             </li>
+
             <li>
               <a
                 href={`mailto:${contact.email}`}
@@ -79,6 +85,7 @@ export async function SiteFooter({ year }: { year: number }) {
                 {contact.email}
               </a>
             </li>
+
             <li>{address.full}</li>
           </ul>
         </div>
@@ -87,9 +94,11 @@ export async function SiteFooter({ year }: { year: number }) {
           <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
             {footer.socialTitle}
           </h2>
+
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {social.map((s) => {
               const Icon = getIcon(s.icon);
+
               return (
                 <li key={s.href}>
                   <a
@@ -99,7 +108,9 @@ export async function SiteFooter({ year }: { year: number }) {
                     className="inline-flex items-center gap-2 hover:text-white hover:underline"
                   >
                     <Icon className="size-4" aria-hidden="true" />
+
                     {s.label}
+
                     <span className="sr-only">
                       {s.handle} {ui.externalLinkHint}
                     </span>
@@ -117,6 +128,7 @@ export async function SiteFooter({ year }: { year: number }) {
             <p>
               © {year} {brand.name}. {footer.rights} {footer.disclaimer}
             </p>
+
             <p>
               <Link
                 prefetch={false}
@@ -127,6 +139,7 @@ export async function SiteFooter({ year }: { year: number }) {
                 {site.privacy.linkLabel}
               </Link>
             </p>
+
             <p>
               {footer.portfolioPrefix}{" "}
               <a
@@ -136,16 +149,20 @@ export async function SiteFooter({ year }: { year: number }) {
                 className="inline-flex items-center gap-1 font-semibold text-white underline-offset-4 hover:underline"
               >
                 <GitHubIcon className="size-3.5" />
+
                 {author.name}
+
                 <span className="sr-only">{ui.externalLinkHint}</span>
               </a>
             </p>
           </div>
+
           <a
             href={homeHref(site, `#${site.sections.home}`)}
             className="inline-flex items-center gap-1.5 self-start rounded-full border border-white/20 px-3 py-1.5 hover:bg-white/10 sm:self-auto"
           >
             <ArrowUp className="size-3.5" aria-hidden="true" />
+
             {footer.backToTop}
           </a>
         </Container>

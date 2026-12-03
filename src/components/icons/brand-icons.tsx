@@ -27,7 +27,9 @@ export function InstagramIcon(props: IconProps) {
       {...props}
     >
       <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+
       <circle cx="12" cy="12" r="4.2" />
+
       <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
     </svg>
   );
@@ -55,8 +57,11 @@ export function OrthodonticsIcon(props: IconProps) {
       {...props}
     >
       <path d="M2 12h20" />
+
       <rect x="3" y="8.5" width="5" height="7" rx="1.5" />
+
       <rect x="9.5" y="8.5" width="5" height="7" rx="1.5" />
+
       <rect x="16" y="8.5" width="5" height="7" rx="1.5" />
     </svg>
   );

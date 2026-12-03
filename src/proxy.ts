@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-// * Picks the language from the URL prefix: Portuguese has no prefix ("/", "/tratamentos/…") and English lives under "/en/…".
+// * Picks the language from the URL prefix:
+// * Portuguese has no prefix ("/", "/tratamentos/…") and English lives under "/en/…".
 // * Routes live under `app/[lang]`, so Portuguese requests are rewritten internally to "/pt/…".
 // ! Keep these two constants in sync with the languages in `src/config/site.ts`.
 // ? The proxy does not import the site config, so it stays light and independent of the content.
@@ -10,8 +11,9 @@ const PREFIXED_LOCALES = ["en"];
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // ? Generated social images keep the locale prefix (Next builds "/pt/opengraph-image/…" for
-  // ? the home page), so they must not be redirected or rewritten.
+  // ? Generated social images keep the locale prefix
+  // ? (Next builds "/pt/opengraph-image/…" for the home page),
+  // ? so they must not be redirected or rewritten.
   if (/^\/[^/]+\/(opengraph|twitter)-image(\/|$)/.test(pathname)) {
     return NextResponse.next();
   }

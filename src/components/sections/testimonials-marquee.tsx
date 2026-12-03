@@ -9,8 +9,10 @@ import { cn } from "@/lib/utils";
 
 type Props = {
   items: Testimonial[];
+
   /** Accessible name of the scrollable region (the section title). */
   label: string;
+
   starsLabel: string;
   pauseLabel: string;
   playLabel: string;
@@ -18,17 +20,20 @@ type Props = {
 
 function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
   return (
-    <figure className="flex h-full w-[19rem] shrink-0 flex-col rounded-3xl border bg-card p-6 shadow-soft sm:w-[22rem]">
+    <figure className="flex h-full w-76 shrink-0 flex-col rounded-3xl border bg-card p-6 shadow-soft sm:w-88">
       <div className="flex items-center justify-between">
         <Stars rating={t.rating} labelTemplate={starsLabel} />
+
         <Quote
           className="size-7 text-accent-foreground/30"
           aria-hidden="true"
         />
       </div>
+
       <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
         “{t.quote}”
       </blockquote>
+
       <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
         <span
           aria-hidden="true"
@@ -36,8 +41,10 @@ function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
         >
           {t.name.charAt(0)}
         </span>
+
         <span>
           <span className="block text-sm font-semibold">{t.name}</span>
+
           <span className="block text-xs text-muted-foreground">
             {t.detail}
           </span>
@@ -67,15 +74,15 @@ export function TestimonialsMarquee({
         aria-label={label}
         tabIndex={0}
         className={cn(
-          "group relative overflow-hidden rounded-3xl [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
-          "motion-reduce:overflow-x-auto motion-reduce:[mask-image:none]",
+          "group relative overflow-hidden rounded-3xl mask-[linear-gradient(to_right,transparent,black_6%,black_94%,transparent)] py-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+          "motion-reduce:overflow-x-auto motion-reduce:mask-none",
         )}
       >
         <ul
           className={cn(
-            "flex w-max animate-marquee gap-6 [--marquee-duration:60s] group-focus-within:[animation-play-state:paused] group-hover:[animation-play-state:paused]",
+            "flex w-max animate-marquee gap-6 [--marquee-duration:60s] group-focus-within:paused group-hover:paused",
             "motion-reduce:animate-none motion-reduce:px-4",
-            paused && "[animation-play-state:paused]",
+            paused && "paused",
           )}
         >
           {items.map((t) => (
@@ -83,6 +90,7 @@ export function TestimonialsMarquee({
               <Card t={t} starsLabel={starsLabel} />
             </li>
           ))}
+
           {/* * Copy for the seamless loop, hidden from screen readers */}
           {items.map((t) => (
             <li
@@ -95,6 +103,7 @@ export function TestimonialsMarquee({
           ))}
         </ul>
       </div>
+
       <div className="mt-6 flex justify-center motion-reduce:hidden">
         <button
           type="button"
@@ -107,6 +116,7 @@ export function TestimonialsMarquee({
           ) : (
             <Pause className="size-4" aria-hidden="true" />
           )}
+
           {paused ? playLabel : pauseLabel}
         </button>
       </div>

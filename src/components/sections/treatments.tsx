@@ -13,6 +13,7 @@ import { itemPath } from "@/lib/paths";
 export async function Treatments() {
   const site = await getSite();
   const { treatments } = site;
+
   return (
     <section
       id={site.sections.treatments}
@@ -31,6 +32,7 @@ export async function Treatments() {
         >
           {treatments.items.map((item) => {
             const Icon = getIcon(item.icon);
+
             return (
               <StaggerItem as="li" key={item.title} className="h-full">
                 <HoverCard className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card p-5 shadow-soft transition-[box-shadow,border-color] duration-300 hover:border-primary/25 hover:shadow-lift sm:p-7">
@@ -38,6 +40,7 @@ export async function Treatments() {
                     aria-hidden="true"
                     className="absolute -top-16 -right-16 size-40 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   />
+
                   <div className="relative flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5">
                     <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-13">
                       <Icon
@@ -45,11 +48,14 @@ export async function Treatments() {
                         aria-hidden="true"
                       />
                     </span>
+
                     <h3 className="text-xl font-bold">{item.title}</h3>
                   </div>
+
                   <p className="relative mt-3 text-muted-foreground sm:mt-2">
                     {item.description}
                   </p>
+
                   <ul className="relative mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-dashed pt-4 text-sm text-foreground/80 sm:mt-5 sm:flex-col">
                     {item.highlights.map((h) => (
                       <li key={h} className="flex items-center gap-2">
@@ -63,18 +69,22 @@ export async function Treatments() {
                       </li>
                     ))}
                   </ul>
+
                   <div className="relative mt-auto flex items-center justify-between gap-3 pt-4 sm:pt-5">
                     <Link
                       href={itemPath(site, item.slug)}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:underline"
                     >
                       {treatments.cardLinkLabel}
+
                       <span className="sr-only">: {item.title}</span>
+
                       <ArrowRight
                         className="size-4 transition-transform group-hover:translate-x-0.5"
                         aria-hidden="true"
                       />
                     </Link>
+
                     {item.price && (
                       <span className="rounded-full bg-accent px-3 py-1 font-heading text-sm font-bold text-accent-foreground">
                         {item.price}
@@ -91,6 +101,7 @@ export async function Treatments() {
           <Button asChild size="xl" variant="outline" className="group bg-card">
             <a href={treatments.cta.href}>
               {treatments.cta.label}
+
               <ArrowRight
                 className="transition-transform group-hover:translate-x-0.5"
                 aria-hidden="true"

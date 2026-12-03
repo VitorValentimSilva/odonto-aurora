@@ -20,7 +20,9 @@ import { currentYear } from "@/lib/year";
 
 export default async function Home() {
   "use cache";
+
   cacheLife("days");
+
   const year = await currentYear();
   const site = await getSite();
   const jsonLd = buildLocalBusinessJsonLd(site);
@@ -33,21 +35,35 @@ export default async function Home() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
+
       <SiteHeader />
+
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Hero />
+
         <Stats />
+
         <Treatments />
+
         <Differentials />
+
         <HowItWorks />
+
         <Team />
+
         <Testimonials />
+
         <Payment />
+
         <Faq />
+
         <Booking />
+
         <Location />
       </main>
+
       <SiteFooter year={year} />
+
       <WhatsAppFab />
     </>
   );

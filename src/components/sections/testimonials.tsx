@@ -9,6 +9,7 @@ import { TestimonialsMarquee } from "./testimonials-marquee";
 export async function Testimonials() {
   const site = await getSite();
   const { testimonials, ui } = site;
+
   return (
     <section
       id={site.sections.testimonials}
@@ -20,17 +21,20 @@ export async function Testimonials() {
           id={`${site.sections.testimonials}-title`}
           {...testimonials.heading}
         />
+
         <Reveal className="mt-5 flex flex-col items-center gap-2 sm:flex-row sm:justify-center">
           <Stars
             rating={5}
             labelTemplate={ui.starsLabel}
             className="[&_svg]:size-5"
           />
+
           <p className="text-center text-sm font-medium text-muted-foreground">
             {testimonials.summary}
           </p>
         </Reveal>
       </Container>
+
       <Reveal className="mt-12">
         <TestimonialsMarquee
           items={testimonials.items}
