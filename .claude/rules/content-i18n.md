@@ -5,10 +5,10 @@ paths:
 
 # Content, languages and routes
 
-## Content only in `site.ts`
+## Content only in `src/config/content/`
 
-- Every business text, number and link lives in `src/config/site.ts`, typed by `src/config/types.ts`.
-- Components must not contain business text in JSX (not even aria-labels): add a field to the type + `site.ts`.
+- Every business text, number and link lives in `src/config/content/` (`pt.ts`, `en.ts`), typed by `src/config/types.ts`.
+- Components must not contain business text in JSX (not even aria-labels): add a field to the type + the content files.
   Interface labels go in `site.ui`.
 - The config must be serializable: texts with variables are templates (`{rating}`, `{mode}`) filled by `fill()`.
 - Icons are referenced by name (`IconName`) and resolved by `getIcon()` in `src/lib/icons.ts`. For a config icon
@@ -19,7 +19,7 @@ paths:
 
 ## Languages
 
-- `site.ts` exports `sites = { pt, en }` (same `SiteConfig` type; `en` reuses from `pt` whatever is not text).
+- `src/config/site.ts` is the language registry: it exports `sites = { pt, en }` (same `SiteConfig` type; `content/en.ts` spreads `content/pt.ts` and overrides only text). A new language = new file in `content/` + register in `site.ts` + `src/proxy.ts` constants.
 - Routes live in `src/app/[lang]`. `src/proxy.ts` serves Portuguese without a prefix (rewrites to `/pt`) and
   redirects `/pt/*` → `/*`.
 - Server Components: `const site = await getSite()` (`src/lib/i18n.ts`, uses `next/root-params`).

@@ -6,7 +6,7 @@ function businessId(site: SiteConfig) {
   return `${site.url}${localePath(site, "/")}#business`;
 }
 
-/** schema.org structured data (JSON-LD) built from `site.ts`. */
+/** schema.org structured data (JSON-LD) built from the content files (`src/config/content/`). */
 export function buildLocalBusinessJsonLd(site: SiteConfig) {
   return {
     "@context": "https://schema.org",

@@ -2,20 +2,20 @@
 
 The site was designed to work **without any photos**: the hero uses an SVG/gradient composition
 and the team uses avatars with initials. When you have real photos, put them in this folder and point to
-their path in `src/config/site.ts` — the components already use `next/image` (automatic optimization, lazy-loading and
+their path in `src/config/content/pt.ts` — the components already use `next/image` (automatic optimization, lazy-loading and
 modern formats).
 
 ## Where each photo goes
 
-| Photo                                     | Field in `site.ts`    | Suggested size            | Notes                                                 |
-| ----------------------------------------- | --------------------- | ------------------------- | ----------------------------------------------------- |
-| Hero highlight (reception, office, smile) | `hero.image`          | 1200 × 1400 px (portrait) | Replaces the tooth illustration inside the blue card. |
-| Photo of each professional                | `team.items[n].photo` | 600 × 600 px (square)     | Replaces the avatar with initials.                    |
+| Photo                                     | Field in `content/pt.ts` | Suggested size            | Notes                                                 |
+| ----------------------------------------- | ------------------------ | ------------------------- | ----------------------------------------------------- |
+| Hero highlight (reception, office, smile) | `hero.image`             | 1200 × 1400 px (portrait) | Replaces the tooth illustration inside the blue card. |
+| Photo of each professional                | `team.items[n].photo`    | 600 × 600 px (square)     | Replaces the avatar with initials.                    |
 
 ## Example
 
 ```ts
-// src/config/site.ts
+// src/config/content/pt.ts
 hero: {
   // ...
   image: {

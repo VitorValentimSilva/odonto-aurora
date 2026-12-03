@@ -18,7 +18,7 @@ Detailed rules live in `.claude/rules/` (some load only when you touch matching 
 
 ## Golden rules
 
-- **All business content lives in `src/config/site.ts`** (typed by `src/config/types.ts`), in `pt` and `en`.
+- **All business content lives in `src/config/content/`** (`pt.ts` and `en.ts`, typed by `src/config/types.ts`); `src/config/site.ts` is only the language registry.
   Components never hard-code business text in JSX, not even aria-labels.
 - Paths always come from the helpers in `src/lib/paths.ts`, never a hard-coded `"/x"`.
 - No hard-coded colors: use tokens from `globals.css`, each with a value in `:root` **and** `.dark` (WCAG AA in both).
