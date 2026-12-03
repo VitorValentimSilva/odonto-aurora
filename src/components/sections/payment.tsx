@@ -2,6 +2,7 @@ import { Container } from "@/components/container";
 import { Icon } from "@/components/icon";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { badgeVariants } from "@/components/ui/badge";
 import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
@@ -43,7 +44,10 @@ export async function Payment() {
                 <StaggerItem
                   as="li"
                   key={name}
-                  className="rounded-full border bg-background px-4 py-2 text-sm font-medium text-foreground/85 transition-colors hover:border-primary/30 hover:bg-secondary"
+                  className={cn(
+                    badgeVariants({ variant: "outline" }),
+                    "bg-background px-4 py-2 text-sm whitespace-normal text-foreground/85 transition-colors hover:border-primary/30 hover:bg-secondary",
+                  )}
                 >
                   {name}
                 </StaggerItem>

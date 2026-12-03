@@ -1,4 +1,6 @@
 import { Container } from "@/components/container";
+import { Glow } from "@/components/glow";
+import { IconTile } from "@/components/icon-tile";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -52,22 +54,15 @@ export async function Differentials() {
                   )}
 
                   {!featured && wide && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute -top-16 -right-16 size-56 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)]"
-                    />
+                    <Glow className="-top-16 -right-16 size-56" />
                   )}
 
-                  <span
-                    className={cn(
-                      "relative grid size-12 place-items-center rounded-2xl",
-                      featured
-                        ? "bg-primary-foreground/15 text-primary-foreground"
-                        : "bg-accent text-accent-foreground",
-                    )}
+                  <IconTile
+                    tone={featured ? "inverted" : "accent"}
+                    className="relative"
                   >
                     <Icon className="size-6" aria-hidden="true" />
-                  </span>
+                  </IconTile>
 
                   <div className="relative">
                     <h3

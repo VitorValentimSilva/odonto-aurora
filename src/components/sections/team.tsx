@@ -5,6 +5,7 @@ import { Container } from "@/components/container";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Badge } from "@/components/ui/badge";
 import { cardVariants } from "@/components/ui/card";
 import type { TeamMember } from "@/config/types";
 import { getSite } from "@/lib/i18n";
@@ -101,14 +102,17 @@ export async function Team() {
                   {member.bio}
                 </p>
 
-                <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-foreground/75">
+                <Badge
+                  variant="muted"
+                  className="mt-5 gap-1.5 px-3 py-1 font-semibold whitespace-normal [&>svg]:size-3.5"
+                >
                   <BadgeCheck
                     className="size-3.5 text-primary"
                     aria-hidden="true"
                   />
 
                   {member.registry}
-                </p>
+                </Badge>
               </HoverCard>
             </StaggerItem>
           ))}

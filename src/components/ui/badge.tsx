@@ -18,6 +18,9 @@ const badgeVariants = cva(
           "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
+        // * Project variants
+        accent: "bg-accent text-accent-foreground [a&]:hover:bg-accent/90",
+        muted: "bg-muted text-foreground/75 [a&]:hover:bg-muted/90",
       },
     },
     defaultVariants: {

@@ -4,10 +4,12 @@ import { useScroll, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 import { useRef } from "react";
 
+import { iconTileVariants } from "@/components/icon-tile";
 import { easeOut, revealViewport } from "@/components/motion/presets";
 import { useSite } from "@/components/site-provider";
 import { Card } from "@/components/ui/card";
 import { getIcon } from "@/lib/icons";
+import { cn } from "@/lib/utils";
 
 /**
  * Timeline whose line "fills" as the page scrolls.
@@ -74,7 +76,10 @@ export function Timeline() {
                 damping: 20,
                 delay: i * 0.08,
               }}
-              className="relative z-10 grid size-12 place-items-center rounded-2xl border-4 border-background bg-primary text-primary-foreground shadow-soft"
+              className={cn(
+                iconTileVariants({ tone: "primary" }),
+                "relative z-10 border-4 border-background shadow-soft",
+              )}
             >
               <Icon className="size-5" aria-hidden="true" />
             </m.span>

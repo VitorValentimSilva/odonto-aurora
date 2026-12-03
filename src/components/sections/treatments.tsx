@@ -2,9 +2,12 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 
 import { Container } from "@/components/container";
+import { Glow } from "@/components/glow";
+import { IconTile } from "@/components/icon-tile";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
@@ -43,18 +46,15 @@ export async function Treatments() {
                     "group relative flex h-full flex-col overflow-hidden p-5 sm:p-7",
                   )}
                 >
-                  <div
-                    aria-hidden="true"
-                    className="absolute -top-16 -right-16 size-40 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  />
+                  <Glow className="-top-16 -right-16 size-40 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
                   <div className="relative flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5">
-                    <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-secondary text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-13">
+                    <IconTile className="transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground sm:size-13">
                       <Icon
                         className="size-6 transition-transform duration-300 group-hover:scale-110"
                         aria-hidden="true"
                       />
-                    </span>
+                    </IconTile>
 
                     <h3 className="text-xl font-bold">{item.title}</h3>
                   </div>
@@ -66,12 +66,9 @@ export async function Treatments() {
                   <ul className="relative mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-dashed pt-4 text-sm text-foreground/80 sm:mt-5 sm:flex-col">
                     {item.highlights.map((h) => (
                       <li key={h} className="flex items-center gap-2">
-                        <span className="grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
-                          <Check
-                            className="size-3 text-primary"
-                            aria-hidden="true"
-                          />
-                        </span>
+                        <IconTile size="xs" shape="round">
+                          <Check className="size-3" aria-hidden="true" />
+                        </IconTile>
                         {h}
                       </li>
                     ))}
@@ -93,9 +90,12 @@ export async function Treatments() {
                     </Link>
 
                     {item.price && (
-                      <span className="rounded-full bg-accent px-3 py-1 font-heading text-sm font-bold text-accent-foreground">
+                      <Badge
+                        variant="accent"
+                        className="px-3 py-1 font-heading text-sm font-bold"
+                      >
                         {item.price}
-                      </span>
+                      </Badge>
                     )}
                   </div>
                 </HoverCard>

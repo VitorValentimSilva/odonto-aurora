@@ -1,6 +1,7 @@
 import { ArrowUpRight, CheckCircle2, Clock } from "lucide-react";
 
 import { Container } from "@/components/container";
+import { IconTile } from "@/components/icon-tile";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
@@ -58,9 +59,9 @@ export async function Booking() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-5 transition-colors hover:bg-secondary/60"
               >
-                <span className="grid size-11 place-items-center rounded-xl bg-whatsapp text-whatsapp-foreground">
+                <IconTile tone="whatsapp" size="md" className="rounded-xl">
                   <WhatsAppIcon className="size-6" />
-                </span>
+                </IconTile>
 
                 <span>
                   <span className="block text-xs text-muted-foreground">

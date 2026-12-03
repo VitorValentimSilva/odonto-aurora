@@ -3,6 +3,7 @@
 import { Pause, Play, Quote } from "lucide-react";
 import { useState } from "react";
 
+import { IconTile } from "@/components/icon-tile";
 import { Stars } from "@/components/stars";
 import { Card } from "@/components/ui/card";
 import type { Testimonial } from "@/config/types";
@@ -43,12 +44,14 @@ function TestimonialCard({
         </blockquote>
 
         <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
-          <span
+          <IconTile
             aria-hidden="true"
-            className="grid size-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-foreground"
+            tone="accent"
+            shape="round"
+            className="size-10 font-heading text-sm font-bold"
           >
             {t.name.charAt(0)}
-          </span>
+          </IconTile>
 
           <span>
             <span className="block text-sm font-semibold">{t.name}</span>

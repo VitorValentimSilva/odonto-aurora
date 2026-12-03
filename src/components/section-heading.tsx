@@ -1,4 +1,5 @@
 import { Reveal } from "@/components/motion/reveal";
+import { Badge } from "@/components/ui/badge";
 import type { SectionHeading as Heading } from "@/config/types";
 import { cn } from "@/lib/utils";
 
@@ -26,11 +27,17 @@ export function SectionHeading({
         className,
       )}
     >
-      <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-semibold tracking-wide text-secondary-foreground uppercase">
-        <span className="size-1.5 rounded-full bg-warm" aria-hidden="true" />
+      <Badge
+        asChild
+        variant="secondary"
+        className="gap-2 px-3 py-1 font-semibold tracking-wide whitespace-normal uppercase"
+      >
+        <p>
+          <span className="size-1.5 rounded-full bg-warm" aria-hidden="true" />
 
-        {eyebrow}
-      </p>
+          {eyebrow}
+        </p>
+      </Badge>
 
       <h2 id={id} className="text-3xl leading-tight font-bold sm:text-4xl">
         {title}

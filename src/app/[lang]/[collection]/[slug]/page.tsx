@@ -4,7 +4,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/container";
+import { HeroBackdrop } from "@/components/glow";
 import { Icon } from "@/components/icon";
+import { IconTile } from "@/components/icon-tile";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
@@ -15,6 +17,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
@@ -98,11 +101,7 @@ export default async function ItemPage({
       <main id="conteudo" tabIndex={-1} className="outline-none">
         {/* * Treatment header */}
         <section className="relative isolate overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16">
-          <div aria-hidden="true" className="absolute inset-0 -z-10">
-            <div className="absolute -top-40 -right-40 size-128 rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
-
-            <div className="absolute top-1/3 -left-48 size-112 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_65%)]" />
-          </div>
+          <HeroBackdrop />
 
           <Container className="max-w-4xl">
             <nav aria-label={page.breadcrumbLabel}>
@@ -141,9 +140,9 @@ export default async function ItemPage({
 
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-secondary text-primary">
+                <IconTile size="xl">
                   <Icon name={item.icon} className="size-7" />
-                </span>
+                </IconTile>
 
                 <div>
                   <h1 className="text-4xl leading-tight font-extrabold sm:text-5xl">
@@ -169,9 +168,12 @@ export default async function ItemPage({
               </div>
 
               {item.price && (
-                <span className="self-start rounded-full bg-accent px-4 py-2 font-heading text-xl font-extrabold text-accent-foreground">
+                <Badge
+                  variant="accent"
+                  className="self-start px-4 py-2 font-heading text-xl font-extrabold"
+                >
                   {item.price}
-                </span>
+                </Badge>
               )}
             </div>
 
@@ -213,12 +215,9 @@ export default async function ItemPage({
                       key={b}
                       className="flex items-start gap-2.5 text-sm text-foreground/85"
                     >
-                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
-                        <Check
-                          className="size-3 text-primary"
-                          aria-hidden="true"
-                        />
-                      </span>
+                      <IconTile size="xs" shape="round" className="mt-0.5">
+                        <Check className="size-3" aria-hidden="true" />
+                      </IconTile>
                       {b}
                     </li>
                   ))}
@@ -279,9 +278,9 @@ export default async function ItemPage({
                       "group flex h-full flex-col p-6",
                     )}
                   >
-                    <span className="grid size-11 place-items-center rounded-2xl bg-secondary text-primary">
+                    <IconTile size="md">
                       <Icon name={r.icon} className="size-5" />
-                    </span>
+                    </IconTile>
 
                     <span className="mt-4 font-heading text-lg font-bold">
                       {r.title}

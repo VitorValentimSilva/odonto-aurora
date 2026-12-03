@@ -1,7 +1,9 @@
 import { CalendarClock, Check, Star } from "lucide-react";
 import Image from "next/image";
 
+import { IconTile } from "@/components/icon-tile";
 import { Illustration } from "@/components/illustrations";
+import { Badge } from "@/components/ui/badge";
 import { getSite } from "@/lib/i18n";
 
 /**
@@ -49,23 +51,27 @@ export async function HeroVisual() {
 
         <ul className="mt-2.5 hidden flex-wrap gap-1.5 sm:flex">
           {visual.chips.map((chip) => (
-            <li
+            <Badge
+              asChild
               key={chip}
-              className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[0.7rem] font-semibold text-secondary-foreground"
+              variant="secondary"
+              className="text-[0.7rem] font-semibold"
             >
-              <Check className="size-3" aria-hidden="true" />
+              <li>
+                <Check className="size-3" aria-hidden="true" />
 
-              {chip}
-            </li>
+                {chip}
+              </li>
+            </Badge>
           ))}
         </ul>
       </div>
 
       {/* * Card: rating */}
       <div className="absolute right-0 bottom-[20%] flex animate-float-slow items-center gap-2.5 rounded-2xl border border-glass-border bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-3s] sm:bottom-[16%] sm:gap-3 sm:p-3 sm:pr-4">
-        <span className="grid size-9 place-items-center rounded-xl bg-accent text-accent-foreground sm:size-10">
+        <IconTile tone="accent" className="size-9 rounded-xl sm:size-10">
           <Star className="size-5 fill-current" aria-hidden="true" />
-        </span>
+        </IconTile>
 
         <span>
           <span className="block font-heading text-lg leading-none font-extrabold">
@@ -80,9 +86,9 @@ export async function HeroVisual() {
 
       {/* * Card: next appointment */}
       <div className="absolute bottom-[1%] left-0 flex animate-float items-center gap-2.5 rounded-2xl border border-glass-border bg-card/95 p-2.5 pr-3.5 shadow-lift backdrop-blur [animation-delay:-1.5s] sm:left-[6%] sm:gap-3 sm:p-3 sm:pr-4">
-        <span className="grid size-9 place-items-center rounded-xl bg-secondary text-primary sm:size-10">
+        <IconTile className="size-9 rounded-xl sm:size-10">
           <CalendarClock className="size-5" aria-hidden="true" />
-        </span>
+        </IconTile>
 
         <span>
           <span className="block text-xs text-muted-foreground">
