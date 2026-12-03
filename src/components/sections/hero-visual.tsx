@@ -13,7 +13,7 @@ export async function HeroVisual() {
   const { visual, image } = site.hero;
 
   return (
-    <div className="relative mx-auto aspect-[4/4.2] w-full max-w-[30rem] sm:aspect-square lg:max-w-none">
+    <div className="relative mx-auto aspect-[4/4.2] w-full max-w-120 sm:aspect-square lg:max-w-none">
       {/* * Halo */}
       <div
         aria-hidden="true"
@@ -21,7 +21,7 @@ export async function HeroVisual() {
       />
 
       {/* * Main card */}
-      <div className="absolute inset-[8%] overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-primary to-primary-deep shadow-lift">
+      <div className="absolute inset-[8%] overflow-hidden rounded-[2.5rem] bg-linear-to-br from-primary to-primary-deep shadow-lift">
         {image ? (
           <Image
             src={image.src}
@@ -42,9 +42,11 @@ export async function HeroVisual() {
         <p className="text-xs font-medium text-muted-foreground">
           {visual.cardTitle}
         </p>
+
         <p className="mt-0.5 font-heading text-sm font-bold sm:text-base">
           {visual.cardSubtitle}
         </p>
+
         <ul className="mt-2.5 hidden flex-wrap gap-1.5 sm:flex">
           {visual.chips.map((chip) => (
             <li
@@ -52,6 +54,7 @@ export async function HeroVisual() {
               className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[0.7rem] font-semibold text-secondary-foreground"
             >
               <Check className="size-3" aria-hidden="true" />
+
               {chip}
             </li>
           ))}
@@ -63,10 +66,12 @@ export async function HeroVisual() {
         <span className="grid size-9 place-items-center rounded-xl bg-accent text-accent-foreground sm:size-10">
           <Star className="size-5 fill-current" aria-hidden="true" />
         </span>
+
         <span>
           <span className="block font-heading text-lg leading-none font-extrabold">
             {visual.ratingValue}
           </span>
+
           <span className="text-xs text-muted-foreground">
             {visual.ratingLabel}
           </span>
@@ -78,10 +83,12 @@ export async function HeroVisual() {
         <span className="grid size-9 place-items-center rounded-xl bg-secondary text-primary sm:size-10">
           <CalendarClock className="size-5" aria-hidden="true" />
         </span>
+
         <span>
           <span className="block text-xs text-muted-foreground">
             {visual.nextSlotLabel}
           </span>
+
           <span className="block text-sm font-bold">
             {visual.nextSlotValue}
           </span>

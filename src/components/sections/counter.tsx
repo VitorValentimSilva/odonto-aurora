@@ -7,6 +7,7 @@ import type { Stat } from "@/config/types";
 
 function formatNumber(stat: Stat, value: number, locale: string) {
   const decimals = stat.decimals ?? 0;
+
   return new Intl.NumberFormat(locale, {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
@@ -19,6 +20,7 @@ function format(stat: Stat, value: number, locale: string) {
       ? ` ${stat.suffix}`
       : stat.suffix
     : "";
+
   return `${stat.prefix ?? ""}${formatNumber(stat, value, locale)}${suffix}`;
 }
 
@@ -40,19 +42,28 @@ export function Counter({
 
   useEffect(() => {
     const el = ref.current;
+
     if (!el || !inView) return;
+
     if (reduce) {
       el.textContent = formatNumber(stat, stat.value, locale);
+
       return;
     }
+
     let frame = 0;
+
     const start = performance.now();
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration);
+
       el.textContent = formatNumber(stat, stat.value * easeOutExpo(t), locale);
+
       if (t < 1) frame = requestAnimationFrame(tick);
     };
+
     frame = requestAnimationFrame(tick);
+
     return () => cancelAnimationFrame(frame);
   }, [inView, reduce, stat, locale, duration]);
 
@@ -64,15 +75,18 @@ export function Counter({
             {stat.prefix}
           </span>
         )}
+
         <span ref={ref} className="tabular-nums">
           {formatNumber(stat, 0, locale)}
         </span>
+
         {stat.suffix && (
           <span className="ml-1 text-[0.45em] font-semibold tracking-normal opacity-80">
             {stat.suffix}
           </span>
         )}
       </span>
+
       <span className="sr-only">{format(stat, stat.value, locale)}</span>
     </>
   );

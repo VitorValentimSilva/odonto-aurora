@@ -35,6 +35,7 @@ export function SiteHeader() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
+
           // * At the top of the page (hero), no item is active.
           setActive(
             window.scrollY < window.innerHeight * 0.5
@@ -43,19 +44,27 @@ export function SiteHeader() {
           );
         }
       },
-      { rootMargin: "-45% 0px -50% 0px" },
+      {
+        rootMargin: "-45% 0px -50% 0px",
+      },
     );
+
     sections.forEach((s) => io.observe(s));
+
     return () => io.disconnect();
   }, [site.nav]);
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 12);
+
       if (window.scrollY < window.innerHeight * 0.5) setActive(null);
     };
+
     onScroll();
+
     window.addEventListener("scroll", onScroll, { passive: true });
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -64,11 +73,11 @@ export function SiteHeader() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300",
         scrolled
-          ? "border-b border-border/70 bg-background/80 shadow-soft backdrop-blur-lg supports-[backdrop-filter]:bg-background/70"
+          ? "border-b border-border/70 bg-background/80 shadow-soft backdrop-blur-lg supports-backdrop-filter:bg-background/70"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+      <Container className="flex h-16 items-center justify-between gap-4 lg:h-18">
         <a
           href={homeHref(site, `#${site.sections.home}`)}
           aria-label={site.ui.homeLabel}
@@ -84,7 +93,7 @@ export function SiteHeader() {
                 <a
                   href={homeHref(site, item.href)}
                   aria-current={active === item.href ? "true" : undefined}
-                  className="relative rounded-full px-2 py-2 text-sm font-medium text-foreground/75 transition-colors after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:bg-secondary hover:text-foreground aria-[current=true]:text-foreground aria-[current=true]:after:scale-x-100 xl:px-3 xl:after:inset-x-3"
+                  className="relative rounded-full px-2 py-2 text-sm font-medium text-foreground/75 transition-colors after:absolute after:inset-x-2 after:bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:bg-secondary hover:text-foreground aria-current:text-foreground aria-current:after:scale-x-100 xl:px-3 xl:after:inset-x-3"
                 >
                   {item.label}
                 </a>
@@ -103,11 +112,13 @@ export function SiteHeader() {
                 aria-hidden="true"
                 className="lg:hidden xl:block"
               />
+
               {site.ui.headerCta.label}
             </a>
           </Button>
 
           <LanguageSwitcher />
+
           <ThemeToggle />
 
           <Sheet>
@@ -121,6 +132,7 @@ export function SiteHeader() {
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>
+
             <SheetContent
               side="right"
               closeLabel={site.ui.closeMenu}
@@ -130,10 +142,12 @@ export function SiteHeader() {
                 <SheetTitle className="text-left">
                   <Logo name={site.brand.name} logo={site.brand.logo} />
                 </SheetTitle>
+
                 <SheetDescription className="text-left">
                   {site.brand.slogan}
                 </SheetDescription>
               </SheetHeader>
+
               <nav
                 aria-label={site.ui.menuTitle}
                 className="flex-1 overflow-y-auto p-3"
@@ -147,7 +161,7 @@ export function SiteHeader() {
                           aria-current={
                             active === item.href ? "true" : undefined
                           }
-                          className="flex rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-secondary aria-[current=true]:bg-secondary aria-[current=true]:text-primary"
+                          className="flex rounded-xl px-4 py-3 text-base font-medium transition-colors hover:bg-secondary aria-current:bg-secondary aria-current:text-primary"
                         >
                           {item.label}
                         </a>
@@ -156,11 +170,13 @@ export function SiteHeader() {
                   ))}
                 </ul>
               </nav>
+
               <div className="border-t p-5">
                 <SheetClose asChild>
                   <Button asChild size="xl" className="w-full">
                     <a href={homeHref(site, site.ui.headerCta.href)}>
                       <CalendarCheck aria-hidden="true" />
+
                       {site.ui.headerCta.label}
                     </a>
                   </Button>

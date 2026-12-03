@@ -7,28 +7,33 @@ import { Counter } from "./counter";
 export async function Stats() {
   const site = await getSite();
   const { stats } = site;
+
   return (
     <section aria-labelledby="stats-title" className="py-12 sm:py-16">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary-deep px-6 py-10 text-primary-foreground shadow-lift sm:px-10 sm:py-12">
+        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-deep px-6 py-10 text-primary-foreground shadow-lift sm:px-10 sm:py-12">
           <div
             aria-hidden="true"
             className="absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--glow-warm)_45%,transparent),transparent_65%)]"
           />
+
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(white_1px,transparent_1px)] [background-size:22px_22px] opacity-[0.07]"
+            className="absolute inset-0 bg-[radial-gradient(white_1px,transparent_1px)] bg-size-[22px_22px] opacity-[0.07]"
           />
+
           <div className="relative">
             <p className="text-center text-xs font-semibold tracking-wide text-primary-foreground/80 uppercase">
               {stats.heading.eyebrow}
             </p>
+
             <h2
               id="stats-title"
               className="mx-auto mt-2 max-w-xl text-center text-2xl font-bold sm:text-3xl"
             >
               {stats.heading.title}
             </h2>
+
             <Stagger
               as="ul"
               className="mt-10 grid grid-cols-2 gap-y-8 lg:grid-cols-4 lg:divide-x lg:divide-white/15"
@@ -42,6 +47,7 @@ export async function Stats() {
                   <span className="font-heading text-4xl font-extrabold tracking-tight sm:text-5xl">
                     <Counter stat={stat} locale={site.lang} />
                   </span>
+
                   <span className="mt-1.5 text-sm text-balance text-primary-foreground/80 sm:text-base">
                     {stat.label}
                   </span>

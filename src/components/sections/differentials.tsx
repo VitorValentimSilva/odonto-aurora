@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 export async function Differentials() {
   const site = await getSite();
   const { differentials } = site;
+
   return (
     <section
       id={site.sections.differentials}
@@ -29,6 +30,7 @@ export async function Differentials() {
             const Icon = getIcon(item.icon);
             const wide = item.size === "wide";
             const featured = index === 0;
+
             return (
               <StaggerItem
                 as="li"
@@ -46,15 +48,17 @@ export async function Differentials() {
                   {featured && (
                     <div
                       aria-hidden="true"
-                      className="absolute -top-20 -right-20 size-64 rounded-full border-[24px] border-white/10 sm:-top-24 sm:-right-12"
+                      className="absolute -top-20 -right-20 size-64 rounded-full border-24 border-white/10 sm:-top-24 sm:-right-12"
                     />
                   )}
+
                   {!featured && wide && (
                     <div
                       aria-hidden="true"
                       className="absolute -top-16 -right-16 size-56 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)]"
                     />
                   )}
+
                   <span
                     className={cn(
                       "relative grid size-12 place-items-center rounded-2xl",
@@ -65,12 +69,14 @@ export async function Differentials() {
                   >
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
+
                   <div className="relative">
                     <h3
                       className={cn("font-bold", wide ? "text-2xl" : "text-xl")}
                     >
                       {item.title}
                     </h3>
+
                     <p
                       className={cn(
                         "mt-2 max-w-md",

@@ -5,10 +5,19 @@ import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 
 const ease = [0.22, 1, 0.36, 1] as const;
-
 const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease } },
+  hidden: {
+    opacity: 0,
+    y: 24,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.55,
+      ease,
+    },
+  },
 };
 
 type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
@@ -46,6 +55,7 @@ export function Stagger({
   children,
 }: StaggerProps) {
   const Comp = as === "ul" ? m.ul : as === "ol" ? m.ol : m.div;
+
   return (
     <Comp
       className={className}
@@ -74,6 +84,7 @@ export function StaggerItem({
   children,
 }: StaggerItemProps) {
   const Comp = as === "li" ? m.li : m.div;
+
   return (
     <Comp className={className} variants={itemVariants} data-reveal="">
       {children}

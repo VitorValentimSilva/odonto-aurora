@@ -28,7 +28,8 @@ export function alternatesFor(
   };
 }
 
-// ! Part of the generated image URL (`/opengraph-image/<id>`); used by `generateImageMetadata`.
+// ! Part of the generated image URL (`/opengraph-image/<id>`);
+// ! used by `generateImageMetadata`.
 export const OG_IMAGE_ID = "default";
 
 // * Open Graph + Twitter metadata for a page, on top of the layout defaults.
@@ -40,8 +41,9 @@ export function socialMetadata(
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const { title, description, path } = page;
   const image = (route: string) => ({
-    // ! Always prefixed with the locale (also "/pt/…"): the home page gets this exact URL from the
-    // ! file-based image in `app/[lang]`, and `src/proxy.ts` lets these image routes through.
+    // ! Always prefixed with the locale (also "/pt/…"): the home page
+    // ! gets this exact URL from the file-based image in `app/[lang]`,
+    // ! and `src/proxy.ts` lets these image routes through.
     url: `/${site.code}${route}`,
     width: 1200,
     height: 630,

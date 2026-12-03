@@ -28,8 +28,8 @@ export function toClientSite(site: SiteConfig) {
 
 export type ClientSite = ReturnType<typeof toClientSite>;
 
-// * Equivalent routes in each language, so the language selector can
-// * switch to the same page in another language.
+// * Equivalent routes in each language, so the language
+// * selector can switch to the same page in another language.
 export function localeRoutes() {
   return Object.values(sites).map((s) => ({
     code: s.code,

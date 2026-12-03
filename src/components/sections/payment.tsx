@@ -28,8 +28,10 @@ export async function Payment() {
                 name={payment.insurancesIcon ?? "shieldCheck"}
                 className="size-5 text-primary"
               />
+
               {payment.insurancesTitle}
             </h3>
+
             <Stagger
               as="ul"
               stagger={0.05}
@@ -45,6 +47,7 @@ export async function Payment() {
                 </StaggerItem>
               ))}
             </Stagger>
+
             <p className="border-t pt-5 text-xs text-muted-foreground">
               {payment.note}
             </p>
@@ -58,28 +61,35 @@ export async function Payment() {
               aria-hidden="true"
               className="absolute -top-12 -right-12 size-44 rounded-full bg-background/40"
             />
+
             <Icon
               name={payment.installments.icon ?? "creditCard"}
               className="relative size-8"
             />
+
             <p className="relative mt-4 font-heading text-3xl leading-tight font-extrabold text-balance">
               {payment.installments.title}
             </p>
+
             <p className="relative mt-1 text-accent-foreground/90">
               {payment.installments.description}
             </p>
+
             <h3 className="relative mt-6 text-sm font-semibold tracking-wide uppercase">
               {payment.methodsTitle}
             </h3>
+
             <ul className="relative mt-3 flex flex-wrap gap-2">
               {payment.methods.map((m) => {
                 const Icon = getIcon(m.icon);
+
                 return (
                   <li
                     key={m.label}
                     className="inline-flex items-center gap-1.5 rounded-full bg-background/60 px-3 py-1.5 text-sm font-medium"
                   >
                     <Icon className="size-4" aria-hidden="true" />
+
                     {m.label}
                   </li>
                 );

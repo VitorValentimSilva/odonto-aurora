@@ -28,11 +28,14 @@ export function SectionHeading({
     >
       <p className="inline-flex items-center gap-2 rounded-full bg-secondary px-3 py-1 text-xs font-semibold tracking-wide text-secondary-foreground uppercase">
         <span className="size-1.5 rounded-full bg-warm" aria-hidden="true" />
+
         {eyebrow}
       </p>
+
       <h2 id={id} className="text-3xl leading-tight font-bold sm:text-4xl">
         {title}
       </h2>
+
       {description && (
         <p className="text-base text-pretty text-muted-foreground sm:text-lg">
           {description}

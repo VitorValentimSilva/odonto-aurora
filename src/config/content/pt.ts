@@ -3,13 +3,12 @@ import { resolveSiteUrl } from "@/lib/site-url";
 import type { SiteConfig } from "../types";
 
 // * Portuguese content: every text, number, contact and link of the business.
-// * To turn the site into another business (restaurant, pet shop, studio…), edit
-// * the files in `src/config/content/`; the components do not need to change.
+// * To turn the site into another business (restaurant, pet shop, studio…),
+// * edit the files in `src/config/content/`; the components do not need to change.
 // ! "Odonto Aurora" is a FICTIONAL clinic made for a portfolio.
 // ! Phone numbers, address, CRO registrations and testimonials are made up.
 
 const whatsapp = "5519999999999";
-
 const siteUrl = resolveSiteUrl("https://odonto-aurora.vercel.app");
 
 // * Portuguese (default language, no URL prefix).
@@ -20,13 +19,12 @@ export const pt: SiteConfig = {
   languageName: "Português",
   locale: "pt_BR",
   lang: "pt-BR",
-
   brand: {
     name: "Odonto Aurora",
     shortName: "Aurora",
     slogan: "Seu sorriso merece cuidado de verdade",
     description:
-      "Clínica odontológica em Campinas – SP com tratamentos modernos, equipe especializada e atendimento humanizado do primeiro contato ao sorriso final.",
+      "Clínica odontológica em Campinas - SP com tratamentos modernos, equipe especializada e atendimento humanizado do primeiro contato ao sorriso final.",
     schemaType: "Dentist",
     priceRange: "$$",
     logo: {
@@ -35,7 +33,6 @@ export const pt: SiteConfig = {
       accent: "M7 27a13 13 0 0 1 26 0",
     },
   },
-
   theme: {
     primary: "#0f6f7c",
     primaryDark: "#134b5c",
@@ -46,11 +43,10 @@ export const pt: SiteConfig = {
     backgroundDark: "#0f1a1e",
     foreground: "#14313d",
   },
-
   seo: {
     title: "Odonto Aurora — Clínica Odontológica em Campinas",
     description:
-      "Clareamento, implantes, alinhadores, lentes de contato dental e odontopediatria em Campinas – SP. Agende sua avaliação pelo WhatsApp.",
+      "Clareamento, implantes, alinhadores, lentes de contato dental e odontopediatria em Campinas - SP. Agende sua avaliação pelo WhatsApp.",
     keywords: [
       "dentista em Campinas",
       "clínica odontológica Campinas",
@@ -63,7 +59,6 @@ export const pt: SiteConfig = {
     ogImageAlt: "Odonto Aurora — Seu sorriso merece cuidado de verdade",
     serviceSchemaType: "MedicalProcedure",
   },
-
   contact: {
     whatsapp,
     whatsappDisplay: "(19) 99999-9999",
@@ -73,18 +68,16 @@ export const pt: SiteConfig = {
     defaultWhatsAppMessage:
       "Olá, Odonto Aurora! Vim pelo site e gostaria de agendar uma avaliação.",
   },
-
   address: {
-    street: "Av. Horizonte Azul, 742 – Sala 12",
+    street: "Av. Horizonte Azul, 742 - Sala 12",
     district: "Jardim Aurora",
     city: "Campinas",
     state: "SP",
     postalCode: "13000-000",
     country: "BR",
-    full: "Av. Horizonte Azul, 742 – Sala 12, Jardim Aurora, Campinas – SP, 13000-000",
+    full: "Av. Horizonte Azul, 742 - Sala 12, Jardim Aurora, Campinas - SP, 13000-000",
     reference: "Estacionamento conveniado em frente à clínica",
   },
-
   openingHours: [
     {
       label: "Segunda a sexta",
@@ -108,7 +101,6 @@ export const pt: SiteConfig = {
       closes: "",
     },
   ],
-
   social: [
     {
       icon: "instagram",
@@ -123,7 +115,6 @@ export const pt: SiteConfig = {
       href: `https://wa.me/${whatsapp}`,
     },
   ],
-
   responsible: {
     name: "Dra. Helena Duarte",
     role: "Responsável técnica",
@@ -148,19 +139,38 @@ export const pt: SiteConfig = {
     booking: "agendar",
     location: "localizacao",
   },
-
   nav: [
-    { label: "Tratamentos", href: "#tratamentos" },
-    { label: "Diferenciais", href: "#diferenciais" },
-    { label: "Equipe", href: "#equipe" },
-    { label: "Depoimentos", href: "#depoimentos" },
-    { label: "Dúvidas", href: "#duvidas" },
-    { label: "Contato", href: "#localizacao" },
+    {
+      label: "Tratamentos",
+      href: "#tratamentos",
+    },
+    {
+      label: "Diferenciais",
+      href: "#diferenciais",
+    },
+    {
+      label: "Equipe",
+      href: "#equipe",
+    },
+    {
+      label: "Depoimentos",
+      href: "#depoimentos",
+    },
+    {
+      label: "Dúvidas",
+      href: "#duvidas",
+    },
+    {
+      label: "Contato",
+      href: "#localizacao",
+    },
   ],
-
   ui: {
     skipToContent: "Pular para o conteúdo",
-    headerCta: { label: "Agendar avaliação", href: "#agendar" },
+    headerCta: {
+      label: "Agendar avaliação",
+      href: "#agendar",
+    },
     openMenu: "Abrir menu",
     closeMenu: "Fechar menu",
     menuTitle: "Menu",
@@ -179,27 +189,46 @@ export const pt: SiteConfig = {
       dark: "escuro",
       system: "do sistema",
     },
-    language: { label: "Idioma" },
+    language: {
+      label: "Idioma",
+    },
     notFound: {
       title: "Página não encontrada",
       description:
         "Não encontramos essa página. Que tal voltar ao início e agendar a sua avaliação?",
-      cta: { label: "Voltar ao início", href: "/" },
+      cta: {
+        label: "Voltar ao início",
+        href: "/",
+      },
     },
   },
-
   hero: {
     badge: "Agenda aberta para novos pacientes",
     title: "Seu sorriso merece",
     highlight: "cuidado de verdade",
     subtitle:
       "Tratamentos odontológicos modernos, sem pressa e sem dor, com uma equipe que explica cada etapa e cuida de você como pessoa — não como número.",
-    primaryCta: { label: "Agendar pelo WhatsApp", href: "#agendar" },
-    secondaryCta: { label: "Ver tratamentos", href: "#tratamentos" },
+    primaryCta: {
+      label: "Agendar pelo WhatsApp",
+      href: "#agendar",
+    },
+    secondaryCta: {
+      label: "Ver tratamentos",
+      href: "#tratamentos",
+    },
     trustBadges: [
-      { icon: "smile", label: "+2.000 sorrisos" },
-      { icon: "star", label: "Nota 4,9 no Google" },
-      { icon: "heartHandshake", label: "Atendimento humanizado" },
+      {
+        icon: "smile",
+        label: "+2.000 sorrisos",
+      },
+      {
+        icon: "star",
+        label: "Nota 4,9 no Google",
+      },
+      {
+        icon: "heartHandshake",
+        label: "Atendimento humanizado",
+      },
     ],
     visual: {
       illustration: "tooth",
@@ -211,22 +240,35 @@ export const pt: SiteConfig = {
       nextSlotLabel: "Próximo horário",
       nextSlotValue: "Amanhã, 9h30",
     },
-    // image: { src: "/images/hero.jpg", alt: "Recepção da clínica", width: 1200, height: 1400 },
   },
-
   stats: {
     heading: {
       eyebrow: "Em números",
       title: "Confiança construída sorriso a sorriso",
     },
     items: [
-      { value: 12, suffix: "anos", label: "de história em Campinas" },
-      { value: 2000, prefix: "+", label: "pacientes atendidos" },
-      { value: 8, label: "especialistas" },
-      { value: 4.9, decimals: 1, suffix: "/5", label: "nota média" },
+      {
+        value: 12,
+        suffix: "anos",
+        label: "de história em Campinas",
+      },
+      {
+        value: 2000,
+        prefix: "+",
+        label: "pacientes atendidos",
+      },
+      {
+        value: 8,
+        label: "especialistas",
+      },
+      {
+        value: 4.9,
+        decimals: 1,
+        suffix: "/5",
+        label: "nota média",
+      },
     ],
   },
-
   treatments: {
     heading: {
       eyebrow: "Tratamentos",
@@ -481,7 +523,10 @@ export const pt: SiteConfig = {
         },
       },
     ],
-    cta: { label: "Quero uma avaliação", href: "#agendar" },
+    cta: {
+      label: "Quero uma avaliação",
+      href: "#agendar",
+    },
     cardLinkLabel: "Saiba mais",
     basePath: "tratamentos",
     page: {
@@ -501,7 +546,6 @@ export const pt: SiteConfig = {
       },
     },
   },
-
   differentials: {
     heading: {
       eyebrow: "Por que a Aurora",
@@ -543,7 +587,6 @@ export const pt: SiteConfig = {
       },
     ],
   },
-
   steps: {
     heading: {
       eyebrow: "Como funciona",
@@ -578,7 +621,6 @@ export const pt: SiteConfig = {
       },
     ],
   },
-
   team: {
     heading: {
       eyebrow: "Equipe",
@@ -610,7 +652,6 @@ export const pt: SiteConfig = {
       },
     ],
   },
-
   testimonials: {
     heading: {
       eyebrow: "Depoimentos",
@@ -662,7 +703,6 @@ export const pt: SiteConfig = {
       },
     ],
   },
-
   payment: {
     heading: {
       eyebrow: "Convênios e pagamento",
@@ -682,9 +722,18 @@ export const pt: SiteConfig = {
     ],
     methodsTitle: "Formas de pagamento",
     methods: [
-      { icon: "qrCode", label: "Pix" },
-      { icon: "creditCard", label: "Cartão de crédito" },
-      { icon: "banknote", label: "Débito e dinheiro" },
+      {
+        icon: "qrCode",
+        label: "Pix",
+      },
+      {
+        icon: "creditCard",
+        label: "Cartão de crédito",
+      },
+      {
+        icon: "banknote",
+        label: "Débito e dinheiro",
+      },
     ],
     installments: {
       title: "Parcelamos em até 12x",
@@ -692,14 +741,16 @@ export const pt: SiteConfig = {
     },
     note: "Convênios fictícios, apenas para demonstração. Consulte a cobertura do seu plano.",
   },
-
   faq: {
     heading: {
       eyebrow: "Dúvidas frequentes",
       title: "Perguntas que sempre recebemos",
     },
     contactPrompt: "Não encontrou sua dúvida?",
-    contactCta: { label: "Fale com a gente no WhatsApp", href: "#agendar" },
+    contactCta: {
+      label: "Fale com a gente no WhatsApp",
+      href: "#agendar",
+    },
     items: [
       {
         question: "A primeira avaliação tem custo?",
@@ -743,7 +794,6 @@ export const pt: SiteConfig = {
       },
     ],
   },
-
   booking: {
     heading: {
       eyebrow: "Agendamento",
@@ -757,27 +807,63 @@ export const pt: SiteConfig = {
       "Sem compromisso: tire suas dúvidas primeiro",
     ],
     form: {
-      name: { label: "Nome completo", placeholder: "Como podemos te chamar?" },
-      phone: { label: "WhatsApp", placeholder: "(19) 99999-9999" },
+      name: {
+        label: "Nome completo",
+        placeholder: "Como podemos te chamar?",
+      },
+      phone: {
+        label: "WhatsApp",
+        placeholder: "(19) 99999-9999",
+      },
       treatment: {
         label: "Tratamento de interesse",
         placeholder: "Selecione uma opção",
         options: [
-          { value: "avaliacao", label: "Avaliação geral" },
-          { value: "clareamento", label: "Clareamento dental" },
-          { value: "implantes", label: "Implantes" },
-          { value: "ortodontia", label: "Ortodontia / Alinhadores" },
-          { value: "lentes", label: "Lentes de contato dental" },
-          { value: "limpeza", label: "Limpeza e prevenção" },
-          { value: "odontopediatria", label: "Odontopediatria" },
+          {
+            value: "avaliacao",
+            label: "Avaliação geral",
+          },
+          {
+            value: "clareamento",
+            label: "Clareamento dental",
+          },
+          {
+            value: "implantes",
+            label: "Implantes",
+          },
+          {
+            value: "ortodontia",
+            label: "Ortodontia / Alinhadores",
+          },
+          {
+            value: "lentes",
+            label: "Lentes de contato dental",
+          },
+          {
+            value: "limpeza",
+            label: "Limpeza e prevenção",
+          },
+          {
+            value: "odontopediatria",
+            label: "Odontopediatria",
+          },
         ],
       },
       period: {
         label: "Melhor período",
         options: [
-          { value: "manha", label: "Manhã" },
-          { value: "tarde", label: "Tarde" },
-          { value: "noite", label: "Noite" },
+          {
+            value: "manha",
+            label: "Manhã",
+          },
+          {
+            value: "tarde",
+            label: "Tarde",
+          },
+          {
+            value: "noite",
+            label: "Noite",
+          },
         ],
       },
       message: {
@@ -811,7 +897,6 @@ export const pt: SiteConfig = {
       },
     },
   },
-
   privacy: {
     path: "privacidade",
     title: "Política de privacidade",
@@ -825,7 +910,7 @@ export const pt: SiteConfig = {
       {
         heading: "Quem é o responsável",
         paragraphs: [
-          "O controlador dos dados é a Odonto Aurora, Av. Horizonte Azul, 742 – Sala 12, Jardim Aurora, Campinas – SP, sob responsabilidade técnica da Dra. Helena Duarte (CRO-SP 000.001). Clínica e dados fictícios, criados para portfólio.",
+          "O controlador dos dados é a Odonto Aurora, Av. Horizonte Azul, 742 - Sala 12, Jardim Aurora, Campinas - SP, sob responsabilidade técnica da Dra. Helena Duarte (CRO-SP 000.001). Clínica e dados fictícios, criados para portfólio.",
         ],
       },
       {
@@ -884,7 +969,6 @@ export const pt: SiteConfig = {
     linkLabel: "Política de privacidade",
     backLabel: "Voltar ao início",
   },
-
   location: {
     heading: {
       eyebrow: "Localização",
@@ -896,9 +980,8 @@ export const pt: SiteConfig = {
     hoursTitle: "Horário de atendimento",
     contactTitle: "Contato",
     directionsCta: "Como chegar",
-    mapCaption: "Campinas – SP",
+    mapCaption: "Campinas - SP",
   },
-
   footer: {
     about:
       "Odontologia moderna e humanizada em Campinas. Cuidamos do seu sorriso com técnica, tecnologia e acolhimento.",

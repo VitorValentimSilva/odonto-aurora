@@ -5,19 +5,18 @@ import { pt } from "./pt";
 export const en: SiteConfig = {
   // * Everything that is not text is reused from the Portuguese config.
   ...pt,
+
   code: "en",
   pathPrefix: "/en",
   languageName: "English",
   locale: "en_US",
   lang: "en",
-
   brand: {
     ...pt.brand,
     slogan: "Your smile deserves real care",
     description:
       "Dental clinic in Campinas, Brazil, with modern treatments, a specialist team and caring service from the first message to your final smile.",
   },
-
   seo: {
     title: "Odonto Aurora — Dental clinic in Campinas, Brazil",
     description:
@@ -34,26 +33,36 @@ export const en: SiteConfig = {
     ogImageAlt: "Odonto Aurora — Your smile deserves real care",
     serviceSchemaType: "MedicalProcedure",
   },
-
   contact: {
     ...pt.contact,
     defaultWhatsAppMessage:
       "Hi, Odonto Aurora! I found you on the website and would like to book a check-up.",
   },
-
   address: {
     ...pt.address,
     reference: "Partner parking right across the street",
   },
-
   openingHours: [
-    { ...pt.openingHours[0], label: "Monday to Friday", hours: "8am–8pm" },
-    { ...pt.openingHours[1], label: "Saturday", hours: "8am–1pm" },
-    { ...pt.openingHours[2], label: "Sundays and holidays", hours: "Closed" },
+    {
+      ...pt.openingHours[0],
+      label: "Monday to Friday",
+      hours: "8am-8pm",
+    },
+    {
+      ...pt.openingHours[1],
+      label: "Saturday",
+      hours: "8am-1pm",
+    },
+    {
+      ...pt.openingHours[2],
+      label: "Sundays and holidays",
+      hours: "Closed",
+    },
   ],
-
-  responsible: { ...pt.responsible, role: "Clinical director" },
-
+  responsible: {
+    ...pt.responsible,
+    role: "Clinical director",
+  },
   sections: {
     home: "home",
     treatments: "treatments",
@@ -66,19 +75,38 @@ export const en: SiteConfig = {
     booking: "book",
     location: "location",
   },
-
   nav: [
-    { label: "Treatments", href: "#treatments" },
-    { label: "Why us", href: "#why-us" },
-    { label: "Team", href: "#team" },
-    { label: "Reviews", href: "#reviews" },
-    { label: "FAQ", href: "#faq" },
-    { label: "Contact", href: "#location" },
+    {
+      label: "Treatments",
+      href: "#treatments",
+    },
+    {
+      label: "Why us",
+      href: "#why-us",
+    },
+    {
+      label: "Team",
+      href: "#team",
+    },
+    {
+      label: "Reviews",
+      href: "#reviews",
+    },
+    {
+      label: "FAQ",
+      href: "#faq",
+    },
+    {
+      label: "Contact",
+      href: "#location",
+    },
   ],
-
   ui: {
     skipToContent: "Skip to content",
-    headerCta: { label: "Book a check-up", href: "#book" },
+    headerCta: {
+      label: "Book a check-up",
+      href: "#book",
+    },
     openMenu: "Open menu",
     closeMenu: "Close menu",
     menuTitle: "Menu",
@@ -97,15 +125,19 @@ export const en: SiteConfig = {
       dark: "dark",
       system: "system",
     },
-    language: { label: "Language" },
+    language: {
+      label: "Language",
+    },
     notFound: {
       title: "Page not found",
       description:
         "We couldn't find this page. How about going back home and booking your check-up?",
-      cta: { label: "Back to home", href: "/" },
+      cta: {
+        label: "Back to home",
+        href: "/",
+      },
     },
   },
-
   hero: {
     ...pt.hero,
     badge: "Now accepting new patients",
@@ -113,12 +145,27 @@ export const en: SiteConfig = {
     highlight: "real care",
     subtitle:
       "Modern, gentle and unhurried dental care, with a team that explains every step and treats you as a person — not a number.",
-    primaryCta: { label: "Book on WhatsApp", href: "#book" },
-    secondaryCta: { label: "See treatments", href: "#treatments" },
+    primaryCta: {
+      label: "Book on WhatsApp",
+      href: "#book",
+    },
+    secondaryCta: {
+      label: "See treatments",
+      href: "#treatments",
+    },
     trustBadges: [
-      { icon: "smile", label: "2,000+ smiles" },
-      { icon: "star", label: "4.9 rating on Google" },
-      { icon: "heartHandshake", label: "Caring service" },
+      {
+        icon: "smile",
+        label: "2,000+ smiles",
+      },
+      {
+        icon: "star",
+        label: "4.9 rating on Google",
+      },
+      {
+        icon: "heartHandshake",
+        label: "Caring service",
+      },
     ],
     visual: {
       illustration: "tooth",
@@ -131,20 +178,34 @@ export const en: SiteConfig = {
       nextSlotValue: "Tomorrow, 9:30am",
     },
   },
-
   stats: {
     heading: {
       eyebrow: "By the numbers",
       title: "Trust built one smile at a time",
     },
     items: [
-      { value: 12, suffix: "years", label: "caring for Campinas" },
-      { value: 2000, prefix: "+", label: "patients treated" },
-      { value: 8, label: "specialists" },
-      { value: 4.9, decimals: 1, suffix: "/5", label: "average rating" },
+      {
+        value: 12,
+        suffix: "years",
+        label: "caring for Campinas",
+      },
+      {
+        value: 2000,
+        prefix: "+",
+        label: "patients treated",
+      },
+      {
+        value: 8,
+        label: "specialists",
+      },
+      {
+        value: 4.9,
+        decimals: 1,
+        suffix: "/5",
+        label: "average rating",
+      },
     ],
   },
-
   treatments: {
     heading: {
       eyebrow: "Treatments",
@@ -399,7 +460,10 @@ export const en: SiteConfig = {
         },
       },
     ],
-    cta: { label: "I want a check-up", href: "#book" },
+    cta: {
+      label: "I want a check-up",
+      href: "#book",
+    },
     cardLinkLabel: "Learn more",
     basePath: "treatments",
     page: {
@@ -411,11 +475,13 @@ export const en: SiteConfig = {
       cta: {
         title: "Want to know if it's right for you?",
         description: "Book a check-up on WhatsApp and ask our team anything.",
-        button: { label: "Book a check-up", href: "#book" },
+        button: {
+          label: "Book a check-up",
+          href: "#book",
+        },
       },
     },
   },
-
   differentials: {
     heading: {
       eyebrow: "Why Aurora",
@@ -456,7 +522,6 @@ export const en: SiteConfig = {
       },
     ],
   },
-
   steps: {
     heading: {
       eyebrow: "How it works",
@@ -491,7 +556,6 @@ export const en: SiteConfig = {
       },
     ],
   },
-
   team: {
     heading: {
       eyebrow: "Team",
@@ -517,7 +581,6 @@ export const en: SiteConfig = {
       },
     ],
   },
-
   testimonials: {
     heading: {
       eyebrow: "Reviews",
@@ -569,7 +632,6 @@ export const en: SiteConfig = {
       },
     ],
   },
-
   payment: {
     ...pt.payment,
     heading: {
@@ -581,9 +643,18 @@ export const en: SiteConfig = {
     insurancesTitle: "Accepted dental plans",
     methodsTitle: "Payment methods",
     methods: [
-      { icon: "qrCode", label: "Pix" },
-      { icon: "creditCard", label: "Credit card" },
-      { icon: "banknote", label: "Debit and cash" },
+      {
+        icon: "qrCode",
+        label: "Pix",
+      },
+      {
+        icon: "creditCard",
+        label: "Credit card",
+      },
+      {
+        icon: "banknote",
+        label: "Debit and cash",
+      },
     ],
     installments: {
       title: "Up to 12 interest-free instalments",
@@ -591,11 +662,16 @@ export const en: SiteConfig = {
     },
     note: "Fictitious dental plans, for demonstration only. Check your plan's coverage.",
   },
-
   faq: {
-    heading: { eyebrow: "FAQ", title: "Questions we hear all the time" },
+    heading: {
+      eyebrow: "FAQ",
+      title: "Questions we hear all the time",
+    },
     contactPrompt: "Didn't find your question?",
-    contactCta: { label: "Talk to us on WhatsApp", href: "#book" },
+    contactCta: {
+      label: "Talk to us on WhatsApp",
+      href: "#book",
+    },
     items: [
       {
         question: "Is the first assessment free?",
@@ -639,7 +715,6 @@ export const en: SiteConfig = {
       },
     ],
   },
-
   booking: {
     heading: {
       eyebrow: "Booking",
@@ -654,27 +729,63 @@ export const en: SiteConfig = {
     ],
     form: {
       ...pt.booking.form,
-      name: { label: "Full name", placeholder: "What should we call you?" },
-      phone: { label: "WhatsApp", placeholder: "(19) 99999-9999" },
+      name: {
+        label: "Full name",
+        placeholder: "What should we call you?",
+      },
+      phone: {
+        label: "WhatsApp",
+        placeholder: "(19) 99999-9999",
+      },
       treatment: {
         label: "Treatment of interest",
         placeholder: "Select an option",
         options: [
-          { value: "avaliacao", label: "General check-up" },
-          { value: "clareamento", label: "Teeth whitening" },
-          { value: "implantes", label: "Dental implants" },
-          { value: "ortodontia", label: "Braces / aligners" },
-          { value: "lentes", label: "Porcelain veneers" },
-          { value: "limpeza", label: "Cleaning and prevention" },
-          { value: "odontopediatria", label: "Pediatric dentistry" },
+          {
+            value: "avaliacao",
+            label: "General check-up",
+          },
+          {
+            value: "clareamento",
+            label: "Teeth whitening",
+          },
+          {
+            value: "implantes",
+            label: "Dental implants",
+          },
+          {
+            value: "ortodontia",
+            label: "Braces / aligners",
+          },
+          {
+            value: "lentes",
+            label: "Porcelain veneers",
+          },
+          {
+            value: "limpeza",
+            label: "Cleaning and prevention",
+          },
+          {
+            value: "odontopediatria",
+            label: "Pediatric dentistry",
+          },
         ],
       },
       period: {
         label: "Best time",
         options: [
-          { value: "manha", label: "Morning" },
-          { value: "tarde", label: "Afternoon" },
-          { value: "noite", label: "Evening" },
+          {
+            value: "manha",
+            label: "Morning",
+          },
+          {
+            value: "tarde",
+            label: "Afternoon",
+          },
+          {
+            value: "noite",
+            label: "Evening",
+          },
         ],
       },
       message: {
@@ -708,7 +819,6 @@ export const en: SiteConfig = {
       },
     },
   },
-
   privacy: {
     path: "privacy",
     title: "Privacy policy",
@@ -722,7 +832,7 @@ export const en: SiteConfig = {
       {
         heading: "Who is responsible",
         paragraphs: [
-          "The data controller is Odonto Aurora, Av. Horizonte Azul, 742 – Room 12, Jardim Aurora, Campinas – SP, Brazil, under the clinical responsibility of Dr. Helena Duarte (CRO-SP 000.001). Fictitious clinic and data, created for a portfolio.",
+          "The data controller is Odonto Aurora, Av. Horizonte Azul, 742 - Room 12, Jardim Aurora, Campinas - SP, Brazil, under the clinical responsibility of Dr. Helena Duarte (CRO-SP 000.001). Fictitious clinic and data, created for a portfolio.",
         ],
       },
       {
@@ -781,7 +891,6 @@ export const en: SiteConfig = {
     linkLabel: "Privacy policy",
     backLabel: "Back to home",
   },
-
   location: {
     heading: {
       eyebrow: "Location",
@@ -792,9 +901,8 @@ export const en: SiteConfig = {
     hoursTitle: "Opening hours",
     contactTitle: "Contact",
     directionsCta: "Get directions",
-    mapCaption: "Campinas – SP, Brazil",
+    mapCaption: "Campinas - SP, Brazil",
   },
-
   footer: {
     about:
       "Modern, caring dentistry in Campinas. We look after your smile with skill, technology and warmth.",

@@ -27,11 +27,12 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
       />
     );
   }
+
   return (
     <div
       role="img"
       aria-label={member.name}
-      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-gradient-to-br ${gradients[index % gradients.length]} shadow-lift`}
+      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br ${gradients[index % gradients.length]} shadow-lift`}
     >
       <svg
         aria-hidden="true"
@@ -39,6 +40,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
         className="absolute inset-0 size-full"
       >
         <circle cx="80" cy="14" r="26" fill="white" fillOpacity="0.14" />
+
         <path
           d="M-4 80a52 52 0 0 1 104 0"
           fill="none"
@@ -47,6 +49,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
           strokeWidth="2"
         />
       </svg>
+
       <span
         aria-hidden="true"
         className="relative font-heading text-3xl font-extrabold tracking-tight text-white"
@@ -60,6 +63,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
 export async function Team() {
   const site = await getSite();
   const { team } = site;
+
   return (
     <section
       id={site.sections.team}
@@ -68,6 +72,7 @@ export async function Team() {
     >
       <Container>
         <SectionHeading id={`${site.sections.team}-title`} {...team.heading} />
+
         <Stagger
           as="ul"
           className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
@@ -80,16 +85,21 @@ export async function Team() {
             >
               <HoverCard className="flex h-full flex-col items-center rounded-3xl border bg-card p-7 text-center shadow-soft">
                 <Avatar member={member} index={i} />
+
                 <h3 className="mt-5 text-xl font-bold">{member.name}</h3>
+
                 <p className="mt-1 font-medium text-primary">{member.role}</p>
+
                 <p className="mt-3 text-sm text-muted-foreground">
                   {member.bio}
                 </p>
+
                 <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-foreground/75">
                   <BadgeCheck
                     className="size-3.5 text-primary"
                     aria-hidden="true"
                   />
+
                   {member.registry}
                 </p>
               </HoverCard>

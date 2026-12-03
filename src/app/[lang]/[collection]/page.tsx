@@ -16,7 +16,12 @@ type Params = { collection: string };
 /** Single-segment pages: currently only the privacy policy (`site.privacy.path`). */
 export async function generateStaticParams(): Promise<Params[]> {
   const site = await getSite();
-  return [{ collection: site.privacy.path }];
+
+  return [
+    {
+      collection: site.privacy.path,
+    },
+  ];
 }
 
 export async function generateMetadata({
@@ -25,7 +30,9 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const site = await getSite();
+
   if ((await params).collection !== site.privacy.path) return {};
+
   return {
     title: site.privacy.title,
     description: site.privacy.description,
@@ -44,13 +51,16 @@ export default async function PrivacyPage({
   params: Promise<Params>;
 }) {
   const site = await getSite();
+
   if ((await params).collection !== site.privacy.path) notFound();
+
   const year = await currentYear();
   const { privacy } = site;
 
   return (
     <>
       <SiteHeader />
+
       <main
         id="conteudo"
         tabIndex={-1}
@@ -62,14 +72,18 @@ export default async function PrivacyPage({
             className="inline-flex items-center gap-1.5 rounded-full text-sm font-medium text-primary underline-offset-4 hover:underline"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
+
             {privacy.backLabel}
           </Link>
+
           <h1 className="mt-6 text-4xl font-extrabold sm:text-5xl">
             {privacy.title}
           </h1>
+
           <p className="mt-3 text-sm text-muted-foreground">
             {privacy.updatedLabel}: <time>{privacy.updatedAt}</time>
           </p>
+
           <p className="mt-8 text-lg text-pretty text-foreground/85">
             {privacy.intro}
           </p>
@@ -83,6 +97,7 @@ export default async function PrivacyPage({
                 <h2 className="text-xl font-bold sm:text-2xl">
                   {section.heading}
                 </h2>
+
                 {section.paragraphs.map((p) => (
                   <p
                     key={p.slice(0, 40)}
@@ -96,6 +111,7 @@ export default async function PrivacyPage({
           </div>
         </Container>
       </main>
+
       <SiteFooter year={year} />
     </>
   );
