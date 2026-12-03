@@ -9,7 +9,10 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Card, cardVariants } from "@/components/ui/card";
+import type { FaqContent } from "@/config/types";
 import { getSite } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 export async function Faq() {
   const site = await getSite();
@@ -31,19 +34,9 @@ export async function Faq() {
 
           <Reveal
             delay={0.1}
-            className="mt-8 hidden rounded-3xl border bg-card p-6 shadow-soft lg:block"
+            className={cn(cardVariants(), "mt-8 hidden p-6 lg:block")}
           >
-            <p className="font-heading text-lg font-bold">
-              {faq.contactPrompt}
-            </p>
-
-            <Button asChild size="xl" className="mt-4">
-              <a href={faq.contactCta.href}>
-                <WhatsAppIcon />
-
-                {faq.contactCta.label}
-              </a>
-            </Button>
+            <ContactPrompt faq={faq} />
           </Reveal>
         </div>
 
@@ -66,21 +59,35 @@ export async function Faq() {
             ))}
           </Accordion>
 
-          <div className="mt-8 rounded-3xl border bg-card p-6 text-center shadow-soft lg:hidden">
-            <p className="font-heading text-lg font-bold">
-              {faq.contactPrompt}
-            </p>
-
-            <Button asChild size="xl" className="mt-4 w-full sm:w-auto">
-              <a href={faq.contactCta.href}>
-                <WhatsAppIcon />
-
-                {faq.contactCta.label}
-              </a>
-            </Button>
-          </div>
+          {/* * Same prompt below the questions on mobile/tablet. */}
+          <Card className="mt-8 p-6 text-center lg:hidden">
+            <ContactPrompt faq={faq} buttonClassName="w-full sm:w-auto" />
+          </Card>
         </Reveal>
       </Container>
     </section>
+  );
+}
+
+/** "Still have questions?" text plus the WhatsApp button. */
+function ContactPrompt({
+  faq,
+  buttonClassName,
+}: {
+  faq: FaqContent;
+  buttonClassName?: string;
+}) {
+  return (
+    <>
+      <p className="font-heading text-lg font-bold">{faq.contactPrompt}</p>
+
+      <Button asChild size="xl" className={cn("mt-4", buttonClassName)}>
+        <a href={faq.contactCta.href}>
+          <WhatsAppIcon />
+
+          {faq.contactCta.label}
+        </a>
+      </Button>
+    </>
   );
 }

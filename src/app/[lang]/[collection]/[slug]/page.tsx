@@ -16,11 +16,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
+import { Card, cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { findItem } from "@/lib/items";
 import { buildItemJsonLd } from "@/lib/json-ld";
 import { homeHref, itemPath, localePath } from "@/lib/paths";
 import { alternatesFor, socialMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { currentYear } from "@/lib/year";
 
 type Params = {
@@ -201,26 +203,28 @@ export default async function ItemPage({
               ))}
             </div>
 
-            <aside className="self-start rounded-3xl border bg-card p-6 shadow-soft">
-              <h2 className="text-lg font-bold">{page.benefitsTitle}</h2>
+            <Card asChild className="self-start p-6">
+              <aside>
+                <h2 className="text-lg font-bold">{page.benefitsTitle}</h2>
 
-              <ul className="mt-4 flex flex-col gap-3">
-                {item.details.benefits.map((b) => (
-                  <li
-                    key={b}
-                    className="flex items-start gap-2.5 text-sm text-foreground/85"
-                  >
-                    <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
-                      <Check
-                        className="size-3 text-primary"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-            </aside>
+                <ul className="mt-4 flex flex-col gap-3">
+                  {item.details.benefits.map((b) => (
+                    <li
+                      key={b}
+                      className="flex items-start gap-2.5 text-sm text-foreground/85"
+                    >
+                      <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-secondary">
+                        <Check
+                          className="size-3 text-primary"
+                          aria-hidden="true"
+                        />
+                      </span>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            </Card>
           </Container>
         </section>
 
@@ -270,7 +274,10 @@ export default async function ItemPage({
                 <li key={r.slug}>
                   <Link
                     href={itemPath(site, r.slug)}
-                    className="group flex h-full flex-col rounded-3xl border bg-card p-6 shadow-soft transition-[box-shadow,border-color] hover:border-primary/25 hover:shadow-lift"
+                    className={cn(
+                      cardVariants({ interactive: true }),
+                      "group flex h-full flex-col p-6",
+                    )}
                   >
                     <span className="grid size-11 place-items-center rounded-2xl bg-secondary text-primary">
                       <Icon name={r.icon} className="size-5" />
@@ -297,7 +304,10 @@ export default async function ItemPage({
               ))}
             </ul>
 
-            <div className="mt-14 flex flex-col items-start gap-5 rounded-3xl bg-linear-to-br from-primary to-primary-deep p-8 text-primary-foreground shadow-lift sm:flex-row sm:items-center sm:justify-between sm:p-10">
+            <Card
+              variant="brand"
+              className="mt-14 flex flex-col items-start gap-5 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10"
+            >
               <div>
                 <p className="font-heading text-2xl font-bold">
                   {page.cta.title}
@@ -320,7 +330,7 @@ export default async function ItemPage({
                   {page.cta.button.label}
                 </a>
               </Button>
-            </div>
+            </Card>
           </Container>
         </section>
       </main>

@@ -6,9 +6,11 @@ import { notFound } from "next/navigation";
 import { Container } from "@/components/container";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { localePath, privacyPath } from "@/lib/paths";
 import { alternatesFor, socialMetadata } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 import { currentYear } from "@/lib/year";
 
 type Params = { collection: string };
@@ -92,7 +94,7 @@ export default async function PrivacyPage({
             {privacy.sections.map((section) => (
               <section
                 key={section.heading}
-                className="rounded-3xl border bg-card p-6 shadow-soft sm:p-8"
+                className={cn(cardVariants(), "p-6 sm:p-8")}
               >
                 <h2 className="text-xl font-bold sm:text-2xl">
                   {section.heading}

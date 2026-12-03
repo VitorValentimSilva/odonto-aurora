@@ -6,6 +6,7 @@ import { useRef } from "react";
 
 import { easeOut, revealViewport } from "@/components/motion/presets";
 import { useSite } from "@/components/site-provider";
+import { Card } from "@/components/ui/card";
 import { getIcon } from "@/lib/icons";
 
 /**
@@ -89,7 +90,7 @@ export function Timeline() {
               }}
               className="h-full w-full"
             >
-              <div className="relative h-full overflow-hidden rounded-3xl border bg-card p-5 shadow-soft sm:p-6">
+              <Card className="relative h-full overflow-hidden p-5 sm:p-6">
                 <span
                   aria-hidden="true"
                   className="absolute -top-2 right-4 font-heading text-6xl font-extrabold text-primary/[0.07] select-none"
@@ -108,7 +109,7 @@ export function Timeline() {
                 <p className="relative mt-2 text-muted-foreground">
                   {step.description}
                 </p>
-              </div>
+              </Card>
             </m.div>
           </li>
         );

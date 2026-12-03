@@ -1,5 +1,6 @@
 import { Container } from "@/components/container";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
+import { Card } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 
 import { Counter } from "./counter";
@@ -11,7 +12,10 @@ export async function Stats() {
   return (
     <section aria-labelledby="stats-title" className="py-12 sm:py-16">
       <Container>
-        <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-primary to-primary-deep px-6 py-10 text-primary-foreground shadow-lift sm:px-10 sm:py-12">
+        <Card
+          variant="brand"
+          className="relative overflow-hidden px-6 py-10 sm:px-10 sm:py-12"
+        >
           <div
             aria-hidden="true"
             className="absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(circle,color-mix(in_oklch,var(--glow-warm)_45%,transparent),transparent_65%)]"
@@ -55,7 +59,7 @@ export async function Stats() {
               ))}
             </Stagger>
           </div>
-        </div>
+        </Card>
       </Container>
     </section>
   );

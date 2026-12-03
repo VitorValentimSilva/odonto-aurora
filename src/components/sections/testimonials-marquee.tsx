@@ -4,6 +4,7 @@ import { Pause, Play, Quote } from "lucide-react";
 import { useState } from "react";
 
 import { Stars } from "@/components/stars";
+import { Card } from "@/components/ui/card";
 import type { Testimonial } from "@/config/types";
 import { cn } from "@/lib/utils";
 
@@ -18,39 +19,47 @@ type Props = {
   playLabel: string;
 };
 
-function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
+function TestimonialCard({
+  t,
+  starsLabel,
+}: {
+  t: Testimonial;
+  starsLabel: string;
+}) {
   return (
-    <figure className="flex h-full w-76 shrink-0 flex-col rounded-3xl border bg-card p-6 shadow-soft sm:w-88">
-      <div className="flex items-center justify-between">
-        <Stars rating={t.rating} labelTemplate={starsLabel} />
+    <Card asChild className="flex h-full w-76 shrink-0 flex-col p-6 sm:w-88">
+      <figure>
+        <div className="flex items-center justify-between">
+          <Stars rating={t.rating} labelTemplate={starsLabel} />
 
-        <Quote
-          className="size-7 text-accent-foreground/30"
-          aria-hidden="true"
-        />
-      </div>
+          <Quote
+            className="size-7 text-accent-foreground/30"
+            aria-hidden="true"
+          />
+        </div>
 
-      <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
-        “{t.quote}”
-      </blockquote>
+        <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
+          “{t.quote}”
+        </blockquote>
 
-      <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
-        <span
-          aria-hidden="true"
-          className="grid size-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-foreground"
-        >
-          {t.name.charAt(0)}
-        </span>
-
-        <span>
-          <span className="block text-sm font-semibold">{t.name}</span>
-
-          <span className="block text-xs text-muted-foreground">
-            {t.detail}
+        <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
+          <span
+            aria-hidden="true"
+            className="grid size-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-foreground"
+          >
+            {t.name.charAt(0)}
           </span>
-        </span>
-      </figcaption>
-    </figure>
+
+          <span>
+            <span className="block text-sm font-semibold">{t.name}</span>
+
+            <span className="block text-xs text-muted-foreground">
+              {t.detail}
+            </span>
+          </span>
+        </figcaption>
+      </figure>
+    </Card>
   );
 }
 
@@ -87,7 +96,7 @@ export function TestimonialsMarquee({
         >
           {items.map((t) => (
             <li key={t.name}>
-              <Card t={t} starsLabel={starsLabel} />
+              <TestimonialCard t={t} starsLabel={starsLabel} />
             </li>
           ))}
 
@@ -98,7 +107,7 @@ export function TestimonialsMarquee({
               aria-hidden="true"
               className="motion-reduce:hidden"
             >
-              <Card t={t} starsLabel={starsLabel} />
+              <TestimonialCard t={t} starsLabel={starsLabel} />
             </li>
           ))}
         </ul>

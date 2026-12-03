@@ -2,6 +2,7 @@ import { Container } from "@/components/container";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -39,10 +40,8 @@ export async function Differentials() {
               >
                 <HoverCard
                   className={cn(
-                    "relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border p-6 shadow-soft sm:p-7",
-                    featured
-                      ? "border-transparent bg-primary text-primary-foreground"
-                      : "bg-card",
+                    cardVariants({ variant: featured ? "primary" : "default" }),
+                    "relative flex h-full flex-col gap-5 overflow-hidden p-6 sm:p-7",
                   )}
                 >
                   {featured && (

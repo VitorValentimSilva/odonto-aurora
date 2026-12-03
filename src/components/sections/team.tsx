@@ -5,8 +5,10 @@ import { Container } from "@/components/container";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { cardVariants } from "@/components/ui/card";
 import type { TeamMember } from "@/config/types";
 import { getSite } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const gradients = [
   "from-avatar-1a to-avatar-1b",
@@ -83,7 +85,12 @@ export async function Team() {
               key={member.name}
               className="h-full sm:last:col-span-2 sm:last:mx-auto sm:last:w-1/2 lg:last:col-span-1 lg:last:w-full"
             >
-              <HoverCard className="flex h-full flex-col items-center rounded-3xl border bg-card p-7 text-center shadow-soft">
+              <HoverCard
+                className={cn(
+                  cardVariants(),
+                  "flex h-full flex-col items-center p-7 text-center",
+                )}
+              >
                 <Avatar member={member} index={i} />
 
                 <h3 className="mt-5 text-xl font-bold">{member.name}</h3>

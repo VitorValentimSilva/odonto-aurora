@@ -4,8 +4,10 @@ import { Container } from "@/components/container";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { buildMapsUrl } from "@/lib/links";
+import { cn } from "@/lib/utils";
 
 /** Illustrative SVG map (no iframe, no external requests). */
 function MapIllustration({ caption }: { caption: string }) {
@@ -105,7 +107,12 @@ export async function Location() {
           {...location.heading}
         />
 
-        <Reveal className="mt-12 grid overflow-hidden rounded-4xl border bg-card p-3 shadow-lift lg:grid-cols-2">
+        <Reveal
+          className={cn(
+            cardVariants({ variant: "lifted" }),
+            "mt-12 grid overflow-hidden rounded-4xl p-3 lg:grid-cols-2",
+          )}
+        >
           <div className="flex flex-col gap-8 p-5 sm:p-8">
             <div>
               <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">

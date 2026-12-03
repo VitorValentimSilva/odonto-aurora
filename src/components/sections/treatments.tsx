@@ -6,9 +6,11 @@ import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
 import { itemPath } from "@/lib/paths";
+import { cn } from "@/lib/utils";
 
 export async function Treatments() {
   const site = await getSite();
@@ -35,7 +37,12 @@ export async function Treatments() {
 
             return (
               <StaggerItem as="li" key={item.title} className="h-full">
-                <HoverCard className="group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card p-5 shadow-soft transition-[box-shadow,border-color] duration-300 hover:border-primary/25 hover:shadow-lift sm:p-7">
+                <HoverCard
+                  className={cn(
+                    cardVariants({ interactive: true }),
+                    "group relative flex h-full flex-col overflow-hidden p-5 sm:p-7",
+                  )}
+                >
                   <div
                     aria-hidden="true"
                     className="absolute -top-16 -right-16 size-40 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"

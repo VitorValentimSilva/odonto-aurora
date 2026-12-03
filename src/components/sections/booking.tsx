@@ -4,8 +4,10 @@ import { Container } from "@/components/container";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Card, cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { buildWhatsAppUrl } from "@/lib/links";
+import { cn } from "@/lib/utils";
 
 import { LazyBookingForm } from "./booking-form-lazy";
 
@@ -49,7 +51,7 @@ export async function Booking() {
               ))}
             </ul>
 
-            <div className="mt-8 overflow-hidden rounded-3xl border bg-card shadow-soft">
+            <Card className="mt-8 overflow-hidden">
               <a
                 href={buildWhatsAppUrl(site)}
                 target="_blank"
@@ -95,13 +97,13 @@ export async function Booking() {
                   ))}
                 </dl>
               </div>
-            </div>
+            </Card>
           </Reveal>
         </div>
 
         <Reveal
           delay={0.05}
-          className="rounded-3xl border bg-card p-5 shadow-lift sm:p-8"
+          className={cn(cardVariants({ variant: "lifted" }), "p-5 sm:p-8")}
         >
           <LazyBookingForm />
         </Reveal>
