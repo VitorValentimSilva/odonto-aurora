@@ -7,7 +7,7 @@ paths:
 
 ## Content only in `src/config/content/`
 
-- Every business text, number and link lives in `src/config/content/` (`pt.ts`, `en.ts`), typed by `src/config/types.ts`.
+- Every business text, number and link lives in `src/config/content/` (`pt.ts`, `en.ts`), typed by `src/config/types/` (`SiteConfig` in `site.ts`, one file per domain/section).
 - Components must not contain business text in JSX (not even aria-labels): add a field to the type + the content files.
   Interface labels go in `site.ui`.
 - The config must be serializable: texts with variables are templates (`{rating}`, `{mode}`) filled by `fill()`.

@@ -99,7 +99,7 @@ to use another Chrome. On Linux, if a system library is missing, run `npx playwr
 ## Changing the content (`content/`)
 
 Every text, number, service, testimonial, contact and link is in **`src/config/content/`** (`pt.ts`, `en.ts`), typed by
-`src/config/types.ts`. Components have **no business copy in the JSX** — they only read that object.
+`src/config/types/`. Components have **no business copy in the JSX** — they only read that object.
 
 To turn the site into a restaurant, pet shop, studio, etc.:
 
@@ -135,7 +135,7 @@ src/
   app/[lang]/          routes per language: layout, page, privacy, [collection]/[slug], not-found, OG/Twitter images
   app/                 globals.css, sitemap, robots, manifest, icons, shared OG
   proxy.ts             serves Portuguese without a prefix and redirects /pt/*
-  config/              site.ts (language registry), content/ (pt.ts, en.ts), types.ts (types), client-site.ts (client-safe slice)
+  config/              site.ts (language registry), content/ (pt.ts, en.ts), types/ (types by domain and section), client-site.ts (client-safe slice)
   components/
     sections/          one section per file (hero, treatments, booking…)
     layout/            header, footer, WhatsApp button
