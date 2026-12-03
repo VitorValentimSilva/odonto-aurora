@@ -8,10 +8,10 @@ import { getIcon } from "@/lib/icons";
 
 import { HeroVisual } from "./hero-visual";
 
-/** Entrada animada via CSS (roda antes da hidratação → melhor LCP). */
+// ? CSS entrance animation: it runs before hydration, which helps LCP.
 const enter =
   "animate-in fade-in slide-in-from-bottom-4 duration-700 ease-out fill-mode-both";
-/** Título e subtítulo (candidatos a LCP) só deslizam, sem começar invisíveis. */
+// ! The title and subtitle (LCP candidates) only slide; they must not start at opacity 0.
 const enterText =
   "animate-in slide-in-from-bottom-3 duration-700 ease-out fill-mode-both";
 
@@ -24,7 +24,7 @@ export async function Hero() {
       aria-labelledby="hero-title"
       className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
     >
-      {/* fundo */}
+      {/* * Background */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="absolute -top-40 -right-40 size-[36rem] rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
         <div className="absolute top-1/3 -left-48 size-[30rem] rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_65%)]" />

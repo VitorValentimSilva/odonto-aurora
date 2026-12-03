@@ -84,7 +84,7 @@ export default async function ItemPage({
       />
       <SiteHeader />
       <main id="conteudo" tabIndex={-1} className="outline-none">
-        {/* cabeçalho do item */}
+        {/* * Treatment header */}
         <section className="relative isolate overflow-hidden pt-28 pb-14 sm:pt-32 sm:pb-16">
           <div aria-hidden="true" className="absolute inset-0 -z-10">
             <div className="absolute -top-40 -right-40 size-[32rem] rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
@@ -165,7 +165,7 @@ export default async function ItemPage({
           </Container>
         </section>
 
-        {/* conteúdo */}
+        {/* * Content */}
         <section className="pb-16">
           <Container className="grid max-w-4xl grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="flex flex-col gap-4 text-pretty text-muted-foreground">
@@ -200,7 +200,7 @@ export default async function ItemPage({
           </Container>
         </section>
 
-        {/* FAQ do item */}
+        {/* * Treatment FAQ */}
         <section
           aria-labelledby="item-faq-title"
           className="bg-secondary/50 py-16 sm:py-20"
@@ -232,7 +232,7 @@ export default async function ItemPage({
           </Container>
         </section>
 
-        {/* veja também */}
+        {/* * See also */}
         <section aria-labelledby="related-title" className="py-16 sm:py-20">
           <Container className="max-w-5xl">
             <h2 id="related-title" className="text-3xl font-bold">

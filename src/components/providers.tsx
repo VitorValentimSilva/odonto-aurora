@@ -8,7 +8,7 @@ import type { ReactNode } from "react";
 import { SiteProvider } from "@/components/site-provider";
 import type { ClientSite, LocaleRoutes } from "@/config/client-site";
 
-// O Toaster só é necessário depois de uma interação: fica fora do bundle inicial.
+// ? The Toaster is only needed after an interaction, so it stays out of the initial bundle.
 const Toaster = dynamic(
   () => import("@/components/ui/sonner").then((mod) => mod.Toaster),
   { ssr: false },

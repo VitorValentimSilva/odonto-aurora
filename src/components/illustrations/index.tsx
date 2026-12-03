@@ -1,9 +1,9 @@
 import { useId } from "react";
 
-/**
- * Ilustrações em SVG usadas no hero (sem fotos). As cores vêm dos tokens
- * `--illus-*` de `globals.css`, então acompanham a paleta do tema.
- * Para um novo negócio, crie uma ilustração aqui e registre no mapa `illustrations`.
+/*
+ * * SVG illustrations used in the hero (no photos). Colors come from the
+ * * `--illus-*` tokens in `globals.css`, so they follow the theme palette.
+ * * For a new business, create an illustration here and register it in the `illustrations` map.
  */
 
 function ToothIllustration({ id }: { id: string }) {
@@ -41,7 +41,7 @@ function ToothIllustration({ id }: { id: string }) {
       </defs>
       <rect width="400" height="400" fill={`url(#${id}-dots)`} />
       <circle cx="200" cy="420" r="260" fill={`url(#${id}-sun)`} />
-      {/* arcos de aurora */}
+      {/* * Aurora arcs */}
       <g fill="none" strokeLinecap="round">
         <path
           d="M40 300a160 160 0 0 1 320 0"
@@ -62,7 +62,7 @@ function ToothIllustration({ id }: { id: string }) {
           strokeWidth="3"
         />
       </g>
-      {/* dente estilizado */}
+      {/* * Stylized tooth */}
       <g transform="translate(200 205)">
         <ellipse
           cx="0"
@@ -84,7 +84,7 @@ function ToothIllustration({ id }: { id: string }) {
           strokeLinecap="round"
           strokeOpacity="0.9"
         />
-        {/* brilhos */}
+        {/* * Sparkles */}
         <g style={{ fill: "var(--illus-sparkle)" }}>
           <path d="M78-70l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" />
           <path d="M-92 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" opacity="0.8" />

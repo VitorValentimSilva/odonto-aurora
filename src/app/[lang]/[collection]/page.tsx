@@ -13,7 +13,7 @@ import { currentYear } from "@/lib/year";
 
 type Params = { collection: string };
 
-/** Página de um segmento só: hoje, a política de privacidade (`site.privacy.path`). */
+/** Single-segment pages: currently only the privacy policy (`site.privacy.path`). */
 export async function generateStaticParams(): Promise<Params[]> {
   const site = await getSite();
   return [{ collection: site.privacy.path }];

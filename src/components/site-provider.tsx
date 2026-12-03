@@ -31,7 +31,7 @@ function useSiteContext() {
   return value;
 }
 
-/** Conteúdo do idioma atual nos Client Components. */
+/** Current-language content for Client Components. */
 export function useSite() {
   return useSiteContext().site;
 }

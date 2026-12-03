@@ -7,7 +7,7 @@ import { itemPath, localePath, privacyPath } from "@/lib/paths";
 const base = sites[defaultLocale].url;
 const all = Object.values(sites);
 
-// * One entry per page and language, with the equivalents in the other languages ​​(hreflang).
+// * One entry per page and language, with the equivalents in the other languages (hreflang).
 function entry(
   pathFor: (site: SiteConfig) => string,
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],

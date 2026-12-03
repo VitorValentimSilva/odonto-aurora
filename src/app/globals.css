@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Tema "saúde premium": base off-white, primária azul-petróleo (teal escuro)
- * e acento quente pêssego/coral. Todos os pares texto/fundo usados atendem WCAG AA.
+ * * "Premium health" theme: off-white base, deep teal primary
+ * * and a warm peach/coral accent. All text/background pairs in use meet WCAG AA.
  */
 :root {
   --radius: 1rem;
@@ -18,7 +18,7 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.24 0.035 222);
 
-  /* azul-petróleo: branco sobre ele ≈ 6.4:1 */
+  /* * Deep teal: white on top of it is about 6.4:1 */
   --primary: oklch(0.47 0.085 205);
   --primary-foreground: oklch(0.99 0.004 196);
 
@@ -28,11 +28,11 @@
   --muted: oklch(0.962 0.01 196);
   --muted-foreground: oklch(0.47 0.03 222);
 
-  /* pêssego claro como superfície de destaque */
+  /* * Light peach as a highlight surface */
   --accent: oklch(0.935 0.04 50);
   --accent-foreground: oklch(0.38 0.09 35);
 
-  /* coral mais intenso para detalhes gráficos (não para texto pequeno) */
+  /* ! Stronger coral for graphic details only, not for small text */
   --warm: oklch(0.78 0.11 42);
   --warm-foreground: oklch(0.3 0.08 35);
 
@@ -47,7 +47,7 @@
   --chart-4: oklch(0.85 0.06 80);
   --chart-5: oklch(0.6 0.08 230);
 
-  /* tons derivados da marca (gradientes, rodapé, ilustrações) */
+  /* * Brand-derived tones (gradients, footer, illustrations) */
   --primary-deep: oklch(0.36 0.07 220);
   --footer: oklch(0.22 0.035 222);
   --footer-accent: oklch(0.8 0.08 195);
@@ -79,7 +79,7 @@
     0 24px 48px -16px oklch(0.35 0.08 205 / 0.22);
 }
 
-/* Modo escuro: azul-petróleo profundo, teal claro e pêssego. Pares texto/fundo em WCAG AA. */
+/* * Dark mode: deep teal, light teal and peach. Text/background pairs meet WCAG AA. */
 .dark {
   --background: oklch(0.17 0.015 220);
   --foreground: oklch(0.95 0.01 200);

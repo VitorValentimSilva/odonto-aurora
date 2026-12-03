@@ -10,8 +10,8 @@ import { getIcon } from "@/lib/icons";
 const viewport = { once: true, margin: "0px 0px -80px 0px" } as const;
 
 /**
- * Linha do tempo cuja linha "preenche" conforme a rolagem.
- * Vertical no celular/tablet e horizontal (4 colunas) no desktop.
+ * Timeline whose line "fills" as the page scrolls.
+ * Vertical on mobile/tablet and horizontal (4 columns) on desktop.
  */
 export function Timeline() {
   const { steps } = useSite();
@@ -31,7 +31,7 @@ export function Timeline() {
       ref={ref}
       className="relative mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-4 lg:gap-6"
     >
-      {/* trilho vertical (até lg) */}
+      {/* * Vertical track (below lg) */}
       <div
         aria-hidden="true"
         className="absolute top-2 bottom-2 left-6 w-0.5 rounded-full bg-border lg:hidden"
@@ -41,7 +41,7 @@ export function Timeline() {
         style={{ scaleY: progress }}
         className="absolute top-2 bottom-2 left-6 w-0.5 origin-top rounded-full bg-gradient-to-b from-primary to-warm lg:hidden"
       />
-      {/* trilho horizontal (lg+) */}
+      {/* * Horizontal track (lg and up) */}
       <div
         aria-hidden="true"
         className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 rounded-full bg-border lg:block"

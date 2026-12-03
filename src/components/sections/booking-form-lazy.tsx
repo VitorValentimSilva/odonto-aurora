@@ -4,8 +4,8 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
 /**
- * O formulário (react-hook-form + zod + Select) é carregado só quando a seção
- * se aproxima da tela, mantendo o JavaScript inicial da página enxuto.
+ * The form (react-hook-form + zod + Select) is loaded only when the section
+ * gets close to the viewport, keeping the page's initial JavaScript small.
  */
 const BookingForm = dynamic(
   () => import("./booking-form").then((mod) => mod.BookingForm),

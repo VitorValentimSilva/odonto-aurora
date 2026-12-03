@@ -1,8 +1,8 @@
 import type { SVGProps } from "react";
 
 /**
- * Ícones de marca desenhados à mão (o lucide-react não inclui logotipos).
- * Seguem a mesma API dos ícones do lucide: `className`, `aria-hidden` etc.
+ * Hand-drawn brand icons (lucide-react does not include logos).
+ * They follow the same API as lucide icons: `className`, `aria-hidden`, etc.
  */
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -41,7 +41,7 @@ export function GitHubIcon(props: IconProps) {
   );
 }
 
-/** Aparelho ortodôntico (bráquetes + fio) no estilo de traço do lucide. */
+/** Orthodontic braces (brackets + wire) in lucide's stroke style. */
 export function OrthodonticsIcon(props: IconProps) {
   return (
     <svg

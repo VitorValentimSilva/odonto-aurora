@@ -13,8 +13,8 @@ import "../globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
-  // "optional" evita a troca tardia de fonte no texto corrido (melhor LCP/CLS);
-  // o fallback ajustado do next/font mantém as métricas muito próximas.
+  // ? "optional" avoids a late font swap in body text (better LCP/CLS);
+  // ? next/font's adjusted fallback keeps the metrics very close.
   display: "optional",
 });
 

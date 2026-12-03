@@ -26,7 +26,7 @@ export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
 
-  // Scrollspy: destaca no menu a seção que ocupa o meio da tela.
+  // * Scrollspy: highlights the menu item for the section in the middle of the screen.
   useEffect(() => {
     const sections = site.nav
       .map((item) => document.querySelector<HTMLElement>(item.href))
@@ -35,7 +35,7 @@ export function SiteHeader() {
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          // No topo da página (hero) nenhum item fica ativo.
+          // * At the top of the page (hero), no item is active.
           setActive(
             window.scrollY < window.innerHeight * 0.5
               ? null

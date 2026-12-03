@@ -3,7 +3,7 @@
 import type { HTMLMotionProps } from "motion/react";
 import * as m from "motion/react-m";
 
-/** Cartão com elevação suave no hover/foco (desativada com "reduzir movimento"). */
+/** Card with a soft lift on hover/focus (disabled with "reduce motion"). */
 export function HoverCard({ children, ...props }: HTMLMotionProps<"article">) {
   return (
     <m.article

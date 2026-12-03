@@ -8,13 +8,13 @@ import { useLocaleRoutes, useSite } from "@/components/site-provider";
 import type { LocaleRoutes } from "@/config/client-site";
 import { cn } from "@/lib/utils";
 
-/** Descobre a página equivalente no outro idioma (home, privacidade ou item pelo índice). */
+/** Finds the equivalent page in the other language (home, privacy, or a treatment matched by index). */
 function equivalentPath(
   pathname: string,
   from: LocaleRoutes[number],
   to: LocaleRoutes[number],
 ) {
-  // no idioma padrão o caminho pode vir reescrito pelo proxy ("/pt/…"): remove esse prefixo interno também
+  // ? In the default language the path may be rewritten by the proxy ("/pt/…"), so strip that internal prefix too.
   const internal = `/${from.code}`;
   const strip =
     from.prefix ||

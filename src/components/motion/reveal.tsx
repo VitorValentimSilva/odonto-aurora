@@ -13,7 +13,7 @@ const itemVariants: Variants = {
 
 type RevealProps = HTMLMotionProps<"div"> & { delay?: number; y?: number };
 
-/** Fade + slide ao entrar na tela (uma vez). */
+/** Fade + slide when entering the viewport (once). */
 export function Reveal({ delay = 0, y = 24, children, ...props }: RevealProps) {
   return (
     <m.div
@@ -37,7 +37,7 @@ type StaggerProps = {
 
 const viewport = { once: true, margin: "0px 0px -80px 0px" } as const;
 
-/** Container que revela os filhos (`StaggerItem`) em sequência. */
+/** Container that reveals its children (`StaggerItem`) in sequence. */
 export function Stagger({
   stagger = 0.08,
   as = "div",
