@@ -19,6 +19,7 @@ export const brand: Brand = {
 // * Average rating as written in the copy (e.g. "4.9").
 export const ratingText = brand.rating.value.toLocaleString("en-US", {
   minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
 });
 
 export const seo: Seo = {

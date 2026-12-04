@@ -46,9 +46,10 @@ test("sitemap lists every page with all languages and x-default", async ({
   expect(entries.length).toBeGreaterThan(0);
   expect(languages.size).toBeGreaterThan(1);
 
+  const expected = [...languages, "x-default"].sort();
+
   for (const { loc, hreflangs } of entries) {
-    expect(hreflangs, loc).toContain("x-default");
-    expect(hreflangs, loc).toHaveLength(languages.size + 1);
+    expect([...hreflangs].sort(), loc).toEqual(expected);
   }
 });
 

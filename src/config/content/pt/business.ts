@@ -43,6 +43,7 @@ export const theme: ThemeColors = {
 // * Average rating as written in the copy (e.g. "4,9").
 export const ratingText = brand.rating.value.toLocaleString("pt-BR", {
   minimumFractionDigits: 1,
+  maximumFractionDigits: 1,
 });
 
 export const seo: Seo = {
