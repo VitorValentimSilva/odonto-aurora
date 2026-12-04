@@ -1,5 +1,7 @@
 import type { HeroContent } from "@/config/types";
 
+import { ratingText } from "../business";
+
 export const hero: HeroContent = {
   badge: "Agenda aberta para novos pacientes",
   title: "Seu sorriso merece",
@@ -21,7 +23,7 @@ export const hero: HeroContent = {
     },
     {
       icon: "star",
-      label: "Nota 4,9 no Google",
+      label: `Nota ${ratingText} no Google`,
     },
     {
       icon: "heartHandshake",
@@ -34,7 +36,7 @@ export const hero: HeroContent = {
     cardSubtitle: "Clareamento + limpeza",
     chips: ["Sem dor", "Digital", "Personalizado"],
     ratingLabel: "Avaliação média",
-    ratingValue: "4,9",
+    ratingValue: ratingText,
     nextSlotLabel: "Próximo horário",
     nextSlotValue: "Amanhã, 9h30",
   },

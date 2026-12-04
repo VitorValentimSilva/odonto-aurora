@@ -14,9 +14,11 @@ function entry(
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
   priority: number,
 ): MetadataRoute.Sitemap {
-  const languages = Object.fromEntries(
-    all.map((s) => [s.lang, `${base}${pathFor(s)}`]),
-  );
+  const languages = {
+    ...Object.fromEntries(all.map((s) => [s.lang, `${base}${pathFor(s)}`])),
+    // * Same fallback as the `x-default` in each page's <head>.
+    "x-default": `${base}${pathFor(sites[defaultLocale])}`,
+  };
 
   return all.map((s) => ({
     url: `${base}${pathFor(s)}`,

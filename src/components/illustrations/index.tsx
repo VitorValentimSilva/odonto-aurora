@@ -1,7 +1,7 @@
 import { useId } from "react";
 
 // * SVG illustrations used in the hero (no photos).
-// * Colors come from the  `--illus-*` tokens in `globals.css`,
+// * Colors come from the `--illus-*` tokens in `globals.css`,
 // * so they follow the theme palette.
 // * For a new business, create an illustration here and
 // * register it in the `illustrations` map.
@@ -30,7 +30,7 @@ function ToothIllustration({ id }: { id: string }) {
         </radialGradient>
 
         <linearGradient id={`${id}-tooth`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="white" />
+          <stop offset="0" style={{ stopColor: "var(--illus-light)" }} />
 
           <stop offset="1" style={{ stopColor: "var(--illus-shade)" }} />
         </linearGradient>
@@ -41,7 +41,13 @@ function ToothIllustration({ id }: { id: string }) {
           height="22"
           patternUnits="userSpaceOnUse"
         >
-          <circle cx="2" cy="2" r="1.4" fill="white" fillOpacity="0.14" />
+          <circle
+            cx="2"
+            cy="2"
+            r="1.4"
+            className="fill-illus-light"
+            fillOpacity="0.14"
+          />
         </pattern>
       </defs>
 
@@ -53,21 +59,21 @@ function ToothIllustration({ id }: { id: string }) {
       <g fill="none" strokeLinecap="round">
         <path
           d="M40 300a160 160 0 0 1 320 0"
-          stroke="white"
+          className="stroke-illus-light"
           strokeOpacity="0.16"
           strokeWidth="2"
         />
 
         <path
           d="M70 300a130 130 0 0 1 260 0"
-          stroke="white"
+          className="stroke-illus-light"
           strokeOpacity="0.22"
           strokeWidth="2"
         />
 
         <path
           d="M100 300a100 100 0 0 1 200 0"
-          style={{ stroke: "var(--illus-sun)" }}
+          className="stroke-illus-sun"
           strokeOpacity="0.8"
           strokeWidth="3"
         />
@@ -80,7 +86,7 @@ function ToothIllustration({ id }: { id: string }) {
           cy="118"
           rx="70"
           ry="10"
-          fill="black"
+          className="fill-illus-shadow"
           fillOpacity="0.12"
         />
 
@@ -92,14 +98,14 @@ function ToothIllustration({ id }: { id: string }) {
         <path
           d="M-38-40c8-6 18-7 27-4"
           fill="none"
-          stroke="white"
+          className="stroke-illus-light"
           strokeWidth="7"
           strokeLinecap="round"
           strokeOpacity="0.9"
         />
 
         {/* * Sparkles */}
-        <g style={{ fill: "var(--illus-sparkle)" }}>
+        <g className="fill-illus-sparkle">
           <path d="M78-70l4 10 10 4-10 4-4 10-4-10-10-4 10-4Z" />
 
           <path d="M-92 10l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" opacity="0.8" />

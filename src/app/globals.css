@@ -4,9 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * "Premium health" theme: off-white base,
- * deep teal primary and a warm peach/coral accent.
- * All text/background pairs in use meet WCAG AA.
+ * * "Premium health" theme: off-white base,
+ * * deep teal primary and a warm peach/coral accent.
+ * * All text/background pairs in use meet WCAG AA.
  */
 :root {
   --radius: 1rem;
@@ -34,22 +34,16 @@
   --accent-foreground: oklch(0.38 0.09 35);
 
   /*
-   ! Stronger coral for graphic details only,
-   ! not for small text
-  */
+   * ! Stronger coral for graphic details only,
+   * ! not for small text
+   */
   --warm: oklch(0.78 0.11 42);
-  --warm-foreground: oklch(0.3 0.08 35);
 
   --destructive: oklch(0.53 0.2 27);
+  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.91 0.014 205);
   --input: oklch(0.88 0.018 205);
   --ring: oklch(0.55 0.1 200);
-
-  --chart-1: oklch(0.47 0.085 205);
-  --chart-2: oklch(0.78 0.11 42);
-  --chart-3: oklch(0.7 0.09 180);
-  --chart-4: oklch(0.85 0.06 80);
-  --chart-5: oklch(0.6 0.08 230);
 
   /* * Brand-derived tones (gradients, footer, illustrations) */
   --primary-deep: oklch(0.36 0.07 220);
@@ -58,7 +52,7 @@
   --footer-foreground: oklch(1 0 0);
   --glow-warm: oklch(0.93 0.045 50);
   --glow-cool: oklch(0.9 0.05 195);
-  --whatsapp: #1f9d55;
+  --whatsapp: oklch(0.53 0.13 152);
   --whatsapp-foreground: oklch(1 0 0);
   --overlay: oklch(0 0 0 / 0.5);
   --glass-border: oklch(1 0 0 / 0.6);
@@ -77,6 +71,9 @@
   --illus-sun-2: oklch(0.8 0.1 40);
   --illus-shade: oklch(0.94 0.02 200);
   --illus-sparkle: oklch(0.9 0.08 70);
+  --illus-light: oklch(1 0 0);
+  --illus-shadow: oklch(0 0 0);
+  --star: oklch(0.83 0.17 84);
   --logo-accent-a: oklch(0.82 0.1 45);
   --logo-accent-b: oklch(0.9 0.07 70);
   --status-online: oklch(0.7 0.17 150);
@@ -90,9 +87,9 @@
 }
 
 /*
- * Dark mode: deep teal, light teal and peach.
- * Text/background pairs meet WCAG AA.
-*/
+ * * Dark mode: deep teal, light teal and peach.
+ * * Text/background pairs meet WCAG AA.
+ */
 .dark {
   --background: oklch(0.17 0.015 220);
   --foreground: oklch(0.95 0.01 200);
@@ -115,9 +112,9 @@
   --accent-foreground: oklch(0.9 0.06 55);
 
   --warm: oklch(0.78 0.11 42);
-  --warm-foreground: oklch(0.2 0.04 35);
 
   --destructive: oklch(0.7 0.17 25);
+  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.31 0.02 220);
   --input: oklch(0.35 0.025 220);
   --ring: oklch(0.75 0.1 195);
@@ -143,18 +140,16 @@
   --illus-sun-2: oklch(0.75 0.1 40);
   --illus-shade: oklch(0.88 0.02 200);
   --illus-sparkle: oklch(0.9 0.08 70);
-  --whatsapp: #1f9d55;
+  --illus-light: oklch(1 0 0);
+  --illus-shadow: oklch(0 0 0);
+  --star: oklch(0.83 0.17 84);
+  --whatsapp: oklch(0.53 0.13 152);
   --whatsapp-foreground: oklch(1 0 0);
   --overlay: oklch(0 0 0 / 0.5);
   --glass-border: oklch(1 0 0 / 0.1);
   --logo-accent-a: oklch(0.82 0.1 45);
   --logo-accent-b: oklch(0.9 0.07 70);
   --status-online: oklch(0.75 0.17 150);
-  --chart-1: oklch(0.75 0.1 195);
-  --chart-2: oklch(0.78 0.11 42);
-  --chart-3: oklch(0.7 0.09 180);
-  --chart-4: oklch(0.85 0.06 80);
-  --chart-5: oklch(0.7 0.08 230);
 
   --shadow-soft:
     0 1px 2px oklch(0 0 0 / 0.3), 0 8px 24px -8px oklch(0 0 0 / 0.45);
@@ -182,7 +177,6 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-warm: var(--warm);
-  --color-warm-foreground: var(--warm-foreground);
   --color-primary-deep: var(--primary-deep);
   --color-footer: var(--footer);
   --color-footer-accent: var(--footer-accent);
@@ -202,15 +196,23 @@
   --color-avatar-foreground: var(--avatar-foreground);
   --color-status-online: var(--status-online);
   --color-map-bg: var(--map-bg);
+  --color-map-water: var(--map-water);
+  --color-map-park: var(--map-park);
+  --color-map-road: var(--map-road);
+  --color-illus-sun: var(--illus-sun);
+  --color-illus-sun-2: var(--illus-sun-2);
+  --color-illus-shade: var(--illus-shade);
+  --color-illus-sparkle: var(--illus-sparkle);
+  --color-illus-light: var(--illus-light);
+  --color-illus-shadow: var(--illus-shadow);
+  --color-logo-accent-a: var(--logo-accent-a);
+  --color-logo-accent-b: var(--logo-accent-b);
+  --color-star: var(--star);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
 
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 4px);
@@ -280,6 +282,12 @@
   h3,
   h4 {
     @apply font-heading tracking-tight text-balance;
+    /* * Plus Jakarta Sans has a narrow space; with tracking-tight, words would run together. */
+    word-spacing: 0.08em;
+  }
+  /* ? Browsers reset word-spacing on buttons; accordion triggers live inside an h3. */
+  :is(h1, h2, h3, h4) button {
+    word-spacing: inherit;
   }
   section[id] {
     scroll-margin-top: 5.5rem;

@@ -1,6 +1,7 @@
 import type { HeroContent } from "@/config/types";
 
 import { pt } from "../../pt";
+import { ratingText } from "../business";
 
 export const hero: HeroContent = {
   ...pt.hero,
@@ -24,7 +25,7 @@ export const hero: HeroContent = {
     },
     {
       icon: "star",
-      label: "4.9 rating on Google",
+      label: `${ratingText} rating on Google`,
     },
     {
       icon: "heartHandshake",
@@ -37,7 +38,7 @@ export const hero: HeroContent = {
     cardSubtitle: "Whitening + cleaning",
     chips: ["Pain-free", "Digital", "Personalised"],
     ratingLabel: "Average rating",
-    ratingValue: "4.9",
+    ratingValue: ratingText,
     nextSlotLabel: "Next available",
     nextSlotValue: "Tomorrow, 9:30am",
   },

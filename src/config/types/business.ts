@@ -14,7 +14,10 @@ export type Brand = {
   /** schema.org `servesCuisine` (restaurants only). */
   servesCuisine?: string[];
 
-  /** Logo: white glyph (SVG path in a 0 0 40 40 viewBox) plus an optional accent stroke. */
+  /** Average review rating, shown in the copy and in the JSON-LD `aggregateRating`. */
+  rating: { value: number; count: number };
+
+  /** Logo: glyph drawn in `--primary-foreground` (SVG path in a 0 0 40 40 viewBox) plus an optional accent stroke. */
   logo: { glyph: string; accent?: string };
 };
 

@@ -74,6 +74,7 @@ npm run dev          # http://localhost:3000
 Outros comandos:
 
 ```bash
+npm run format       # Prettier (também ordena imports e classes do Tailwind)
 npm run lint         # ESLint
 npm run build        # build de produção
 npm run start        # serve o build de produção
@@ -109,7 +110,7 @@ Para transformar o site em um restaurante, pet shop, estúdio etc.:
    (ex.: `treatments` vira o cardápio/serviços).
 4. Ícones são referenciados por nome (`icon: "sparkles"`). A lista fica em [`src/lib/icons.ts`](src/lib/icons.ts) —
    para usar outro ícone do lucide, importe e adicione ao mapa.
-5. A mensagem enviada ao WhatsApp é montada por `booking.form.buildMessage`, e as opções do formulário vêm de
+5. A mensagem enviada ao WhatsApp é montada por `booking.form.whatsappMessage`, e as opções do formulário vêm de
    `booking.form.treatment.options` e `booking.form.period.options`.
 6. Atualize `author` com seu nome e link (aparece no rodapé: "Projeto fictício desenvolvido para portfólio por …").
 7. Cores: ajuste os tokens em `src/app/globals.css` (`--primary`, `--accent`, `--warm`, `--primary-deep`, `--footer`,
@@ -134,7 +135,7 @@ src/
   app/[lang]/          rotas por idioma: layout, página, privacidade, [collection]/[slug], not-found, imagens OG/Twitter
   app/                 globals.css, sitemap, robots, manifest, ícones, OG compartilhado
   proxy.ts             serve o português sem prefixo e redireciona /pt/*
-  config/              site.ts (registro de idiomas), content/ (pt/, en/: um arquivo por seção), types/ (tipos por domínio e seção), client-site.ts (parte segura para o cliente)
+  config/              site.ts (registro de idiomas), locales.ts (códigos de idioma), content/ (pt/, en/: um arquivo por seção), types/ (tipos por domínio e seção), client-site.ts (parte segura para o cliente)
   components/
     sections/          uma seção por arquivo (hero, treatments, booking…)
     layout/            header, footer, botão do WhatsApp

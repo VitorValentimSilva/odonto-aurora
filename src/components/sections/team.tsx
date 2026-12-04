@@ -33,8 +33,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
 
   return (
     <div
-      role="img"
-      aria-label={member.name}
+      aria-hidden="true"
       className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br text-avatar-foreground ${gradients[index % gradients.length]} shadow-lift`}
     >
       <svg

@@ -7,6 +7,7 @@ import { GitHubIcon } from "@/components/icons/brand-icons";
 import { Logo } from "@/components/logo";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
+import { buildTelUrl } from "@/lib/links";
 import { homeHref, privacyPath } from "@/lib/paths";
 
 export async function SiteFooter({ year }: { year: number }) {
@@ -67,7 +68,7 @@ export async function SiteFooter({ year }: { year: number }) {
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
               <a
-                href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                href={buildTelUrl(contact.phone)}
                 className="hover:text-footer-foreground hover:underline"
               >
                 {contact.whatsappDisplay}

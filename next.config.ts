@@ -5,6 +5,8 @@ const isDev = process.env.NODE_ENV === "development";
 // * The Vercel feedback bar (vercel.live) only appears on preview deployments.
 const isVercelPreview = process.env.VERCEL_ENV === "preview";
 const vercelLive = isVercelPreview ? " https://vercel.live" : "";
+// * The toolbar also loads styles, fonts and images from vercel.live and opens a Pusher websocket.
+const vercelLiveSocket = isVercelPreview ? " wss://ws-us3.pusher.com" : "";
 
 // * Content Security Policy without a nonce (keeps the page static).
 // * The site does not load anything from third parties: scripts, fonts, and images
@@ -12,10 +14,10 @@ const vercelLive = isVercelPreview ? " https://vercel.live" : "";
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelLive}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' blob: data:",
-  "font-src 'self'",
-  `connect-src 'self'${vercelLive}`,
+  `style-src 'self' 'unsafe-inline'${vercelLive}`,
+  `img-src 'self' blob: data:${vercelLive}`,
+  `font-src 'self'${vercelLive}`,
+  `connect-src 'self'${vercelLive}${vercelLiveSocket}`,
   `frame-src 'self'${vercelLive}`,
   "object-src 'none'",
   "base-uri 'self'",

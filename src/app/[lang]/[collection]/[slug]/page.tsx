@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Container } from "@/components/container";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { HeroBackdrop } from "@/components/glow";
 import { Icon } from "@/components/icon";
 import { IconTile } from "@/components/icon-tile";
@@ -11,12 +12,6 @@ import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, cardVariants } from "@/components/ui/card";
@@ -195,11 +190,8 @@ export default async function ItemPage({
         <section className="pb-16">
           <Container className="grid max-w-4xl grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
             <div className="flex flex-col gap-4 text-pretty text-muted-foreground">
-              {item.details.body.map((p) => (
-                <p
-                  key={p.slice(0, 40)}
-                  className="text-base leading-relaxed sm:text-lg"
-                >
+              {item.details.body.map((p, i) => (
+                <p key={i} className="text-base leading-relaxed sm:text-lg">
                   {p}
                 </p>
               ))}
@@ -237,27 +229,7 @@ export default async function ItemPage({
               {page.faqTitle}
             </h2>
 
-            <Accordion
-              type="single"
-              collapsible
-              className="mt-8 flex flex-col gap-3"
-            >
-              {item.details.faq.map((f, i) => (
-                <AccordionItem
-                  key={f.question}
-                  value={`faq-${i}`}
-                  className="rounded-2xl border bg-card px-5 shadow-soft last:border-b data-[state=open]:border-primary/25"
-                >
-                  <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
-                    {f.question}
-                  </AccordionTrigger>
-
-                  <AccordionContent className="text-base text-muted-foreground">
-                    {f.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
+            <FaqAccordion items={item.details.faq} className="mt-8" />
           </Container>
         </section>
 

@@ -71,7 +71,7 @@ export async function HeroVisual() {
 
       {/* * Card: rating */}
       <FloatingCard className="right-0 bottom-[20%] flex animate-float-slow items-center gap-2.5 p-2.5 pr-3.5 [animation-delay:-3s] sm:bottom-[16%] sm:gap-3 sm:p-3 sm:pr-4">
-        <IconTile tone="accent" className="size-9 rounded-xl sm:size-10">
+        <IconTile tone="accent" size="base" shape="soft">
           <Star className="size-5 fill-current" aria-hidden="true" />
         </IconTile>
 
@@ -88,7 +88,7 @@ export async function HeroVisual() {
 
       {/* * Card: next appointment */}
       <FloatingCard className="bottom-[1%] left-0 flex animate-float items-center gap-2.5 p-2.5 pr-3.5 [animation-delay:-1.5s] sm:left-[6%] sm:gap-3 sm:p-3 sm:pr-4">
-        <IconTile className="size-9 rounded-xl sm:size-10">
+        <IconTile size="base" shape="soft">
           <CalendarClock className="size-5" aria-hidden="true" />
         </IconTile>
 
