@@ -1,6 +1,8 @@
 import { ArrowRight } from "lucide-react";
 
 import { Container } from "@/components/container";
+import { HeroBackdrop } from "@/components/glow";
+import { IconTile } from "@/components/icon-tile";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { Button } from "@/components/ui/button";
 import { getSite } from "@/lib/i18n";
@@ -28,13 +30,7 @@ export async function Hero() {
       className="relative isolate overflow-hidden pt-28 pb-16 sm:pt-32 lg:pt-36 lg:pb-24"
     >
       {/* * Background */}
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute -top-40 -right-40 size-144 rounded-full bg-[radial-gradient(circle,var(--glow-cool),transparent_65%)]" />
-
-        <div className="absolute top-1/3 -left-48 size-120 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_65%)]" />
-
-        <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border to-transparent" />
-      </div>
+      <HeroBackdrop large />
 
       <Container className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
         <div className="flex flex-col items-start">
@@ -106,9 +102,9 @@ export async function Hero() {
                   key={badge.label}
                   className="flex flex-col gap-2 px-3 text-[0.8rem] leading-snug font-medium text-foreground/80 first:pl-0 sm:px-5 sm:text-sm"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-accent-foreground">
+                  <IconTile tone="accent" size="sm" shape="round">
                     <Icon className="size-4" aria-hidden="true" />
-                  </span>
+                  </IconTile>
 
                   {badge.label}
                 </li>

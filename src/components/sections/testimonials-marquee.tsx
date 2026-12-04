@@ -3,7 +3,10 @@
 import { Pause, Play, Quote } from "lucide-react";
 import { useState } from "react";
 
+import { IconTile } from "@/components/icon-tile";
 import { Stars } from "@/components/stars";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import type { Testimonial } from "@/config/types";
 import { cn } from "@/lib/utils";
 
@@ -18,39 +21,49 @@ type Props = {
   playLabel: string;
 };
 
-function Card({ t, starsLabel }: { t: Testimonial; starsLabel: string }) {
+function TestimonialCard({
+  t,
+  starsLabel,
+}: {
+  t: Testimonial;
+  starsLabel: string;
+}) {
   return (
-    <figure className="flex h-full w-76 shrink-0 flex-col rounded-3xl border bg-card p-6 shadow-soft sm:w-88">
-      <div className="flex items-center justify-between">
-        <Stars rating={t.rating} labelTemplate={starsLabel} />
+    <Card asChild className="flex h-full w-76 shrink-0 flex-col p-6 sm:w-88">
+      <figure>
+        <div className="flex items-center justify-between">
+          <Stars rating={t.rating} labelTemplate={starsLabel} />
 
-        <Quote
-          className="size-7 text-accent-foreground/30"
-          aria-hidden="true"
-        />
-      </div>
+          <Quote
+            className="size-7 text-accent-foreground/30"
+            aria-hidden="true"
+          />
+        </div>
 
-      <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
-        “{t.quote}”
-      </blockquote>
+        <blockquote className="mt-4 flex-1 text-pretty text-foreground/85">
+          “{t.quote}”
+        </blockquote>
 
-      <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
-        <span
-          aria-hidden="true"
-          className="grid size-10 place-items-center rounded-full bg-accent font-heading text-sm font-bold text-accent-foreground"
-        >
-          {t.name.charAt(0)}
-        </span>
+        <figcaption className="mt-5 flex items-center gap-3 border-t pt-4">
+          <IconTile
+            aria-hidden="true"
+            tone="accent"
+            shape="round"
+            className="size-10 font-heading text-sm font-bold"
+          >
+            {t.name.charAt(0)}
+          </IconTile>
 
-        <span>
-          <span className="block text-sm font-semibold">{t.name}</span>
+          <span>
+            <span className="block text-sm font-semibold">{t.name}</span>
 
-          <span className="block text-xs text-muted-foreground">
-            {t.detail}
+            <span className="block text-xs text-muted-foreground">
+              {t.detail}
+            </span>
           </span>
-        </span>
-      </figcaption>
-    </figure>
+        </figcaption>
+      </figure>
+    </Card>
   );
 }
 
@@ -87,7 +100,7 @@ export function TestimonialsMarquee({
         >
           {items.map((t) => (
             <li key={t.name}>
-              <Card t={t} starsLabel={starsLabel} />
+              <TestimonialCard t={t} starsLabel={starsLabel} />
             </li>
           ))}
 
@@ -98,18 +111,19 @@ export function TestimonialsMarquee({
               aria-hidden="true"
               className="motion-reduce:hidden"
             >
-              <Card t={t} starsLabel={starsLabel} />
+              <TestimonialCard t={t} starsLabel={starsLabel} />
             </li>
           ))}
         </ul>
       </div>
 
       <div className="mt-6 flex justify-center motion-reduce:hidden">
-        <button
+        <Button
           type="button"
+          variant="outline"
           onClick={() => setPaused((p) => !p)}
           aria-pressed={paused}
-          className="inline-flex items-center gap-2 rounded-full border bg-card px-4 py-2 text-sm font-medium text-foreground/80 shadow-soft transition-colors hover:bg-secondary"
+          className="h-auto rounded-full bg-card px-4 py-2 text-foreground/80 shadow-soft hover:bg-secondary hover:text-foreground/80 has-[>svg]:px-4 dark:bg-card dark:hover:bg-secondary"
         >
           {paused ? (
             <Play className="size-4" aria-hidden="true" />
@@ -118,7 +132,7 @@ export function TestimonialsMarquee({
           )}
 
           {paused ? playLabel : pauseLabel}
-        </button>
+        </Button>
       </div>
     </div>
   );

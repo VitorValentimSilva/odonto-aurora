@@ -1,20 +1,51 @@
+import { cva, type VariantProps } from "class-variance-authority";
+import { Slot } from "radix-ui";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+// * Project look: very rounded corners and soft shadows (see .claude/rules/design.md).
+// * Padding is left to each use, because cards range from compact to roomy.
+// ! Compose extra classes with `cn(cardVariants(...), "...")` so tailwind-merge resolves conflicts.
+const cardVariants = cva("rounded-3xl", {
+  variants: {
+    variant: {
+      default: "border bg-card text-card-foreground shadow-soft",
+      lifted: "border bg-card text-card-foreground shadow-lift",
+      primary:
+        "border border-transparent bg-primary text-primary-foreground shadow-soft",
+      accent: "bg-accent text-accent-foreground shadow-soft",
+      brand:
+        "bg-linear-to-br from-primary to-primary-deep text-primary-foreground shadow-lift",
+    },
+    interactive: {
+      true: "transition-[box-shadow,border-color] duration-300 hover:border-primary/25 hover:shadow-lift",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+  },
+});
+
+function Card({
+  className,
+  variant,
+  interactive,
+  asChild = false,
+  ...props
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof cardVariants> & { asChild?: boolean }) {
+  const Comp = asChild ? Slot.Root : "div";
+
   return (
-    <div
+    <Comp
       data-slot="card"
-      className={cn(
-        "flex flex-col gap-6 rounded-xl border bg-card py-6 text-card-foreground shadow-sm",
-        className,
-      )}
+      data-variant={variant ?? "default"}
+      className={cn(cardVariants({ variant, interactive }), className)}
       {...props}
     />
   );
 }
-
 function CardHeader({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
@@ -82,6 +113,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 }
 
 export {
+  cardVariants,
   Card,
   CardHeader,
   CardFooter,

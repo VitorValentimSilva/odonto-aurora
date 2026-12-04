@@ -2,8 +2,11 @@ import { Container } from "@/components/container";
 import { Icon } from "@/components/icon";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { badgeVariants } from "@/components/ui/badge";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
+import { cn } from "@/lib/utils";
 
 export async function Payment() {
   const site = await getSite();
@@ -22,7 +25,7 @@ export async function Payment() {
         />
 
         <div className="mt-12 grid grid-cols-1 gap-5 lg:grid-cols-[1.4fr_1fr]">
-          <Reveal className="flex flex-col rounded-3xl border bg-card p-6 shadow-soft sm:p-8">
+          <Reveal className={cn(cardVariants(), "flex flex-col p-6 sm:p-8")}>
             <h3 className="flex items-center gap-2 text-lg font-bold">
               <Icon
                 name={payment.insurancesIcon ?? "shieldCheck"}
@@ -41,7 +44,10 @@ export async function Payment() {
                 <StaggerItem
                   as="li"
                   key={name}
-                  className="rounded-full border bg-background px-4 py-2 text-sm font-medium text-foreground/85 transition-colors hover:border-primary/30 hover:bg-secondary"
+                  className={cn(
+                    badgeVariants({ variant: "outline" }),
+                    "bg-background px-4 py-2 text-sm whitespace-normal text-foreground/85 transition-colors hover:border-primary/30 hover:bg-secondary",
+                  )}
                 >
                   {name}
                 </StaggerItem>
@@ -55,7 +61,10 @@ export async function Payment() {
 
           <Reveal
             delay={0.1}
-            className="relative flex flex-col overflow-hidden rounded-3xl bg-accent p-6 text-accent-foreground shadow-soft sm:p-8"
+            className={cn(
+              cardVariants({ variant: "accent" }),
+              "relative flex flex-col overflow-hidden p-6 sm:p-8",
+            )}
           >
             <div
               aria-hidden="true"

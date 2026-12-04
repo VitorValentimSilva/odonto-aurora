@@ -1,7 +1,10 @@
 import { Container } from "@/components/container";
+import { Glow } from "@/components/glow";
+import { IconTile } from "@/components/icon-tile";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
 import { cn } from "@/lib/utils";
@@ -39,36 +42,27 @@ export async function Differentials() {
               >
                 <HoverCard
                   className={cn(
-                    "relative flex h-full flex-col gap-5 overflow-hidden rounded-3xl border p-6 shadow-soft sm:p-7",
-                    featured
-                      ? "border-transparent bg-primary text-primary-foreground"
-                      : "bg-card",
+                    cardVariants({ variant: featured ? "primary" : "default" }),
+                    "relative flex h-full flex-col gap-5 overflow-hidden p-6 sm:p-7",
                   )}
                 >
                   {featured && (
                     <div
                       aria-hidden="true"
-                      className="absolute -top-20 -right-20 size-64 rounded-full border-24 border-white/10 sm:-top-24 sm:-right-12"
+                      className="absolute -top-20 -right-20 size-64 rounded-full border-24 border-primary-foreground/10 sm:-top-24 sm:-right-12"
                     />
                   )}
 
                   {!featured && wide && (
-                    <div
-                      aria-hidden="true"
-                      className="absolute -top-16 -right-16 size-56 rounded-full bg-[radial-gradient(circle,var(--glow-warm),transparent_70%)]"
-                    />
+                    <Glow className="-top-16 -right-16 size-56" />
                   )}
 
-                  <span
-                    className={cn(
-                      "relative grid size-12 place-items-center rounded-2xl",
-                      featured
-                        ? "bg-primary-foreground/15 text-primary-foreground"
-                        : "bg-accent text-accent-foreground",
-                    )}
+                  <IconTile
+                    tone={featured ? "inverted" : "accent"}
+                    className="relative"
                   >
                     <Icon className="size-6" aria-hidden="true" />
-                  </span>
+                  </IconTile>
 
                   <div className="relative">
                     <h3

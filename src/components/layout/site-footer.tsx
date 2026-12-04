@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/container";
 import { GitHubIcon } from "@/components/icons/brand-icons";
@@ -23,19 +24,19 @@ export async function SiteFooter({ year }: { year: number }) {
   } = site;
 
   return (
-    <footer className="border-t bg-footer text-white/80">
+    <footer className="border-t bg-footer text-footer-foreground/80">
       <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo
             name={brand.name}
             logo={brand.logo}
-            className="text-white [&_.text-primary]:text-footer-accent"
+            className="text-footer-foreground [&_.text-primary]:text-footer-accent"
           />
 
           <p className="mt-4 max-w-xs text-sm">{footer.about}</p>
 
           <p className="mt-4 text-sm">
-            <span className="font-semibold text-white">
+            <span className="font-semibold text-footer-foreground">
               {responsible.role}:
             </span>{" "}
             {responsible.name} —{" "}
@@ -44,16 +45,14 @@ export async function SiteFooter({ year }: { year: number }) {
         </div>
 
         <nav aria-label={footer.linksTitle}>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
-            {footer.linksTitle}
-          </h2>
+          <FooterHeading>{footer.linksTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={homeHref(site, item.href)}
-                  className="hover:text-white hover:underline"
+                  className="hover:text-footer-foreground hover:underline"
                 >
                   {item.label}
                 </a>
@@ -63,15 +62,13 @@ export async function SiteFooter({ year }: { year: number }) {
         </nav>
 
         <div>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
-            {footer.contactTitle}
-          </h2>
+          <FooterHeading>{footer.contactTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
               <a
                 href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                className="hover:text-white hover:underline"
+                className="hover:text-footer-foreground hover:underline"
               >
                 {contact.whatsappDisplay}
               </a>
@@ -80,7 +77,7 @@ export async function SiteFooter({ year }: { year: number }) {
             <li>
               <a
                 href={`mailto:${contact.email}`}
-                className="break-all hover:text-white hover:underline"
+                className="break-all hover:text-footer-foreground hover:underline"
               >
                 {contact.email}
               </a>
@@ -91,9 +88,7 @@ export async function SiteFooter({ year }: { year: number }) {
         </div>
 
         <div>
-          <h2 className="font-heading text-sm font-semibold tracking-wide text-white uppercase">
-            {footer.socialTitle}
-          </h2>
+          <FooterHeading>{footer.socialTitle}</FooterHeading>
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {social.map((s) => {
@@ -105,7 +100,7 @@ export async function SiteFooter({ year }: { year: number }) {
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-white hover:underline"
+                    className="inline-flex items-center gap-2 hover:text-footer-foreground hover:underline"
                   >
                     <Icon className="size-4" aria-hidden="true" />
 
@@ -122,7 +117,7 @@ export async function SiteFooter({ year }: { year: number }) {
         </div>
       </Container>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-footer-foreground/10">
         <Container className="flex flex-col gap-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-1">
             <p>
@@ -134,7 +129,7 @@ export async function SiteFooter({ year }: { year: number }) {
                 prefetch={false}
                 data-testid="privacy-link"
                 href={privacyPath(site)}
-                className="font-semibold text-white underline-offset-4 hover:underline"
+                className="font-semibold text-footer-foreground underline-offset-4 hover:underline"
               >
                 {site.privacy.linkLabel}
               </Link>
@@ -146,7 +141,7 @@ export async function SiteFooter({ year }: { year: number }) {
                 href={author.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-semibold text-white underline-offset-4 hover:underline"
+                className="inline-flex items-center gap-1 font-semibold text-footer-foreground underline-offset-4 hover:underline"
               >
                 <GitHubIcon className="size-3.5" />
 
@@ -159,7 +154,7 @@ export async function SiteFooter({ year }: { year: number }) {
 
           <a
             href={homeHref(site, `#${site.sections.home}`)}
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-white/20 px-3 py-1.5 hover:bg-white/10 sm:self-auto"
+            className="inline-flex items-center gap-1.5 self-start rounded-full border border-footer-foreground/20 px-3 py-1.5 hover:bg-footer-foreground/10 sm:self-auto"
           >
             <ArrowUp className="size-3.5" aria-hidden="true" />
 
@@ -168,5 +163,13 @@ export async function SiteFooter({ year }: { year: number }) {
         </Container>
       </div>
     </footer>
+  );
+}
+
+function FooterHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
+      {children}
+    </h2>
   );
 }

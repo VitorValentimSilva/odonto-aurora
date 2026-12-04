@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { useLocaleRoutes, useSite } from "@/components/site-provider";
+import { Button } from "@/components/ui/button";
 import type { LocaleRoutes } from "@/config/client-site";
 import { cn } from "@/lib/utils";
 
@@ -54,20 +55,25 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       className={cn("flex items-center", className)}
     >
       {others.map((other) => (
-        <Link
+        <Button
+          asChild
           key={other.code}
-          href={equivalentPath(pathname, current, other)}
-          hrefLang={other.lang}
-          lang={other.lang}
-          className="inline-flex h-10 items-center gap-1.5 rounded-full border bg-background/70 px-2.5 text-sm font-semibold uppercase transition-colors hover:bg-secondary sm:px-3"
-          title={other.name}
+          variant="outline"
+          className="h-10 gap-1.5 rounded-full bg-background/70 px-2.5 font-semibold uppercase shadow-none hover:bg-secondary hover:text-foreground has-[>svg]:px-2.5 sm:px-3 sm:has-[>svg]:px-3 dark:bg-background/70 dark:hover:bg-secondary"
         >
-          <Languages className="hidden size-4 sm:block" aria-hidden="true" />
+          <Link
+            href={equivalentPath(pathname, current, other)}
+            hrefLang={other.lang}
+            lang={other.lang}
+            title={other.name}
+          >
+            <Languages className="hidden size-4 sm:block" aria-hidden="true" />
 
-          <span aria-hidden="true">{other.code}</span>
+            <span aria-hidden="true">{other.code}</span>
 
-          <span className="sr-only">{other.name}</span>
-        </Link>
+            <span className="sr-only">{other.name}</span>
+          </Link>
+        </Button>
       ))}
     </nav>
   );

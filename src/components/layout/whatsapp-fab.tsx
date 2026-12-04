@@ -11,7 +11,7 @@ export async function WhatsAppFab() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`${site.ui.whatsappFab} ${site.ui.externalLinkHint}`}
-      className="group fixed right-4 bottom-4 z-40 grid size-14 animate-in place-items-center rounded-full bg-whatsapp text-white shadow-lift transition-transform duration-300 animation-duration-[500ms] fill-mode-both zoom-in-50 [animation-delay:1.2s] fade-in hover:scale-105 sm:right-6 sm:bottom-6"
+      className="group fixed right-4 bottom-4 z-40 grid size-14 animate-in place-items-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lift transition-transform duration-300 animation-duration-[500ms] fill-mode-both zoom-in-50 [animation-delay:1.2s] fade-in hover:scale-105 sm:right-6 sm:bottom-6"
     >
       <span
         aria-hidden="true"

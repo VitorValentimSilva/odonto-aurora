@@ -5,13 +5,16 @@ import { Container } from "@/components/container";
 import { HoverCard } from "@/components/motion/hover-card";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
+import { Badge } from "@/components/ui/badge";
+import { cardVariants } from "@/components/ui/card";
 import type { TeamMember } from "@/config/types";
 import { getSite } from "@/lib/i18n";
+import { cn } from "@/lib/utils";
 
 const gradients = [
-  "from-[var(--avatar-1a)] to-[var(--avatar-1b)]",
-  "from-[var(--avatar-2a)] to-[var(--avatar-2b)]",
-  "from-[var(--avatar-3a)] to-[var(--avatar-3b)]",
+  "from-avatar-1a to-avatar-1b",
+  "from-avatar-2a to-avatar-2b",
+  "from-avatar-3a to-avatar-3b",
 ];
 
 function Avatar({ member, index }: { member: TeamMember; index: number }) {
@@ -32,19 +35,19 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
     <div
       role="img"
       aria-label={member.name}
-      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br ${gradients[index % gradients.length]} shadow-lift`}
+      className={`relative grid size-24 place-items-center overflow-hidden rounded-[1.75rem] bg-linear-to-br text-avatar-foreground ${gradients[index % gradients.length]} shadow-lift`}
     >
       <svg
         aria-hidden="true"
         viewBox="0 0 96 96"
         className="absolute inset-0 size-full"
       >
-        <circle cx="80" cy="14" r="26" fill="white" fillOpacity="0.14" />
+        <circle cx="80" cy="14" r="26" fill="currentColor" fillOpacity="0.14" />
 
         <path
           d="M-4 80a52 52 0 0 1 104 0"
           fill="none"
-          stroke="white"
+          stroke="currentColor"
           strokeOpacity="0.22"
           strokeWidth="2"
         />
@@ -52,7 +55,7 @@ function Avatar({ member, index }: { member: TeamMember; index: number }) {
 
       <span
         aria-hidden="true"
-        className="relative font-heading text-3xl font-extrabold tracking-tight text-white"
+        className="relative font-heading text-3xl font-extrabold tracking-tight"
       >
         {member.initials}
       </span>
@@ -83,7 +86,12 @@ export async function Team() {
               key={member.name}
               className="h-full sm:last:col-span-2 sm:last:mx-auto sm:last:w-1/2 lg:last:col-span-1 lg:last:w-full"
             >
-              <HoverCard className="flex h-full flex-col items-center rounded-3xl border bg-card p-7 text-center shadow-soft">
+              <HoverCard
+                className={cn(
+                  cardVariants(),
+                  "flex h-full flex-col items-center p-7 text-center",
+                )}
+              >
                 <Avatar member={member} index={i} />
 
                 <h3 className="mt-5 text-xl font-bold">{member.name}</h3>
@@ -94,14 +102,17 @@ export async function Team() {
                   {member.bio}
                 </p>
 
-                <p className="mt-5 inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-semibold text-foreground/75">
+                <Badge
+                  variant="muted"
+                  className="mt-5 gap-1.5 px-3 py-1 font-semibold whitespace-normal [&>svg]:size-3.5"
+                >
                   <BadgeCheck
                     className="size-3.5 text-primary"
                     aria-hidden="true"
                   />
 
                   {member.registry}
-                </p>
+                </Badge>
               </HoverCard>
             </StaggerItem>
           ))}
