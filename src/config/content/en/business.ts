@@ -16,6 +16,11 @@ export const brand: Brand = {
     "Dental clinic in Campinas, Brazil, with modern treatments, a specialist team and caring service from the first message to your final smile.",
 };
 
+// * Average rating as written in the copy (e.g. "4.9").
+export const ratingText = brand.rating.value.toLocaleString("en-US", {
+  minimumFractionDigits: 1,
+});
+
 export const seo: Seo = {
   title: "Odonto Aurora — Dental clinic in Campinas, Brazil",
   description:

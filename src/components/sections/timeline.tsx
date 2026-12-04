@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
  */
 export function Timeline() {
   const { steps } = useSite();
-  const ref = useRef<HTMLOListElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start 80%", "end 55%"],
@@ -29,10 +29,7 @@ export function Timeline() {
   });
 
   return (
-    <ol
-      ref={ref}
-      className="relative mx-auto mt-14 grid max-w-2xl grid-cols-1 gap-8 lg:max-w-none lg:grid-cols-4 lg:gap-6"
-    >
+    <div ref={ref} className="relative mx-auto mt-14 max-w-2xl lg:max-w-none">
       {/* * Vertical track (below lg) */}
       <div
         aria-hidden="true"
@@ -57,68 +54,70 @@ export function Timeline() {
         className="absolute top-6 right-[12.5%] left-[12.5%] hidden h-0.5 origin-left rounded-full bg-linear-to-r from-primary to-warm lg:block"
       />
 
-      {steps.items.map((step, i) => {
-        const Icon = getIcon(step.icon);
-        const number = String(i + 1).padStart(2, "0");
+      <ol className="grid grid-cols-1 gap-8 lg:grid-cols-4 lg:gap-6">
+        {steps.items.map((step, i) => {
+          const Icon = getIcon(step.icon);
+          const number = String(i + 1).padStart(2, "0");
 
-        return (
-          <li
-            key={step.title}
-            className="relative grid grid-cols-[3rem_1fr] gap-5 lg:flex lg:flex-col lg:items-center lg:gap-6"
-          >
-            <m.span
-              initial={{ scale: 0.6, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={revealViewport}
-              transition={{
-                type: "spring",
-                stiffness: 260,
-                damping: 20,
-                delay: i * 0.08,
-              }}
-              className={cn(
-                iconTileVariants({ tone: "primary" }),
-                "relative z-10 border-4 border-background shadow-soft",
-              )}
+          return (
+            <li
+              key={step.title}
+              className="relative grid grid-cols-[3rem_1fr] gap-5 lg:flex lg:flex-col lg:items-center lg:gap-6"
             >
-              <Icon className="size-5" aria-hidden="true" />
-            </m.span>
+              <m.span
+                initial={{ scale: 0.6, opacity: 0 }}
+                whileInView={{ scale: 1, opacity: 1 }}
+                viewport={revealViewport}
+                transition={{
+                  type: "spring",
+                  stiffness: 260,
+                  damping: 20,
+                  delay: i * 0.08,
+                }}
+                className={cn(
+                  iconTileVariants({ tone: "primary" }),
+                  "relative z-10 border-4 border-background shadow-soft",
+                )}
+              >
+                <Icon className="size-5" aria-hidden="true" />
+              </m.span>
 
-            <m.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={revealViewport}
-              transition={{
-                duration: 0.55,
-                ease: easeOut,
-                delay: i * 0.08,
-              }}
-              className="h-full w-full"
-            >
-              <Card className="relative h-full overflow-hidden p-5 sm:p-6">
-                <span
-                  aria-hidden="true"
-                  className="absolute -top-2 right-4 font-heading text-6xl font-extrabold text-primary/[0.07] select-none"
-                >
-                  {number}
-                </span>
+              <m.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={revealViewport}
+                transition={{
+                  duration: 0.55,
+                  ease: easeOut,
+                  delay: i * 0.08,
+                }}
+                className="h-full w-full"
+              >
+                <Card className="relative h-full overflow-hidden p-5 sm:p-6">
+                  <span
+                    aria-hidden="true"
+                    className="absolute -top-2 right-4 font-heading text-6xl font-extrabold text-primary/[0.07] select-none"
+                  >
+                    {number}
+                  </span>
 
-                <p className="relative text-xs font-semibold tracking-wide text-primary uppercase">
-                  {steps.stepLabel} {number}
-                </p>
+                  <p className="relative text-xs font-semibold tracking-wide text-primary uppercase">
+                    {steps.stepLabel} {number}
+                  </p>
 
-                <h3 className="relative mt-1 text-lg font-bold sm:text-xl">
-                  {step.title}
-                </h3>
+                  <h3 className="relative mt-1 text-lg font-bold sm:text-xl">
+                    {step.title}
+                  </h3>
 
-                <p className="relative mt-2 text-muted-foreground">
-                  {step.description}
-                </p>
-              </Card>
-            </m.div>
-          </li>
-        );
-      })}
-    </ol>
+                  <p className="relative mt-2 text-muted-foreground">
+                    {step.description}
+                  </p>
+                </Card>
+              </m.div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

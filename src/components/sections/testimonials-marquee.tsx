@@ -48,8 +48,9 @@ function TestimonialCard({
           <IconTile
             aria-hidden="true"
             tone="accent"
+            size="base"
             shape="round"
-            className="size-10 font-heading text-sm font-bold"
+            className="font-heading text-sm font-bold"
           >
             {t.name.charAt(0)}
           </IconTile>

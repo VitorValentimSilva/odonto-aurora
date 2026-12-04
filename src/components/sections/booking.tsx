@@ -59,7 +59,7 @@ export async function Booking() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 p-5 transition-colors hover:bg-secondary/60"
               >
-                <IconTile tone="whatsapp" size="md" className="rounded-xl">
+                <IconTile tone="whatsapp" size="md" shape="soft">
                   <WhatsAppIcon className="size-6" />
                 </IconTile>
 

@@ -18,12 +18,14 @@ const iconTileVariants = cva("grid shrink-0 place-items-center", {
     size: {
       xs: "size-5",
       sm: "size-8",
+      base: "size-10",
       md: "size-11",
       lg: "size-12",
       xl: "size-14",
     },
     shape: {
       square: "rounded-2xl",
+      soft: "rounded-xl",
       round: "rounded-full",
     },
   },

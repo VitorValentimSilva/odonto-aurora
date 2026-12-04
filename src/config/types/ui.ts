@@ -1,6 +1,6 @@
 import type { CTA } from "./shared";
 
-/** Anchor ids of each section (they show up in the URL, e.g. /#tratamentos). */
+/** Anchor ids of each section (they show up in the URL, e.g. /#tratamentos in pt, /en#treatments in en). */
 export type SectionAnchors = {
   home: string;
   treatments: string;

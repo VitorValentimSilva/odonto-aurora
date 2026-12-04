@@ -26,7 +26,7 @@ export function Stars({
           className={cn(
             "size-4",
             i < Math.round(rating)
-              ? "fill-amber-400 text-amber-400"
+              ? "fill-star text-star"
               : "fill-muted text-border",
           )}
         />

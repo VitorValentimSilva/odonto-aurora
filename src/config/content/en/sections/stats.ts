@@ -1,5 +1,7 @@
 import type { StatsContent } from "@/config/types";
 
+import { brand } from "../business";
+
 export const stats: StatsContent = {
   heading: {
     eyebrow: "By the numbers",
@@ -21,7 +23,7 @@ export const stats: StatsContent = {
       label: "specialists",
     },
     {
-      value: 4.9,
+      value: brand.rating.value,
       decimals: 1,
       suffix: "/5",
       label: "average rating",

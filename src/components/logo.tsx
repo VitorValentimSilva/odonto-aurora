@@ -57,7 +57,7 @@ function LogoMark({ logo, className }: { logo: LogoData; className?: string }) {
         />
       )}
 
-      <path d={logo.glyph} fill="white" />
+      <path d={logo.glyph} className="fill-primary-foreground" />
     </svg>
   );
 }

@@ -23,7 +23,7 @@ export async function Stats() {
 
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(white_1px,transparent_1px)] bg-size-[22px_22px] opacity-[0.07]"
+            className="absolute inset-0 bg-[radial-gradient(var(--primary-foreground)_1px,transparent_1px)] bg-size-[22px_22px] opacity-[0.07]"
           />
 
           <div className="relative">

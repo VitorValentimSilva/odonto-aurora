@@ -1,13 +1,8 @@
 import { Container } from "@/components/container";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { WhatsAppIcon } from "@/components/icons/brand-icons";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/section-heading";
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, cardVariants } from "@/components/ui/card";
 import type { FaqContent } from "@/config/types";
@@ -41,23 +36,7 @@ export async function Faq() {
         </div>
 
         <Reveal>
-          <Accordion type="single" collapsible className="flex flex-col gap-3">
-            {faq.items.map((item, i) => (
-              <AccordionItem
-                key={item.question}
-                value={`faq-${i}`}
-                className="rounded-2xl border bg-card px-5 shadow-soft last:border-b data-[state=open]:border-primary/25"
-              >
-                <AccordionTrigger className="py-5 text-base font-semibold hover:no-underline">
-                  {item.question}
-                </AccordionTrigger>
-
-                <AccordionContent className="text-base text-muted-foreground">
-                  {item.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+          <FaqAccordion items={faq.items} />
 
           {/* * Same prompt below the questions on mobile/tablet. */}
           <Card className="mt-8 p-6 text-center lg:hidden">

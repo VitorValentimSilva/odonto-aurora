@@ -100,11 +100,8 @@ export default async function PrivacyPage({
                   {section.heading}
                 </h2>
 
-                {section.paragraphs.map((p) => (
-                  <p
-                    key={p.slice(0, 40)}
-                    className="mt-3 text-pretty text-muted-foreground"
-                  >
+                {section.paragraphs.map((p, i) => (
+                  <p key={i} className="mt-3 text-pretty text-muted-foreground">
                     {p}
                   </p>
                 ))}

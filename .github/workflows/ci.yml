@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, clinica]
+    branches: [main, restaurante]
 
 permissions:
   contents: read

@@ -1,11 +1,13 @@
 import type { TestimonialsContent } from "@/config/types";
 
+import { ratingText } from "../business";
+
 export const testimonials: TestimonialsContent = {
   heading: {
     eyebrow: "Reviews",
     title: "Patients who smile with Aurora recommend it",
   },
-  summary: "4.9 average rating from patient reviews",
+  summary: `${ratingText} average rating from patient reviews`,
   items: [
     {
       name: "Camila R.",

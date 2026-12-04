@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
-import { buildMapsUrl } from "@/lib/links";
+import { buildMapsUrl, buildTelUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 /** Illustrative SVG map (no iframe, no external requests). */
@@ -19,17 +19,17 @@ function MapIllustration({ caption }: { caption: string }) {
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 size-full"
       >
-        <rect width="400" height="300" style={{ fill: "var(--map-bg)" }} />
+        <rect width="400" height="300" className="fill-map-bg" />
 
         <path
           d="M-20 210C60 180 120 240 200 200s140-90 230-60"
           fill="none"
-          style={{ stroke: "var(--map-water)" }}
+          className="stroke-map-water"
           strokeWidth="22"
         />
 
         <g
-          style={{ stroke: "var(--map-road)" }}
+          className="stroke-map-road"
           strokeWidth="10"
           strokeLinecap="round"
           fill="none"
@@ -44,7 +44,7 @@ function MapIllustration({ caption }: { caption: string }) {
         </g>
 
         <g
-          style={{ stroke: "var(--map-road)" }}
+          className="stroke-map-road"
           strokeWidth="4"
           fill="none"
           opacity="0.8"
@@ -58,7 +58,7 @@ function MapIllustration({ caption }: { caption: string }) {
           width="40"
           height="30"
           rx="6"
-          style={{ fill: "var(--map-park)" }}
+          className="fill-map-park"
         />
 
         <rect
@@ -67,7 +67,7 @@ function MapIllustration({ caption }: { caption: string }) {
           width="60"
           height="50"
           rx="8"
-          style={{ fill: "var(--map-park)" }}
+          className="fill-map-park"
         />
 
         <circle cx="205" cy="120" r="46" className="fill-primary/12" />
@@ -166,7 +166,7 @@ export async function Location() {
               <ul className="mt-3 flex flex-col gap-2">
                 <li>
                   <a
-                    href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
+                    href={buildTelUrl(contact.phone)}
                     className="inline-flex items-center gap-2 hover:text-primary"
                   >
                     <Phone

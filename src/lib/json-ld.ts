@@ -1,9 +1,23 @@
 import type { SiteConfig, Treatment } from "@/config/types";
 import { homeHref, itemPath, localePath } from "@/lib/paths";
+import { socialImagePath } from "@/lib/seo";
 
 /** Per-language entity id, so pt and en do not share one `@id` with different content. */
 function businessId(site: SiteConfig) {
   return `${site.url}${localePath(site, "/")}#business`;
+}
+
+/** schema.org `Offer` for an item price such as "R$ 1.200,00" (only `MenuItem`-like types accept it). */
+function buildOffer(price: string | undefined) {
+  if (!price) return {};
+
+  return {
+    offers: {
+      "@type": "Offer",
+      price: price.replace(/[^\d,]/g, "").replace(",", "."),
+      priceCurrency: "BRL",
+    },
+  };
 }
 
 /** schema.org structured data (JSON-LD) built from the content files (`src/config/content/`). */
@@ -16,8 +30,7 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
     slogan: site.brand.slogan,
     description: site.brand.description,
     url: `${site.url}${localePath(site, "/")}`,
-    inLanguage: site.lang,
-    image: `${site.url}${localePath(site, "/opengraph-image")}`,
+    image: `${site.url}${socialImagePath(site, "opengraph-image")}`,
     logo: `${site.url}/apple-icon`,
     telephone: site.contact.phone,
     email: site.contact.email,
@@ -46,11 +59,8 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
     sameAs: site.social.map((s) => s.href),
     aggregateRating: {
       "@type": "AggregateRating",
-      ratingValue: (
-        site.testimonials.items.reduce((acc, t) => acc + t.rating, 0) /
-        site.testimonials.items.length
-      ).toFixed(1),
-      reviewCount: site.testimonials.items.length,
+      ratingValue: site.brand.rating.value,
+      reviewCount: site.brand.rating.count,
     },
     employee: site.team.items.map((m) => ({
       "@type": "Person",
@@ -62,15 +72,7 @@ export function buildLocalBusinessJsonLd(site: SiteConfig) {
       name: t.title,
       url: `${site.url}${itemPath(site, t.slug)}`,
       description: t.description,
-      ...(t.price
-        ? {
-            offers: {
-              "@type": "Offer",
-              price: t.price.replace(/[^\d,]/g, "").replace(",", "."),
-              priceCurrency: "BRL",
-            },
-          }
-        : {}),
+      ...buildOffer(t.price),
     })),
   };
 }
@@ -87,18 +89,7 @@ export function buildItemJsonLd(site: SiteConfig, item: Treatment) {
       name: item.title,
       description: item.details.metaDescription,
       url,
-      provider: {
-        "@id": businessId(site),
-      },
-      ...(item.price
-        ? {
-            offers: {
-              "@type": "Offer",
-              price: item.price.replace(/[^\d,]/g, "").replace(",", "."),
-              priceCurrency: "BRL",
-            },
-          }
-        : {}),
+      ...buildOffer(item.price),
     },
     {
       "@context": "https://schema.org",

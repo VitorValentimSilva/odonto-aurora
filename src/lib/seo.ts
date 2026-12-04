@@ -32,6 +32,14 @@ export function alternatesFor(
 // ! used by `generateImageMetadata`.
 export const OG_IMAGE_ID = "default";
 
+/** Path of a generated social image, always prefixed with the locale (also "/pt/…"). */
+export function socialImagePath(
+  site: SiteConfig,
+  route: "opengraph-image" | "twitter-image",
+) {
+  return `/${site.code}/${route}/${OG_IMAGE_ID}`;
+}
+
 // * Open Graph + Twitter metadata for a page, on top of the layout defaults.
 // * Next replaces nested `openGraph`/`twitter` instead of merging, so the shared
 // * fields (type, locale, siteName, images with per-language alt) are repeated here.
@@ -40,11 +48,11 @@ export function socialMetadata(
   page: { title: string; description: string; path: string },
 ): Pick<Metadata, "openGraph" | "twitter"> {
   const { title, description, path } = page;
-  const image = (route: string) => ({
+  const image = (route: "opengraph-image" | "twitter-image") => ({
     // ! Always prefixed with the locale (also "/pt/…"): the home page
     // ! gets this exact URL from the file-based image in `app/[lang]`,
     // ! and `src/proxy.ts` lets these image routes through.
-    url: `/${site.code}${route}`,
+    url: socialImagePath(site, route),
     width: 1200,
     height: 630,
     alt: site.seo.ogImageAlt,
@@ -61,13 +69,13 @@ export function socialMetadata(
       siteName: site.brand.name,
       title,
       description,
-      images: [image(`/opengraph-image/${OG_IMAGE_ID}`)],
+      images: [image("opengraph-image")],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image(`/twitter-image/${OG_IMAGE_ID}`)],
+      images: [image("twitter-image")],
     },
   };
 }
