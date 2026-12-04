@@ -4,10 +4,9 @@ import { useScroll, useSpring } from "motion/react";
 import * as m from "motion/react-m";
 import { useRef } from "react";
 
+import { easeOut, revealViewport } from "@/components/motion/presets";
 import { useSite } from "@/components/site-provider";
 import { getIcon } from "@/lib/icons";
-
-const viewport = { once: true, margin: "0px 0px -80px 0px" } as const;
 
 /**
  * Timeline whose line "fills" as the page scrolls.
@@ -67,7 +66,7 @@ export function Timeline() {
             <m.span
               initial={{ scale: 0.6, opacity: 0 }}
               whileInView={{ scale: 1, opacity: 1 }}
-              viewport={viewport}
+              viewport={revealViewport}
               transition={{
                 type: "spring",
                 stiffness: 260,
@@ -82,10 +81,10 @@ export function Timeline() {
             <m.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={viewport}
+              viewport={revealViewport}
               transition={{
                 duration: 0.55,
-                ease: [0.22, 1, 0.36, 1],
+                ease: easeOut,
                 delay: i * 0.08,
               }}
               className="h-full w-full"

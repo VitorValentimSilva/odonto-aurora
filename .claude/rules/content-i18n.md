@@ -19,7 +19,7 @@ paths:
 
 ## Languages
 
-- `src/config/site.ts` is the language registry: it exports `sites = { pt, en }` (same `SiteConfig` type; `content/en/` spreads `content/pt/` and overrides only text). A new language = new folder in `content/` + register in `site.ts` + `src/proxy.ts` constants.
+- `src/config/site.ts` is the language registry: it exports `sites = { pt, en }` (same `SiteConfig` type; `content/en/` spreads `content/pt/` and overrides only text). A new language = new folder in `content/` + its code in `src/config/locales.ts` (also read by `src/proxy.ts`) + register it in `site.ts`.
 - Routes live in `src/app/[lang]`. `src/proxy.ts` serves Portuguese without a prefix (rewrites to `/pt`) and
   redirects `/pt/*` → `/*`.
 - Server Components: `const site = await getSite()` (`src/lib/i18n.ts`, uses `next/root-params`).

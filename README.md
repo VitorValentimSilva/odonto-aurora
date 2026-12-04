@@ -93,7 +93,7 @@ to use another Chrome. On Linux, if a system library is missing, run `npx playwr
   per language.
 - The copy lives in `src/config/content/pt/` and `content/en/` (English spreads Portuguese and overrides only the text, so
   colors, logo and contacts are shared). To add a language, create a new folder in `content/`, register it in
-  `sites` (`src/config/site.ts`) and update the constants in `src/proxy.ts`.
+  `sites` (`src/config/site.ts`) and add its code to `src/config/locales.ts`.
 - Each page sends the browser only its own language's text — the content doesn't go into the JavaScript bundle.
 
 ## Changing the content (`content/`)
