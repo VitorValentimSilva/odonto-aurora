@@ -98,7 +98,7 @@ para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx pla
 ## Como trocar o conteúdo (`content/`)
 
 Todo texto, número, serviço, depoimento, contato e link está em **`src/config/content/`** (`pt.ts`, `en.ts`), tipado por
-`src/config/types.ts`. Os componentes **não têm texto do negócio no JSX** — só leem esse objeto.
+`src/config/types/`. Os componentes **não têm texto do negócio no JSX** — só leem esse objeto.
 
 Para transformar o site em um restaurante, pet shop, estúdio etc.:
 
@@ -134,7 +134,7 @@ src/
   app/[lang]/          rotas por idioma: layout, página, privacidade, [collection]/[slug], not-found, imagens OG/Twitter
   app/                 globals.css, sitemap, robots, manifest, ícones, OG compartilhado
   proxy.ts             serve o português sem prefixo e redireciona /pt/*
-  config/              site.ts (registro de idiomas), content/ (pt.ts, en.ts), types.ts (tipos), client-site.ts (parte segura para o cliente)
+  config/              site.ts (registro de idiomas), content/ (pt.ts, en.ts), types/ (tipos por domínio e seção), client-site.ts (parte segura para o cliente)
   components/
     sections/          uma seção por arquivo (hero, treatments, booking…)
     layout/            header, footer, botão do WhatsApp

@@ -1,0 +1,13 @@
+export type * from "./booking";
+export type * from "./differentials";
+export type * from "./faq";
+export type * from "./footer";
+export type * from "./hero";
+export type * from "./location";
+export type * from "./payment";
+export type * from "./privacy";
+export type * from "./stats";
+export type * from "./steps";
+export type * from "./team";
+export type * from "./testimonials";
+export type * from "./treatments";
