@@ -31,7 +31,7 @@ termina direto no WhatsApp — **sem backend, sem banco e sem variáveis de ambi
 
 ## Funcionalidades
 
-- **Conteúdo 100% centralizado** em [`src/config/content/`](src/config/content) (tipado) — troque o arquivo e tenha outro negócio
+- **Conteúdo 100% centralizado** em [`src/config/content/`](src/config/content) (tipado) — troque os arquivos e tenha outro negócio
 - Header fixo com blur ao rolar, menu mobile (Sheet) acessível e destaque da seção ativa
 - **Modo escuro** (claro/escuro/sistema, sem "piscar") com paleta própria em tokens — prints em
   [`docs/screenshots/desktop-dark.png`](docs/screenshots/desktop-dark.png) e [`mobile-dark.png`](docs/screenshots/mobile-dark.png)
@@ -90,14 +90,14 @@ para usar outro Chrome. No Linux, se faltar biblioteca do sistema, rode `npx pla
 
 - Português na raiz (`/`, `/tratamentos/…`, `/privacidade`) e inglês em `/en` (`/en/treatments/…`, `/en/privacy`), com seletor
   no header que mantém a página equivalente, `hreflang`, sitemap com os dois idiomas e imagem Open Graph por idioma.
-- Os textos ficam em `src/config/content/pt.ts` e `content/en.ts` (o inglês herda o português e sobrescreve só o texto,
-  então cores, logo e contatos são compartilhados). Para adicionar um idioma, crie um arquivo em `content/`, registre em
+- Os textos ficam em `src/config/content/pt/` e `content/en/` (o inglês herda o português e sobrescreve só o texto,
+  então cores, logo e contatos são compartilhados). Para adicionar um idioma, crie uma pasta em `content/`, registre em
   `sites` (`src/config/site.ts`) e atualize as constantes de `src/proxy.ts`.
 - Cada página envia ao navegador só o texto do idioma dela — o conteúdo não entra no bundle de JavaScript.
 
 ## Como trocar o conteúdo (`content/`)
 
-Todo texto, número, serviço, depoimento, contato e link está em **`src/config/content/`** (`pt.ts`, `en.ts`), tipado por
+Todo texto, número, serviço, depoimento, contato e link está em **`src/config/content/`** (`pt/`, `en/`: um arquivo por seção), tipado por
 `src/config/types/`. Os componentes **não têm texto do negócio no JSX** — só leem esse objeto.
 
 Para transformar o site em um restaurante, pet shop, estúdio etc.:
@@ -134,7 +134,7 @@ src/
   app/[lang]/          rotas por idioma: layout, página, privacidade, [collection]/[slug], not-found, imagens OG/Twitter
   app/                 globals.css, sitemap, robots, manifest, ícones, OG compartilhado
   proxy.ts             serve o português sem prefixo e redireciona /pt/*
-  config/              site.ts (registro de idiomas), content/ (pt.ts, en.ts), types/ (tipos por domínio e seção), client-site.ts (parte segura para o cliente)
+  config/              site.ts (registro de idiomas), content/ (pt/, en/: um arquivo por seção), types/ (tipos por domínio e seção), client-site.ts (parte segura para o cliente)
   components/
     sections/          uma seção por arquivo (hero, treatments, booking…)
     layout/            header, footer, botão do WhatsApp

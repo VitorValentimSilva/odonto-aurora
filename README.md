@@ -31,7 +31,7 @@ ends straight in WhatsApp — **no backend, no database and no environment varia
 
 ## Features
 
-- **All content in one place:** [`src/config/content/`](src/config/content) (typed) — swap the file and you have another business
+- **All content in one place:** [`src/config/content/`](src/config/content) (typed) — swap the files and you have another business
 - Sticky header with blur on scroll, accessible mobile menu (Sheet) and active-section highlight
 - **Dark mode** (light/dark/system, no flash) with its own token palette — screenshots in
   [`docs/screenshots/en/desktop-dark.png`](docs/screenshots/en/desktop-dark.png) and [`mobile-dark.png`](docs/screenshots/en/mobile-dark.png)
@@ -91,14 +91,14 @@ to use another Chrome. On Linux, if a system library is missing, run `npx playwr
 - Portuguese at the root (`/`, `/tratamentos/…`, `/privacidade`) and English under `/en` (`/en/treatments/…`, `/en/privacy`),
   with a header switcher that keeps the equivalent page, `hreflang`, a sitemap with both languages and an Open Graph image
   per language.
-- The copy lives in `src/config/content/pt.ts` and `content/en.ts` (English spreads Portuguese and overrides only the text, so
-  colors, logo and contacts are shared). To add a language, create a new file in `content/`, register it in
+- The copy lives in `src/config/content/pt/` and `content/en/` (English spreads Portuguese and overrides only the text, so
+  colors, logo and contacts are shared). To add a language, create a new folder in `content/`, register it in
   `sites` (`src/config/site.ts`) and update the constants in `src/proxy.ts`.
 - Each page sends the browser only its own language's text — the content doesn't go into the JavaScript bundle.
 
 ## Changing the content (`content/`)
 
-Every text, number, service, testimonial, contact and link is in **`src/config/content/`** (`pt.ts`, `en.ts`), typed by
+Every text, number, service, testimonial, contact and link is in **`src/config/content/`** (`pt/`, `en/`: one file per section), typed by
 `src/config/types/`. Components have **no business copy in the JSX** — they only read that object.
 
 To turn the site into a restaurant, pet shop, studio, etc.:
@@ -135,7 +135,7 @@ src/
   app/[lang]/          routes per language: layout, page, privacy, [collection]/[slug], not-found, OG/Twitter images
   app/                 globals.css, sitemap, robots, manifest, icons, shared OG
   proxy.ts             serves Portuguese without a prefix and redirects /pt/*
-  config/              site.ts (language registry), content/ (pt.ts, en.ts), types/ (types by domain and section), client-site.ts (client-safe slice)
+  config/              site.ts (language registry), content/ (pt/, en/: one file per section), types/ (types by domain and section), client-site.ts (client-safe slice)
   components/
     sections/          one section per file (hero, treatments, booking…)
     layout/            header, footer, WhatsApp button
