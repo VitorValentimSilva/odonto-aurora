@@ -1,8 +1,7 @@
-import { ArrowRight, Check, ChevronRight } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ComponentProps } from "react";
 
 import { Container } from "@/components/container";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -14,6 +13,14 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { WhatsAppFab } from "@/components/layout/whatsapp-fab";
 import { Badge } from "@/components/ui/badge";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
@@ -100,35 +107,35 @@ export default async function ItemPage({
           <HeroBackdrop />
 
           <Container className="max-w-4xl">
-            <nav aria-label={page.breadcrumbLabel}>
-              <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-                <li>
-                  <BreadcrumbLink href={localePath(site, "/")}>
-                    {page.breadcrumbHome}
+            <Breadcrumb aria-label={page.breadcrumbLabel}>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild className="hover:underline">
+                    <Link href={localePath(site, "/")}>
+                      {page.breadcrumbHome}
+                    </Link>
                   </BreadcrumbLink>
-                </li>
+                </BreadcrumbItem>
 
-                <li aria-hidden="true">
-                  <ChevronRight className="size-3.5" />
-                </li>
+                <BreadcrumbSeparator />
 
-                <li>
-                  <BreadcrumbLink
-                    href={homeHref(site, `#${site.sections.treatments}`)}
-                  >
-                    {page.breadcrumbLabel}
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild className="hover:underline">
+                    <Link href={homeHref(site, `#${site.sections.treatments}`)}>
+                      {page.breadcrumbLabel}
+                    </Link>
                   </BreadcrumbLink>
-                </li>
+                </BreadcrumbItem>
 
-                <li aria-hidden="true">
-                  <ChevronRight className="size-3.5" />
-                </li>
+                <BreadcrumbSeparator />
 
-                <li aria-current="page" className="font-medium text-foreground">
-                  {item.title}
-                </li>
-              </ol>
-            </nav>
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="font-medium">
+                    {item.title}
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
 
             <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-4">
@@ -311,14 +318,5 @@ export default async function ItemPage({
 
       <WhatsAppFab />
     </>
-  );
-}
-
-function BreadcrumbLink({ className, ...props }: ComponentProps<typeof Link>) {
-  return (
-    <Link
-      className={cn("hover:text-foreground hover:underline", className)}
-      {...props}
-    />
   );
 }
