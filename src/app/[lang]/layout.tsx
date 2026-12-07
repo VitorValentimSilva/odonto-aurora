@@ -90,6 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
     <html
       lang={site.lang}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
       className={`${inter.variable} ${jakarta.variable}`}
     >
       <body>
