@@ -15,8 +15,20 @@ paths:
   `aria-labelledby` pointing to its `h2`.
 - Section titles use `<SectionHeading>`; width via `<Container>`.
 - Shared building blocks before hand-written markup: `Card` (`cardVariants`: default, lifted, primary, accent, brand,
-  `interactive`), `Badge`, `Button`, `IconTile` (icon squares/circles), `Glow`/`HeroBackdrop` (decorative gradients) and
-  `FaqAccordion`. Extra classes go through `cn(xVariants(...), "...")`.
+  `interactive`), `Badge` (project variants: accent, muted, card), `Button`, `IconTile` (icon squares/circles),
+  `Glow`/`HeroBackdrop` (decorative gradients), `FaqAccordion`, `Breadcrumb` and `Skeleton`. Extra classes go through
+  `cn(xVariants(...), "...")`.
+- Plain HTML (`p`, `ul`, `nav`, `footer`, `h2`…) is the default; a component only when it adds behavior, variants or
+  repeated structure. Look: `variant`/`size` props for recurring styles, `className` for one-off tweaks; a class
+  combination repeated 3+ times becomes a variant or a small local component (e.g. `FooterLink`).
+- Prefer a shadcn component only when it adds no client JS or replaces real behavior (accessibility, focus, keyboard).
+  Don't add `NavigationMenu`, `Tooltip`, `Carousel`, `Avatar` or `DropdownMenu` where CSS or a single button already
+  works.
+- `style={}` only where classes can't work: `ImageResponse` JSX (Satori ignores Tailwind), SVG `stopColor`, Motion
+  values and CSS variables for third-party components. Never hard-coded colors.
+- Forms: react-hook-form `Controller` + shadcn `Field`/`FieldLabel`/`FieldError` (`FieldSet`/`FieldLegend` for
+  groups), with `aria-invalid` and `aria-describedby` → the error id on each control. Selects use `NativeSelect`
+  (no Radix `Select`). The old shadcn `Form` primitive is gone.
 - Reveal on scroll: `<Reveal>` or `<Stagger>`/`<StaggerItem>`; card hover: `<HoverCard>`.
 - The hero animates with CSS classes (`tw-animate-css`); its title/subtitle must **not** start at opacity 0 (LCP).
 - The booking form is loaded on demand (`booking-form-lazy.tsx`) to keep the initial JS small.

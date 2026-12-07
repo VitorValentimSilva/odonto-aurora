@@ -13,7 +13,8 @@ Detailed rules live in `.claude/rules/` (some load only when you touch matching 
 
 - Next.js 16 (App Router, `src/`, Cache Components enabled in `next.config.ts`), strict TypeScript
 - Tailwind CSS 4 (CSS config in `src/app/globals.css`) + shadcn/ui new-york style (Radix) in `src/components/ui`
-- Motion (`m` from `motion/react-m` — **never `motion.div`**), lucide-react, react-hook-form + zod 4, sonner
+- Motion (`m` from `motion/react-m` — **never `motion.div`**), lucide-react, react-hook-form + zod 4 (with shadcn
+  `Field`), sonner
 - npm (not bun), Node 22
 
 ## Golden rules
@@ -38,6 +39,16 @@ npm run screenshots   # with start running: docs/screenshots (pt + en) + overflo
 npm run test:e2e      # after build: Playwright + axe
 npm run lhci          # after build: Lighthouse CI (also runs in GitHub Actions)
 ```
+
+## Gotchas
+
+- `next dev` writes managed blocks into `AGENTS.md` (e.g. `nextjs-agent-upgrade`) and re-adds them if removed: commit
+  them, don't delete them.
+- `npx shadcn@latest add` (4.24.x) writes `import { cn } from "cn"` and adds an unrelated `cn` npm package. After
+  adding a component, point the import to `@/lib/utils`, run `npm uninstall cn`, and answer "no" when it asks to
+  overwrite existing files in `src/components/ui`.
+- `<html data-scroll-behavior="smooth">` in `src/app/[lang]/layout.tsx` must stay while `globals.css` sets
+  `scroll-behavior: smooth` (otherwise Next warns and smooth-scrolls route changes).
 
 ## Before finishing a change
 
