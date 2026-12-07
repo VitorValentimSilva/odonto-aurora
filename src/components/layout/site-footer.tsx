@@ -1,14 +1,16 @@
 import { ArrowUp } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Container } from "@/components/container";
 import { GitHubIcon } from "@/components/icons/brand-icons";
 import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
 import { getSite } from "@/lib/i18n";
 import { getIcon } from "@/lib/icons";
 import { buildTelUrl } from "@/lib/links";
 import { homeHref, privacyPath } from "@/lib/paths";
+import { cn } from "@/lib/utils";
 
 export async function SiteFooter({ year }: { year: number }) {
   const site = await getSite();
@@ -26,7 +28,7 @@ export async function SiteFooter({ year }: { year: number }) {
 
   return (
     <footer className="border-t bg-footer text-footer-foreground/80">
-      <Container className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <Container className="grid grid-cols-1 gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo
             name={brand.name}
@@ -51,12 +53,9 @@ export async function SiteFooter({ year }: { year: number }) {
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             {nav.map((item) => (
               <li key={item.href}>
-                <a
-                  href={homeHref(site, item.href)}
-                  className="hover:text-footer-foreground hover:underline"
-                >
+                <FooterLink href={homeHref(site, item.href)}>
                   {item.label}
-                </a>
+                </FooterLink>
               </li>
             ))}
           </ul>
@@ -67,21 +66,18 @@ export async function SiteFooter({ year }: { year: number }) {
 
           <ul className="mt-4 flex flex-col gap-2.5 text-sm">
             <li>
-              <a
-                href={buildTelUrl(contact.phone)}
-                className="hover:text-footer-foreground hover:underline"
-              >
+              <FooterLink href={buildTelUrl(contact.phone)}>
                 {contact.whatsappDisplay}
-              </a>
+              </FooterLink>
             </li>
 
             <li>
-              <a
+              <FooterLink
                 href={`mailto:${contact.email}`}
-                className="break-all hover:text-footer-foreground hover:underline"
+                className="break-all"
               >
                 {contact.email}
-              </a>
+              </FooterLink>
             </li>
 
             <li>{address.full}</li>
@@ -97,11 +93,11 @@ export async function SiteFooter({ year }: { year: number }) {
 
               return (
                 <li key={s.href}>
-                  <a
+                  <FooterLink
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 hover:text-footer-foreground hover:underline"
+                    className="inline-flex items-center gap-2"
                   >
                     <Icon className="size-4" aria-hidden="true" />
 
@@ -110,7 +106,7 @@ export async function SiteFooter({ year }: { year: number }) {
                     <span className="sr-only">
                       {s.handle} {ui.externalLinkHint}
                     </span>
-                  </a>
+                  </FooterLink>
                 </li>
               );
             })}
@@ -153,14 +149,18 @@ export async function SiteFooter({ year }: { year: number }) {
             </p>
           </div>
 
-          <a
-            href={homeHref(site, `#${site.sections.home}`)}
-            className="inline-flex items-center gap-1.5 self-start rounded-full border border-footer-foreground/20 px-3 py-1.5 hover:bg-footer-foreground/10 sm:self-auto"
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="self-start rounded-full border border-footer-foreground/20 text-xs hover:bg-footer-foreground/10 hover:text-footer-foreground has-[>svg]:px-3 sm:self-auto dark:hover:bg-footer-foreground/10"
           >
-            <ArrowUp className="size-3.5" aria-hidden="true" />
+            <a href={homeHref(site, `#${site.sections.home}`)}>
+              <ArrowUp className="size-3.5" aria-hidden="true" />
 
-            {footer.backToTop}
-          </a>
+              {footer.backToTop}
+            </a>
+          </Button>
         </Container>
       </div>
     </footer>
@@ -172,5 +172,14 @@ function FooterHeading({ children }: { children: ReactNode }) {
     <h2 className="font-heading text-sm font-semibold tracking-wide text-footer-foreground uppercase">
       {children}
     </h2>
+  );
+}
+
+function FooterLink({ className, ...props }: ComponentProps<"a">) {
+  return (
+    <a
+      className={cn("hover:text-footer-foreground hover:underline", className)}
+      {...props}
+    />
   );
 }
