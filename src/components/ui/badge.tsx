@@ -21,6 +21,7 @@ const badgeVariants = cva(
         // * Project variants
         accent: "bg-accent text-accent-foreground [a&]:hover:bg-accent/90",
         muted: "bg-muted text-foreground/75 [a&]:hover:bg-muted/90",
+        card: "bg-card text-foreground/80 shadow-soft",
       },
     },
     defaultVariants: {

@@ -1,4 +1,5 @@
 import { Clock, Mail, MapPin, Navigation, Phone } from "lucide-react";
+import type { ReactNode } from "react";
 
 import { Container } from "@/components/container";
 import { Reveal } from "@/components/motion/reveal";
@@ -115,11 +116,11 @@ export async function Location() {
         >
           <div className="flex flex-col gap-8 p-5 sm:p-8">
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">
+              <InfoHeading>
                 <MapPin className="size-4" aria-hidden="true" />
 
                 {location.addressTitle}
-              </h3>
+              </InfoHeading>
 
               <address className="mt-3 text-lg not-italic">
                 <span className="block font-semibold">{brand.name}</span>
@@ -138,11 +139,11 @@ export async function Location() {
             </div>
 
             <div>
-              <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">
+              <InfoHeading>
                 <Clock className="size-4" aria-hidden="true" />
 
                 {location.hoursTitle}
-              </h3>
+              </InfoHeading>
 
               <dl className="mt-3 divide-y">
                 {openingHours.map((h) => (
@@ -217,5 +218,13 @@ export async function Location() {
         </Reveal>
       </Container>
     </section>
+  );
+}
+
+function InfoHeading({ children }: { children: ReactNode }) {
+  return (
+    <h3 className="flex items-center gap-2 text-sm font-semibold tracking-wide text-primary uppercase">
+      {children}
+    </h3>
   );
 }

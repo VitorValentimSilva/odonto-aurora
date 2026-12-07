@@ -17,7 +17,10 @@ const BookingForm = dynamic(
 
 function FormSkeleton() {
   return (
-    <div aria-hidden="true" className="grid animate-pulse gap-5 sm:grid-cols-2">
+    <div
+      aria-hidden="true"
+      className="grid animate-pulse grid-cols-1 gap-5 sm:grid-cols-2"
+    >
       {["sm:col-span-2", "", "", "sm:col-span-2", "sm:col-span-2"].map(
         (span, i) => (
           <div key={i} className={`flex flex-col gap-2 ${span}`}>
