@@ -2,6 +2,7 @@ import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { ComponentProps } from "react";
 
 import { Container } from "@/components/container";
 import { FaqAccordion } from "@/components/faq-accordion";
@@ -102,12 +103,9 @@ export default async function ItemPage({
             <nav aria-label={page.breadcrumbLabel}>
               <ol className="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
                 <li>
-                  <Link
-                    href={localePath(site, "/")}
-                    className="hover:text-foreground hover:underline"
-                  >
+                  <BreadcrumbLink href={localePath(site, "/")}>
                     {page.breadcrumbHome}
-                  </Link>
+                  </BreadcrumbLink>
                 </li>
 
                 <li aria-hidden="true">
@@ -115,12 +113,11 @@ export default async function ItemPage({
                 </li>
 
                 <li>
-                  <Link
+                  <BreadcrumbLink
                     href={homeHref(site, `#${site.sections.treatments}`)}
-                    className="hover:text-foreground hover:underline"
                   >
                     {page.breadcrumbLabel}
-                  </Link>
+                  </BreadcrumbLink>
                 </li>
 
                 <li aria-hidden="true">
@@ -146,17 +143,21 @@ export default async function ItemPage({
 
                   <ul className="mt-4 flex flex-wrap gap-2">
                     {item.highlights.map((h) => (
-                      <li
+                      <Badge
                         key={h}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-card px-3 py-1 text-sm font-medium text-foreground/80 shadow-soft"
+                        asChild
+                        variant="card"
+                        className="gap-1.5 px-3 py-1 text-sm whitespace-normal [&>svg]:size-3.5"
                       >
-                        <Check
-                          className="size-3.5 text-primary"
-                          aria-hidden="true"
-                        />
+                        <li>
+                          <Check
+                            className="size-3.5 text-primary"
+                            aria-hidden="true"
+                          />
 
-                        {h}
-                      </li>
+                          {h}
+                        </li>
+                      </Badge>
                     ))}
                   </ul>
                 </div>
@@ -310,5 +311,14 @@ export default async function ItemPage({
 
       <WhatsAppFab />
     </>
+  );
+}
+
+function BreadcrumbLink({ className, ...props }: ComponentProps<typeof Link>) {
+  return (
+    <Link
+      className={cn("hover:text-foreground hover:underline", className)}
+      {...props}
+    />
   );
 }
