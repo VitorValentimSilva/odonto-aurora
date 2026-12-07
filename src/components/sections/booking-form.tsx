@@ -37,6 +37,9 @@ import { cn } from "@/lib/utils";
 type FormCopy = ClientSite["booking"]["form"];
 
 /** Validation schema using the current language's messages. */
+// * Shared look of every booking form field (Input, SelectTrigger, Textarea).
+const fieldClassName = "rounded-xl bg-background px-4 text-base md:text-base";
+
 function makeSchema(copy: FormCopy) {
   const treatmentValues = copy.treatment.options.map((o) => o.value);
   const periodValues = copy.period.options.map((o) => o.value);
@@ -103,7 +106,7 @@ export function BookingForm() {
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         noValidate
-        className="grid gap-5 sm:grid-cols-2"
+        className="grid grid-cols-1 gap-5 sm:grid-cols-2"
         data-testid="booking-form"
       >
         <FormField
@@ -117,7 +120,7 @@ export function BookingForm() {
                 <Input
                   autoComplete="name"
                   placeholder={copy.name.placeholder}
-                  className="h-12 rounded-xl bg-background px-4 text-base md:text-base"
+                  className={cn("h-12", fieldClassName)}
                   {...field}
                 />
               </FormControl>
@@ -140,7 +143,7 @@ export function BookingForm() {
                   inputMode="numeric"
                   autoComplete="tel-national"
                   placeholder={copy.phone.placeholder}
-                  className="h-12 rounded-xl bg-background px-4 text-base md:text-base"
+                  className={cn("h-12", fieldClassName)}
                   {...field}
                   onChange={(e) =>
                     field.onChange(formatBrazilianPhone(e.target.value))
@@ -168,7 +171,10 @@ export function BookingForm() {
                   <SelectTrigger
                     onBlur={field.onBlur}
                     ref={field.ref}
-                    className="h-12! w-full rounded-xl bg-background px-4 text-base md:text-base"
+                    className={cn(
+                      "w-full data-[size=default]:h-12",
+                      fieldClassName,
+                    )}
                   >
                     <SelectValue placeholder={copy.treatment.placeholder} />
                   </SelectTrigger>
@@ -265,7 +271,7 @@ export function BookingForm() {
                 <Textarea
                   rows={4}
                   placeholder={copy.message.placeholder}
-                  className="min-h-28 rounded-xl bg-background px-4 py-3 text-base md:text-base"
+                  className={cn("min-h-28 py-3", fieldClassName)}
                   {...field}
                 />
               </FormControl>
