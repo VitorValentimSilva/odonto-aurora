@@ -3,29 +3,25 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Send } from "lucide-react";
 import Link from "next/link";
-import { useMemo } from "react";
-import { useForm } from "react-hook-form";
+import { useId, useMemo } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { useSite } from "@/components/site-provider";
 import { Button } from "@/components/ui/button";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+  Field,
+  FieldError,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 import { Textarea } from "@/components/ui/textarea";
 import type { ClientSite } from "@/config/client-site";
 import { buildWhatsAppMessage } from "@/lib/format";
@@ -36,10 +32,10 @@ import { cn } from "@/lib/utils";
 
 type FormCopy = ClientSite["booking"]["form"];
 
-/** Validation schema using the current language's messages. */
-// * Shared look of every booking form field (Input, SelectTrigger, Textarea).
+// * Shared look of every booking form field (Input, NativeSelect, Textarea).
 const fieldClassName = "rounded-xl bg-background px-4 text-base md:text-base";
 
+/** Validation schema using the current language's messages. */
 function makeSchema(copy: FormCopy) {
   const treatmentValues = copy.treatment.options.map((o) => o.value);
   const periodValues = copy.period.options.map((o) => o.value);
@@ -69,6 +65,7 @@ const labelOf = (options: { value: string; label: string }[], value: string) =>
 export function BookingForm() {
   const site = useSite();
   const copy = site.booking.form;
+  const baseId = useId();
   const schema = useMemo(() => makeSchema(copy), [copy]);
   const form = useForm<BookingValues>({
     resolver: zodResolver(schema),
@@ -101,212 +98,221 @@ export function BookingForm() {
     form.reset();
   }
 
+  const ids = {
+    name: `${baseId}-name`,
+    phone: `${baseId}-phone`,
+    treatment: `${baseId}-treatment`,
+    period: `${baseId}-period`,
+    message: `${baseId}-message`,
+  } satisfies Record<keyof BookingValues, string>;
+  const errorId = (name: keyof BookingValues) => `${ids[name]}-error`;
+
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(onSubmit)}
-        noValidate
-        className="grid grid-cols-1 gap-5 sm:grid-cols-2"
-        data-testid="booking-form"
-      >
-        <FormField
-          control={form.control}
-          name="name"
-          render={({ field }) => (
-            <FormItem className="sm:col-span-2">
-              <FormLabel>{copy.name.label}</FormLabel>
+    <form
+      onSubmit={form.handleSubmit(onSubmit)}
+      noValidate
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2"
+      data-testid="booking-form"
+    >
+      <Controller
+        control={form.control}
+        name="name"
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel htmlFor={ids.name}>{copy.name.label}</FieldLabel>
 
-              <FormControl>
-                <Input
-                  autoComplete="name"
-                  placeholder={copy.name.placeholder}
-                  className={cn("h-12", fieldClassName)}
-                  {...field}
-                />
-              </FormControl>
+            <Input
+              id={ids.name}
+              autoComplete="name"
+              placeholder={copy.name.placeholder}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? errorId("name") : undefined
+              }
+              className={cn("h-12", fieldClassName)}
+              {...field}
+            />
 
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            <FieldError id={errorId("name")} errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
 
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{copy.phone.label}</FormLabel>
+      <Controller
+        control={form.control}
+        name="phone"
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={ids.phone}>{copy.phone.label}</FieldLabel>
 
-              <FormControl>
-                <Input
-                  type="tel"
-                  inputMode="numeric"
-                  autoComplete="tel-national"
-                  placeholder={copy.phone.placeholder}
-                  className={cn("h-12", fieldClassName)}
-                  {...field}
-                  onChange={(e) =>
-                    field.onChange(formatBrazilianPhone(e.target.value))
-                  }
-                />
-              </FormControl>
+            <Input
+              id={ids.phone}
+              type="tel"
+              inputMode="numeric"
+              autoComplete="tel-national"
+              placeholder={copy.phone.placeholder}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? errorId("phone") : undefined
+              }
+              className={cn("h-12", fieldClassName)}
+              {...field}
+              onChange={(e) =>
+                field.onChange(formatBrazilianPhone(e.target.value))
+              }
+            />
 
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            <FieldError id={errorId("phone")} errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
 
-        <FormField
-          control={form.control}
-          name="treatment"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{copy.treatment.label}</FormLabel>
-              <Select
-                onValueChange={field.onChange}
-                value={field.value}
-                name={field.name}
-              >
-                <FormControl>
-                  <SelectTrigger
-                    onBlur={field.onBlur}
-                    ref={field.ref}
+      <Controller
+        control={form.control}
+        name="treatment"
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel htmlFor={ids.treatment}>
+              {copy.treatment.label}
+            </FieldLabel>
+
+            <NativeSelect
+              id={ids.treatment}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? errorId("treatment") : undefined
+              }
+              data-placeholder={field.value === "" || undefined}
+              className={cn(
+                "h-12 pr-10 data-placeholder:text-muted-foreground",
+                fieldClassName,
+              )}
+              {...field}
+            >
+              <NativeSelectOption value="" disabled>
+                {copy.treatment.placeholder}
+              </NativeSelectOption>
+
+              {copy.treatment.options.map((o) => (
+                <NativeSelectOption key={o.value} value={o.value}>
+                  {o.label}
+                </NativeSelectOption>
+              ))}
+            </NativeSelect>
+
+            <FieldError id={errorId("treatment")} errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
+
+      <Controller
+        control={form.control}
+        name="period"
+        render={({ field, fieldState }) => (
+          <FieldSet
+            data-invalid={fieldState.invalid}
+            aria-describedby={
+              fieldState.invalid ? errorId("period") : undefined
+            }
+            className="gap-2 sm:col-span-2"
+          >
+            <FieldLegend
+              variant="label"
+              className="mb-0 data-[invalid=true]:text-destructive"
+              data-invalid={fieldState.invalid}
+            >
+              {copy.period.label}
+            </FieldLegend>
+
+            <div className="grid grid-cols-3 gap-2">
+              {copy.period.options.map((o) => {
+                const checked = field.value === o.value;
+
+                return (
+                  <label
+                    key={o.value}
                     className={cn(
-                      "w-full data-[size=default]:h-12",
-                      fieldClassName,
+                      "flex h-12 cursor-pointer items-center justify-center rounded-xl border bg-background text-sm font-medium transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
+                      checked
+                        ? "border-primary bg-secondary text-secondary-foreground"
+                        : "hover:bg-muted",
+                      fieldState.invalid && !checked && "border-destructive/60",
                     )}
                   >
-                    <SelectValue placeholder={copy.treatment.placeholder} />
-                  </SelectTrigger>
-                </FormControl>
-
-                <SelectContent>
-                  {copy.treatment.options.map((o) => (
-                    <SelectItem
-                      key={o.value}
+                    <input
+                      type="radio"
+                      name={field.name}
                       value={o.value}
-                      className="py-2.5 text-base"
-                    >
-                      {o.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                      checked={checked}
+                      onChange={() => field.onChange(o.value)}
+                      onBlur={field.onBlur}
+                      ref={
+                        o.value === copy.period.options[0]?.value
+                          ? field.ref
+                          : undefined
+                      }
+                      className="sr-only"
+                    />
+                    {o.label}
+                  </label>
+                );
+              })}
+            </div>
 
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            <FieldError id={errorId("period")} errors={[fieldState.error]} />
+          </FieldSet>
+        )}
+      />
 
-        <FormField
-          control={form.control}
-          name="period"
-          render={({ field, fieldState }) => (
-            <FormItem className="sm:col-span-2">
-              <fieldset
-                aria-describedby={fieldState.error ? "period-error" : undefined}
-              >
-                <legend
-                  className="mb-2 text-sm leading-none font-medium data-[error=true]:text-destructive"
-                  data-error={!!fieldState.error}
-                >
-                  {copy.period.label}
-                </legend>
+      <Controller
+        control={form.control}
+        name="message"
+        render={({ field, fieldState }) => (
+          <Field data-invalid={fieldState.invalid} className="sm:col-span-2">
+            <FieldLabel htmlFor={ids.message}>{copy.message.label}</FieldLabel>
 
-                <div className="grid grid-cols-3 gap-2">
-                  {copy.period.options.map((o) => {
-                    const checked = field.value === o.value;
+            <Textarea
+              id={ids.message}
+              rows={4}
+              placeholder={copy.message.placeholder}
+              aria-invalid={fieldState.invalid}
+              aria-describedby={
+                fieldState.invalid ? errorId("message") : undefined
+              }
+              className={cn("min-h-28 py-3", fieldClassName)}
+              {...field}
+            />
 
-                    return (
-                      <label
-                        key={o.value}
-                        className={cn(
-                          "flex h-12 cursor-pointer items-center justify-center rounded-xl border bg-background text-sm font-medium transition-colors has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50",
-                          checked
-                            ? "border-primary bg-secondary text-secondary-foreground"
-                            : "hover:bg-muted",
-                          fieldState.error &&
-                            !checked &&
-                            "border-destructive/60",
-                        )}
-                      >
-                        <input
-                          type="radio"
-                          name={field.name}
-                          value={o.value}
-                          checked={checked}
-                          onChange={() => field.onChange(o.value)}
-                          onBlur={field.onBlur}
-                          ref={
-                            o.value === copy.period.options[0]?.value
-                              ? field.ref
-                              : undefined
-                          }
-                          className="sr-only"
-                        />
-                        {o.label}
-                      </label>
-                    );
-                  })}
-                </div>
-              </fieldset>
+            <FieldError id={errorId("message")} errors={[fieldState.error]} />
+          </Field>
+        )}
+      />
 
-              {fieldState.error && (
-                <p id="period-error" className="text-sm text-destructive">
-                  {fieldState.error.message}
-                </p>
-              )}
-            </FormItem>
-          )}
-        />
+      <div className="flex flex-col gap-3 sm:col-span-2">
+        <Button
+          type="submit"
+          size="xl"
+          className="w-full shadow-lift"
+          disabled={form.formState.isSubmitting}
+        >
+          <Send aria-hidden="true" />
 
-        <FormField
-          control={form.control}
-          name="message"
-          render={({ field }) => (
-            <FormItem className="sm:col-span-2">
-              <FormLabel>{copy.message.label}</FormLabel>
+          {copy.submit}
+        </Button>
 
-              <FormControl>
-                <Textarea
-                  rows={4}
-                  placeholder={copy.message.placeholder}
-                  className={cn("min-h-28 py-3", fieldClassName)}
-                  {...field}
-                />
-              </FormControl>
-
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <div className="flex flex-col gap-3 sm:col-span-2">
-          <Button
-            type="submit"
-            size="xl"
-            className="w-full shadow-lift"
-            disabled={form.formState.isSubmitting}
+        <p className="text-center text-xs text-muted-foreground">
+          {copy.privacy}{" "}
+          <Link
+            prefetch={false}
+            data-testid="privacy-link"
+            href={privacyPath(site)}
+            className="font-medium text-primary underline underline-offset-2"
           >
-            <Send aria-hidden="true" />
-
-            {copy.submit}
-          </Button>
-
-          <p className="text-center text-xs text-muted-foreground">
-            {copy.privacy}{" "}
-            <Link
-              prefetch={false}
-              data-testid="privacy-link"
-              href={privacyPath(site)}
-              className="font-medium text-primary underline underline-offset-2"
-            >
-              {site.privacy.linkLabel}
-            </Link>
-            .
-          </p>
-        </div>
-      </form>
-    </Form>
+            {site.privacy.linkLabel}
+          </Link>
+          .
+        </p>
+      </div>
+    </form>
   );
 }
