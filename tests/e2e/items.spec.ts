@@ -35,7 +35,7 @@ test("each card on the home page leads to a full item page", async ({
     expect(res?.status(), href).toBe(200);
 
     await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator("nav ol li[aria-current='page']")).toBeVisible();
+    await expect(page.locator("nav ol [aria-current='page']")).toBeVisible();
 
     // * JSON-LD with item, breadcrumb, and FAQ.
     const types = await page.evaluate(() =>

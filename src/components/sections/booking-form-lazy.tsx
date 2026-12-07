@@ -3,6 +3,8 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 
+import { Skeleton } from "@/components/ui/skeleton";
+
 /**
  * The form (react-hook-form + zod + Select) is loaded only when the section
  * gets close to the viewport, keeping the page's initial JavaScript small.
@@ -17,23 +19,20 @@ const BookingForm = dynamic(
 
 function FormSkeleton() {
   return (
-    <div
-      aria-hidden="true"
-      className="grid animate-pulse grid-cols-1 gap-5 sm:grid-cols-2"
-    >
+    <div aria-hidden="true" className="grid grid-cols-1 gap-5 sm:grid-cols-2">
       {["sm:col-span-2", "", "", "sm:col-span-2", "sm:col-span-2"].map(
         (span, i) => (
           <div key={i} className={`flex flex-col gap-2 ${span}`}>
-            <div className="h-3.5 w-28 rounded bg-muted" />
+            <Skeleton className="h-3.5 w-28 rounded bg-muted" />
 
-            <div
+            <Skeleton
               className={`rounded-xl bg-muted ${i === 4 ? "h-28" : "h-12"}`}
             />
           </div>
         ),
       )}
 
-      <div className="h-12 rounded-full bg-muted sm:col-span-2" />
+      <Skeleton className="h-12 rounded-full bg-muted sm:col-span-2" />
     </div>
   );
 }

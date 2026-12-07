@@ -29,9 +29,7 @@ test("form validates fields and opens WhatsApp with the message prepared", async
   await form.locator('button[type="submit"]').click();
   await expect(form.locator('[aria-invalid="true"]').first()).toBeVisible();
 
-  const errorCount = await form
-    .locator('[data-slot="form-message"], #period-error')
-    .count();
+  const errorCount = await form.locator('[data-slot="field-error"]').count();
 
   expect(errorCount).toBeGreaterThanOrEqual(4);
   expect(
@@ -47,15 +45,13 @@ test("form validates fields and opens WhatsApp with the message prepared", async
     "(19) 98765-4321",
   );
 
-  const combobox = form.getByRole("combobox");
+  const treatment = form.locator('select[name="treatment"]');
 
-  await combobox.focus();
-  await page.keyboard.press("Enter");
+  await treatment.selectOption({ index: 1 });
 
-  const option = page.getByRole("option").nth(1);
-  const optionLabel = (await option.textContent())!.trim();
-
-  await option.click();
+  const optionLabel = (await treatment
+    .locator("option:checked")
+    .textContent())!.trim();
 
   const period = form.locator("fieldset label").nth(1);
   const periodLabel = (await period.textContent())!.trim();
