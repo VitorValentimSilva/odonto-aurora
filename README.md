@@ -119,7 +119,7 @@ To turn the site into a restaurant, pet shop, studio, etc.:
 8. Hero visual and logo: `hero.visual.illustration` picks an illustration from
    [`src/components/illustrations`](src/components/illustrations/index.tsx) and `brand.logo.glyph` is the logo drawing
    (SVG path on a 40×40 grid).
-9. Real photos (optional): see [`public/images/README.md`](public/images/README.md) (in Portuguese).
+9. Real photos (optional): see [`public/images/README.md`](public/images/README.md).
 
 ## Deploying to Vercel
 
