@@ -18,10 +18,9 @@ export function buildMapsUrl(site: Pick<SiteConfig, "address">) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.full)}`;
 }
 
-// * Google Maps embed (no API key). The query is the neighborhood and city, so it keeps
-// * working with the fictional street address; the Directions link uses the full address.
+// * Google Maps embed (no API key). It uses coordinates so the map shows a pin even though
+// * the street address is fictional; the Directions link uses the full address.
 export function buildMapEmbedUrl(site: Pick<SiteConfig, "address" | "lang">) {
-  const { district, city, state } = site.address;
-  const query = encodeURIComponent(`${district}, ${city} - ${state}`);
-  return `https://maps.google.com/maps?q=${query}&z=14&hl=${site.lang}&output=embed`;
+  const { latitude, longitude } = site.address;
+  return `https://maps.google.com/maps?q=${latitude},${longitude}&z=16&hl=${site.lang}&output=embed`;
 }

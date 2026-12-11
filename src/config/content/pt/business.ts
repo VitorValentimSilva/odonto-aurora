@@ -82,6 +82,8 @@ export const address: Address = {
   country: "BR",
   full: "Av. Horizonte Azul, 742 - Sala 12, Jardim Aurora, Campinas - SP, 13000-000",
   reference: "Estacionamento conveniado em frente à clínica",
+  latitude: -22.9056,
+  longitude: -47.0608,
 };
 
 export const openingHours: OpeningHours[] = [
