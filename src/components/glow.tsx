@@ -38,21 +38,21 @@ function Glow({
 /** Background of the page heroes: two glows and a hairline at the bottom. */
 function HeroBackdrop({ large = false }: { large?: boolean }) {
   return (
-    <div
-      aria-hidden="true"
-      className="absolute inset-0 -z-10 mask-[linear-gradient(to_bottom,black_55%,transparent)]"
-    >
-      <Glow
-        tone="cool"
-        spread="wide"
-        className={cn("-top-40 -right-40", large ? "size-144" : "size-128")}
-      />
+    <div aria-hidden="true" className="absolute inset-0 -z-10">
+      {/* ? The mask fades only the glows; the divider stays fully visible */}
+      <div className="absolute inset-0 mask-[linear-gradient(to_bottom,black_55%,transparent)]">
+        <Glow
+          tone="cool"
+          spread="wide"
+          className={cn("-top-40 -right-40", large ? "size-144" : "size-128")}
+        />
 
-      <Glow
-        tone="warm"
-        spread="wide"
-        className={cn("top-1/3 -left-48", large ? "size-120" : "size-112")}
-      />
+        <Glow
+          tone="warm"
+          spread="wide"
+          className={cn("top-1/3 -left-48", large ? "size-120" : "size-112")}
+        />
+      </div>
 
       {large && (
         <div className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-transparent via-primary/45 to-transparent" />
