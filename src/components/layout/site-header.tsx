@@ -28,8 +28,12 @@ export function SiteHeader() {
 
   // * Scrollspy: highlights the menu item for the section in the middle of the screen.
   useEffect(() => {
-    const sections = site.nav
-      .map((item) => document.querySelector<HTMLElement>(item.href))
+    // ? The booking section is observed too, so a stale menu item is not left active while the form is on screen.
+    const sections = [
+      ...site.nav.map((item) => item.href),
+      site.ui.headerCta.href,
+    ]
+      .map((href) => document.querySelector<HTMLElement>(href))
       .filter((el): el is HTMLElement => el !== null);
     const io = new IntersectionObserver(
       (entries) => {
@@ -52,7 +56,7 @@ export function SiteHeader() {
     sections.forEach((s) => io.observe(s));
 
     return () => io.disconnect();
-  }, [site.nav]);
+  }, [site.nav, site.ui.headerCta.href]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -105,9 +109,14 @@ export function SiteHeader() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <Button
             asChild
-            className="hidden h-10 rounded-full px-4 font-semibold shadow-soft sm:inline-flex xl:px-5"
+            className="hidden h-10 rounded-full px-4 font-semibold shadow-soft aria-current:ring-3 aria-current:ring-primary/30 aria-current:ring-offset-2 aria-current:ring-offset-background sm:inline-flex xl:px-5"
           >
-            <a href={homeHref(site, site.ui.headerCta.href)}>
+            <a
+              href={homeHref(site, site.ui.headerCta.href)}
+              aria-current={
+                active === site.ui.headerCta.href ? "true" : undefined
+              }
+            >
               <CalendarCheck
                 aria-hidden="true"
                 className="lg:hidden xl:block"
