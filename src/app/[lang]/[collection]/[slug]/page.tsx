@@ -153,7 +153,7 @@ export default async function ItemPage({
                       <Badge
                         key={h}
                         asChild
-                        variant="card"
+                        variant="chip"
                         className="gap-1.5 px-3 py-1 text-sm whitespace-normal [&>svg]:size-3.5"
                       >
                         <li>

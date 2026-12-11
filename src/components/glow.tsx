@@ -55,7 +55,7 @@ function HeroBackdrop({ large = false }: { large?: boolean }) {
       />
 
       {large && (
-        <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-border to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-0.5 bg-linear-to-r from-transparent via-primary/45 to-transparent" />
       )}
     </div>
   );
