@@ -64,7 +64,7 @@ export async function Hero() {
           </p>
 
           <div
-            className={`${enter} mt-8 flex w-full flex-col gap-3 [animation-delay:240ms] sm:w-auto sm:flex-row`}
+            className={`${enter} mt-8 flex w-full max-w-xl flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:justify-between`}
           >
             <Button asChild size="xl" className="shadow-lift">
               <a href={hero.primaryCta.href}>
@@ -92,7 +92,7 @@ export async function Hero() {
           </div>
 
           <ul
-            className={`${enter} mt-10 grid w-full max-w-xl grid-cols-3 divide-x divide-border border-t border-border pt-6 [animation-delay:320ms]`}
+            className={`${enter} mt-10 grid w-full max-w-xl grid-cols-3 divide-x divide-primary/20 rounded-3xl border border-primary/25 bg-card/70 py-4 shadow-soft [animation-delay:320ms]`}
           >
             {hero.trustBadges.map((badge) => {
               const Icon = getIcon(badge.icon);
@@ -100,7 +100,7 @@ export async function Hero() {
               return (
                 <li
                   key={badge.label}
-                  className="flex flex-col gap-2 px-3 text-[0.8rem] leading-snug font-medium text-foreground/80 first:pl-0 sm:px-5 sm:text-sm"
+                  className="flex flex-col items-center gap-2 px-2 text-center text-[0.8rem] leading-snug font-medium text-foreground/80 sm:px-4 sm:text-sm"
                 >
                   <IconTile tone="accent" size="sm" shape="round">
                     <Icon className="size-4" aria-hidden="true" />
