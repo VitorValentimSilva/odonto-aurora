@@ -56,7 +56,7 @@ export async function HeroVisual() {
             <Badge
               asChild
               key={chip}
-              variant="secondary"
+              variant="chip"
               className="text-[0.7rem] font-semibold"
             >
               <li>

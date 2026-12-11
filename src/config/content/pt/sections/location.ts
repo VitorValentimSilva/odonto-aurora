@@ -12,4 +12,5 @@ export const location: LocationContent = {
   contactTitle: "Contato",
   directionsCta: "Como chegar",
   mapCaption: "Campinas - SP",
+  mapTitle: "Mapa do Google mostrando a localização da clínica",
 };

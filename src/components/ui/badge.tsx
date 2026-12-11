@@ -22,6 +22,8 @@ const badgeVariants = cva(
         accent: "bg-accent text-accent-foreground [a&]:hover:bg-accent/90",
         muted: "bg-muted text-foreground/75 [a&]:hover:bg-muted/90",
         card: "bg-card text-foreground/80 shadow-soft",
+        // * Tinted chip with a visible border, readable over cards and glows in both themes
+        chip: "border-primary/45 bg-primary/14 text-foreground",
       },
     },
     defaultVariants: {

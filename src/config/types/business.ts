@@ -66,6 +66,9 @@ export type Address = {
   country: string;
   full: string;
   reference?: string;
+  /** Map pin position (the address is fictional, so the pin uses coordinates). */
+  latitude: number;
+  longitude: number;
 };
 
 export type OpeningHours = {

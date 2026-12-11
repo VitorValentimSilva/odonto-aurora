@@ -48,6 +48,8 @@ export const contact: Contact = {
 export const address: Address = {
   ...pt.address,
   reference: "Partner parking right across the street",
+  latitude: -22.9056,
+  longitude: -47.0608,
 };
 
 export const openingHours: OpeningHours[] = [

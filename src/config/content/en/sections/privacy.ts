@@ -45,7 +45,7 @@ export const privacy: PrivacyContent = {
     {
       heading: "Cookies and browser storage",
       paragraphs: [
-        "This website uses no cookies, analytics tools or tracking pixels. That's why there is no cookie banner.",
+        "This website uses no cookies, analytics tools or tracking pixels. That's why there is no cookie banner. The embedded Google Map is third-party content and follows Google's privacy policy.",
         "The only information stored in your browser is your theme preference (light or dark), in the device's local storage. It is never sent to us and can be removed by clearing the site's data.",
       ],
     },
@@ -59,7 +59,7 @@ export const privacy: PrivacyContent = {
     {
       heading: "Security",
       paragraphs: [
-        "The site is served over HTTPS only, with security headers and no third-party content. Since we don't store form data, there is no database that could leak.",
+        "The site is served over HTTPS only, with security headers. The only third-party content is the Google Maps map in the location section, which loads from Google when you scroll to it and may receive your IP address and browser data under Google's own policy. Since we don't store form data, there is no database that could leak.",
       ],
     },
     {

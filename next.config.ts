@@ -9,8 +9,8 @@ const vercelLive = isVercelPreview ? " https://vercel.live" : "";
 const vercelLiveSocket = isVercelPreview ? " wss://ws-us3.pusher.com" : "";
 
 // * Content Security Policy without a nonce (keeps the page static).
-// * The site does not load anything from third parties: scripts, fonts, and images
-// * all come from the site's own domain.
+// * Scripts, fonts, and images all come from the site's own domain.
+// * The only third-party content is the Google Maps iframe (frame-src).
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}${vercelLive}`,
@@ -18,7 +18,7 @@ const csp = [
   `img-src 'self' blob: data:${vercelLive}`,
   `font-src 'self'${vercelLive}`,
   `connect-src 'self'${vercelLive}${vercelLiveSocket}`,
-  `frame-src 'self'${vercelLive}`,
+  `frame-src 'self' https://maps.google.com https://www.google.com${vercelLive}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",

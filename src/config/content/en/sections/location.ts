@@ -11,4 +11,5 @@ export const location: LocationContent = {
   contactTitle: "Contact",
   directionsCta: "Get directions",
   mapCaption: "Campinas - SP, Brazil",
+  mapTitle: "Google map showing the clinic's location",
 };

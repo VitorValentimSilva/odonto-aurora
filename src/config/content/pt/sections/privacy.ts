@@ -45,7 +45,7 @@ export const privacy: PrivacyContent = {
     {
       heading: "Cookies e armazenamento no navegador",
       paragraphs: [
-        "Este site não usa cookies, ferramentas de análise ou pixels de rastreamento. Por isso não exibimos aviso de cookies.",
+        "Este site não usa cookies, ferramentas de análise ou pixels de rastreamento. Por isso não exibimos aviso de cookies. O mapa do Google Maps é um conteúdo de terceiros e segue a política de privacidade do Google.",
         "A única informação guardada no seu navegador é a preferência de tema (claro ou escuro), no armazenamento local do próprio aparelho. Ela não é enviada para nós e pode ser apagada limpando os dados do site.",
       ],
     },
@@ -59,7 +59,7 @@ export const privacy: PrivacyContent = {
     {
       heading: "Segurança",
       paragraphs: [
-        "O site é servido somente por HTTPS, com cabeçalhos de segurança e sem conteúdo de terceiros. Como não armazenamos os dados do formulário, não há base de dados que possa vazar.",
+        "O site é servido somente por HTTPS, com cabeçalhos de segurança. O único conteúdo de terceiros é o mapa do Google Maps na seção de localização, carregado do Google quando você chega até ele, que pode receber seu IP e dados do navegador conforme a política do próprio Google. Como não armazenamos os dados do formulário, não há base de dados que possa vazar.",
       ],
     },
     {
