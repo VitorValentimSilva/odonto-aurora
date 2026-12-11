@@ -7,4 +7,5 @@ export type LocationContent = {
   contactTitle: string;
   directionsCta: string;
   mapCaption: string;
+  mapTitle: string;
 };

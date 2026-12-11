@@ -38,7 +38,10 @@ function Glow({
 /** Background of the page heroes: two glows and a hairline at the bottom. */
 function HeroBackdrop({ large = false }: { large?: boolean }) {
   return (
-    <div aria-hidden="true" className="absolute inset-0 -z-10">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 mask-[linear-gradient(to_bottom,black_55%,transparent)]"
+    >
       <Glow
         tone="cool"
         spread="wide"

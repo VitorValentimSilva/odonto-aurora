@@ -7,83 +7,28 @@ import { SectionHeading } from "@/components/section-heading";
 import { Button } from "@/components/ui/button";
 import { cardVariants } from "@/components/ui/card";
 import { getSite } from "@/lib/i18n";
-import { buildMapsUrl, buildTelUrl } from "@/lib/links";
+import { buildMapEmbedUrl, buildMapsUrl, buildTelUrl } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
-/** Illustrative SVG map (no iframe, no external requests). */
-function MapIllustration({ caption }: { caption: string }) {
+/** Keyless Google Maps embed; dark mode inverts the tiles to match the theme. */
+function MapEmbed({
+  src,
+  title,
+  caption,
+}: {
+  src: string;
+  title: string;
+  caption: string;
+}) {
   return (
-    <div className="relative h-full min-h-64 overflow-hidden rounded-3xl bg-map-bg">
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 400 300"
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 size-full"
-      >
-        <rect width="400" height="300" className="fill-map-bg" />
-
-        <path
-          d="M-20 210C60 180 120 240 200 200s140-90 230-60"
-          fill="none"
-          className="stroke-map-water"
-          strokeWidth="22"
-        />
-
-        <g
-          className="stroke-map-road"
-          strokeWidth="10"
-          strokeLinecap="round"
-          fill="none"
-        >
-          <path d="M-10 90h420" />
-
-          <path d="M120-10v320" />
-
-          <path d="M290-10v320" />
-
-          <path d="M-10 250l420-60" />
-        </g>
-
-        <g
-          className="stroke-map-road"
-          strokeWidth="4"
-          fill="none"
-          opacity="0.8"
-        >
-          <path d="M-10 40h420M-10 150h420M60-10v320M200-10v320M350-10v320" />
-        </g>
-
-        <rect
-          x="140"
-          y="105"
-          width="40"
-          height="30"
-          rx="6"
-          className="fill-map-park"
-        />
-
-        <rect
-          x="305"
-          y="20"
-          width="60"
-          height="50"
-          rx="8"
-          className="fill-map-park"
-        />
-
-        <circle cx="205" cy="120" r="46" className="fill-primary/12" />
-
-        <circle cx="205" cy="120" r="24" className="fill-primary/18" />
-      </svg>
-
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 translate-y-[-85%]">
-        <span className="grid size-14 transform-[rotate(45deg)] place-items-center rounded-full rounded-br-none bg-primary text-primary-foreground shadow-lift">
-          <MapPin
-            className="size-6 transform-[rotate(-45deg)]"
-            aria-hidden="true"
-          />
-        </span>
-      </div>
+    <div className="relative h-full min-h-72 overflow-hidden rounded-3xl bg-muted">
+      <iframe
+        src={src}
+        title={title}
+        loading="lazy"
+        referrerPolicy="no-referrer-when-downgrade"
+        className="absolute inset-0 size-full border-0 dark:[filter:invert(0.92)_hue-rotate(180deg)_contrast(0.9)]"
+      />
 
       <p className="absolute bottom-4 left-4 rounded-full bg-card/95 px-3 py-1.5 text-xs font-semibold shadow-soft">
         {caption}
@@ -214,7 +159,11 @@ export async function Location() {
             </Button>
           </div>
 
-          <MapIllustration caption={location.mapCaption} />
+          <MapEmbed
+            src={buildMapEmbedUrl(site)}
+            title={location.mapTitle}
+            caption={location.mapCaption}
+          />
         </Reveal>
       </Container>
     </section>
