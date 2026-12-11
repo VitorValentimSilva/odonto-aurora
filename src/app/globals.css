@@ -226,16 +226,16 @@
 
   --animate-marquee: marquee var(--marquee-duration, 50s) linear infinite;
   --animate-soft-ping: soft-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-float: float 7s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  --animate-float-slow: float 9s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 
   @keyframes float {
     0%,
     100% {
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
     50% {
-      transform: translateY(-10px);
+      transform: translate3d(0, -10px, 0);
     }
   }
 
