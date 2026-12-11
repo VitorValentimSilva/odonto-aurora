@@ -117,7 +117,7 @@ function FloatingCard({
   return (
     <div
       className={cn(
-        "absolute rounded-2xl border border-glass-border bg-card/95 shadow-lift backdrop-blur",
+        "absolute rounded-2xl border border-glass-border bg-card/95 shadow-lift will-change-transform",
         className,
       )}
     >
